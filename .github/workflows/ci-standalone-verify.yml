@@ -30,6 +30,23 @@ jobs:
       - name: Restore exact Go local replacements
         run: make core-deps
 
+      - name: Download Go modules
+        working-directory: hiddify-core
+        run: |
+          for attempt in 1 2 3; do
+            if [ "$attempt" -eq 1 ]; then
+              go mod download && exit 0
+            else
+              GODEBUG=http2client=0 go mod download && exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "go mod download failed (attempt $attempt/3); retrying in 5s..." >&2
+              sleep 5
+            fi
+          done
+          echo "go mod download failed after 3 attempts." >&2
+          exit 1
+
       - name: Vet the core
         working-directory: hiddify-core
         run: go vet -mod=readonly ./...
