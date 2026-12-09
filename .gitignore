@@ -1,0 +1,93 @@
+*.crt
+*.p12
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.sentry-native
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+.github/help
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# generated files
+**/*.g.dart
+**/*.freezed.dart
+**/*.mapper.dart
+**/*.gen.dart
+
+# slang analysis reports (dart run slang analyze)
+_missing_translations*.json
+_unused_translations*.json
+**/*.dll
+**/*.dylib
+**/*.xcframework
+/dist/
+/dist_docker/
+
+/assets/core/*
+!/assets/core/.gitkeep
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+
+/data
+.cxx
+
+# Windows Self-Signed for msix
+windows/sign.pfx
+windows/sign.cer
+
+# local signing material
+/cert.pem
+/key.pem
+/sign.pfx
+.ci-secrets-export/
+
+.env
+
+# Exact Go local replacements restored by make core-deps.
+/hiddify-core/hiddify-sing-box/
+/hiddify-core/ray2sing/
+/hiddify-core/cronet/
+/hiddify-core/bin/
+/hiddify-core/lib/
+/android/app/libs/
+/ios/Frameworks/
+*.syso

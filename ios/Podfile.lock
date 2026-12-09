@@ -1,0 +1,36 @@
+PODS:
+  - cupertino_http (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - EasyPermissionX/Camera (0.0.2)
+  - Flutter (1.0.0)
+  - objective_c (0.0.1):
+    - Flutter
+
+DEPENDENCIES:
+  - cupertino_http (from `.symlinks/plugins/cupertino_http/darwin`)
+  - EasyPermissionX/Camera
+  - Flutter (from `Flutter`)
+  - objective_c (from `.symlinks/plugins/objective_c/ios`)
+
+SPEC REPOS:
+  trunk:
+    - EasyPermissionX
+
+EXTERNAL SOURCES:
+  cupertino_http:
+    :path: ".symlinks/plugins/cupertino_http/darwin"
+  Flutter:
+    :path: Flutter
+  objective_c:
+    :path: ".symlinks/plugins/objective_c/ios"
+
+SPEC CHECKSUMS:
+  cupertino_http: 94ac07f5ff090b8effa6c5e2c47871d48ab7c86c
+  EasyPermissionX: ff4c438f6ee80488f873b4cb921e32d982523067
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  objective_c: 89e720c30d716b036faf9c9684022048eee1eee2
+
+PODFILE CHECKSUM: 639abd759ee5de9c54ba34dd6bc1f51d0d69ce6b
+
+COCOAPODS: 1.17.0

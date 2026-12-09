@@ -1,0 +1,1493 @@
+{
+  "common": {
+    "appTitle": "Vipro VPN",
+    "start": "Começar",
+    "version": "Versão",
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "kContinue": "Continuar",
+    "undo": "Desfazer",
+    "showMore": "Mostrar mais",
+    "showLess": "Mostrar menos",
+    "filter": "Filtrar",
+    "all": "Todos",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "clear": "Limpar",
+    "close": "Fechar",
+    "auto": "Automático",
+    "manually": "Manualmente",
+    "name": "Nome",
+    "url": "URL",
+    "add": "Adicionar",
+    "clipboard": "Área de transferência",
+    "addToClipboard": "Copiar para a área de transferência",
+    "qrCode": "Código QR",
+    "free": "Grátis",
+    "warp": "WARP",
+    "fragment": "Fragmento",
+    "help": "Ajuda",
+    "save": "Salvar",
+    "update": "Atualizar",
+    "pin": "Fixar",
+    "unpin": "Desafixar",
+    "share": "Compartilhar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "discard": "Descartar",
+    "import": "Importar",
+    "export": "Exportar",
+    "later": "Mais tarde",
+    "ignore": "Ignorar",
+    "quit": "Sair",
+    "notSet": "Não definido",
+    "hide": "Ocultar",
+    "exit": "Sair",
+    "reset": "Redefinir",
+    "done": "Concluído",
+    "decline": "Recusar",
+    "agree": "Aceitar",
+    "empty": "Vazio",
+    "unknown": "Desconhecido",
+    "hidden": "Oculto",
+    "timeout": "Tempo esgotado",
+    "sort": "Ordenar",
+    "dashboard": "Painel",
+    "disable": "Desativar",
+    "psiphon": "Psiphon",
+    "profile": "Perfil",
+    "configuration": "Configuração",
+    "file": "Arquivo",
+    "interval": {
+      "day": {
+        "zero": "",
+        "one": "$n dia",
+        "other": "$n dias"
+      },
+      "hour": {
+        "zero": "",
+        "one": "$n hora",
+        "other": "$n horas"
+      }
+    },
+    "msg": {
+      "permission": {
+        "denied": "Permissão negada"
+      },
+      "export": {
+        "clipboard": {
+          "success": "Copiado para a área de transferência",
+          "failure": "Falha ao copiar para a área de transferência",
+          "contentTooLarge": "Conteúdo muito grande. Exporte para um arquivo."
+        },
+        "file": {
+          "success": "Arquivo JSON criado",
+          "failure": "Falha ao criar o arquivo"
+        }
+      },
+      "import": {
+        "confirm": "Confirmar importação",
+        "success": "Importado",
+        "failure": "Falha ao importar"
+      },
+      "autoSave": {
+        "success": "Alterações salvas automaticamente"
+      }
+    }
+  },
+  "intro": {
+    "banner": "Tudo o que você precisa para uma internet sem restrições",
+    "termsAndPolicyCaution(rich)": "Ao continuar, você concorda com os ${tap(@:pages.about.termsAndConditions)}",
+    "info(rich)": "Feito com ❤️ por Vipro VPN. ${tap_source(Código aberto)} e ${tap_license(Licença)}"
+  },
+  "pages": {
+    "home": {
+      "title": "Início",
+      "quickSettings": "Configurações rápidas"
+    },
+    "proxies": {
+      "title": "Proxies",
+      "sort": "Ordenar proxies",
+      "testDelay": "Testar latência",
+      "empty": "Nenhum proxy disponível",
+      "connectToSeeProxies": "Conecte-se para ver os proxies",
+      "loadFailed": "Não foi possível carregar os proxies. Toque para tentar novamente.",
+      "activeProxy": "Proxy ativo",
+      "unknownIp": "IP desconhecido",
+      "checkingIp": "Verificando IP…",
+      "switchFailed": "Não foi possível mudar para este proxy. Tente de novo.",
+      "notResponding": "Não está respondendo",
+      "noneResponding": "Nenhum proxy está respondendo",
+      "sortOptions": {
+        "unsorted": "Padrão",
+        "name": "Alfabeticamente",
+        "delay": "Por latência",
+        "usage": "Por uso",
+        "upload": "Por velocidade de upload",
+        "download": "Por velocidade de download"
+      },
+      "ipInfo": {
+        "address": "Endereço de IP",
+        "country": "País",
+        "organization": "Organização"
+      },
+      "delay": {
+        "result": "Latência: ${delay}ms",
+        "timeout": "Tempo limite do teste de latência esgotado",
+        "unavailable": "Indisponível",
+        "testing": "Latência: testando…"
+      },
+      "status": {
+        "connecting": "Conectando",
+        "registering": "Registrando",
+        "failed": "Falhou",
+        "ready": "Pronto",
+        "searching": "Procurando",
+        "reconnecting": "Reconectando",
+        "resting": "Dormindo"
+      },
+      "signalStyle": "Estilo de sinal",
+      "keepTop": {
+        "picking": "Procurando os $keep mais rápidos de $count…",
+        "pickingBody": "Todos os proxies são testados uma vez; depois só os mais rápidos continuam ativos.",
+        "thenFastest": "Após o teste, só os $keep mais rápidos$where continuam em execução.",
+        "thenWorking": "Após o teste, só os que funcionam$where continuam em execução.",
+        "thenAll": "Após o teste, todos$where continuam em execução.",
+        "inRegions": " em $flags",
+        "pickingAnswering": "Testando todos os $count…",
+        "keptAnswering": "$n proxies funcionando$where em execução",
+        "kept": "Os $n mais rápidos estão ativos",
+        "keptFastest": "Os $n mais rápidos$where em execução",
+        "keptBody": "Outros $paused proxies estão pausados para economizar bateria e dados.",
+        "showAll": "Mostrar todos os $count",
+        "big": "$count proxies estão ativos",
+        "bigBody": "Mantenha ativos só os $keep mais rápidos para economizar bateria e dados.",
+        "keep": "Manter os $keep mais rápidos",
+        "change": "Mudar quantos",
+        "chosen": "Seus $n proxies escolhidos estão rodando",
+        "choose": "Escolher",
+        "restingShow": "Mostrar os $n proxies dormindo",
+        "restingHide": "Ocultar os proxies dormindo",
+        "restingHint": "Um proxy dormindo não está carregado. Toque em um para acordá-lo: ele é carregado e testado. Mantenha pressionado para fixá-lo.",
+        "restingTitle": "$n proxies estão tirando uma soneca",
+        "restingWhy": "Só os mais rápidos ficam acordados, para o seu dispositivo continuar ágil e economizar bateria e dados. Toque em qualquer um para acordá-lo.",
+        "fasterElsewhere": "$n proxies de outras regiões são mais rápidos",
+        "anyRegion": "Mostrar todas as regiões",
+        "running": "em execução",
+        "testing": "testando…",
+        "untested": "falta testar…",
+        "modeTop": "Top $keep",
+        "modeWorking": "Só os que funcionam",
+        "modeChosen": "Suas escolhas",
+        "onlyAnswer": "Top $keep · só $n respondem",
+        "working": "funcionando",
+        "failing": "não funciona"
+      },
+      "upload": {
+        "test": "Testar velocidade de envio",
+        "failed": "Não foi possível iniciar o teste de velocidade",
+        "hint": "Toque: velocidade de upload · Segure: velocidade de download",
+        "hintBoth": "Toque: as duas velocidades · Segure: velocidade de download"
+      },
+      "speedTest": {
+        "title": "Teste de velocidade",
+        "what": "O que testar",
+        "download": "Download",
+        "upload": "Upload",
+        "amount": "Quantidade por proxy",
+        "proxies": "Proxies a testar",
+        "proxiesHint": "Os mais rápidos pelo ping",
+        "all": "Todos",
+        "fastest": "Os $n mais rápidos",
+        "through": "$n MB por cada um dos $count mais rápidos",
+        "throughAll": "$n MB por cada um de $count proxies",
+        "throughEach": "$n MB por cada proxy",
+        "start": "Iniciar teste",
+        "save": "Salvar",
+        "testDownload": "Testar velocidade de download",
+        "both": "Ambos",
+        "bothWays": "download e upload",
+        "amountHint": "mais é mais preciso",
+        "clear": "Limpar resultados salvos",
+        "cleared": "Limpos",
+        "which": "Quais proxies",
+        "shown": "Exibidos ($n)",
+        "chosen": "Escolhidos ($n)"
+      },
+      "single": {
+        "share": "Compartilhar",
+        "edit": "Editar",
+        "shareTitle": "Compartilhar proxy",
+        "configHint": "Apenas este proxy e qualquer proxy pelo qual ele se conecta. O Vipro VPN o importa como qualquer configuração.",
+        "editTitle": "Editar como novo perfil",
+        "editMsg": "“${name}” é copiado para um novo perfil que você pode editar. O original permanece como está, pois uma assinatura substitui seus proxies a cada atualização.",
+        "editConfirm": "Copiar e editar",
+        "savedAsProfile": "Copiado para o novo perfil “${name}”",
+        "failed": "Não foi possível ler a configuração deste proxy"
+      }
+    },
+    "profiles": {
+      "title": "Perfis",
+      "add": "Adicionar perfil",
+      "fromPhone": {
+        "title": "Adicionar pelo celular",
+        "scan": "Escaneie este código com a câmera do celular, cole um link de assinatura e envie.",
+        "sameNetwork": "O celular e esta TV precisam estar na mesma rede Wi-Fi.",
+        "noNetwork": "Esta TV não está em uma rede local. Conecte-a ao Wi-Fi para adicionar um link pelo celular.",
+        "locked": "Muitos códigos errados foram tentados, então isto foi bloqueado. Feche e abra de novo para obter um novo código.",
+        "received": "Recebido do seu celular",
+        "from": "De $address",
+        "page": {
+          "title": "Enviar para o Vipro VPN na TV",
+          "intro": "Adicione uma assinatura à TV em quatro passos rápidos, sem digitar com o controle.",
+          "steps": {
+            "network": {
+              "title": "Use o mesmo Wi-Fi",
+              "body": "O celular e a TV precisam estar na mesma rede Wi-Fi; senão esta página não alcança a TV."
+            },
+            "copy": {
+              "title": "Copie seu link",
+              "body": "Copie o link de assinatura do seu provedor, ou qualquer link de proxy ou configuração."
+            },
+            "paste": {
+              "title": "Cole aqui",
+              "body": "Toque na caixa abaixo, cole o link e toque em “Enviar para a TV”."
+            },
+            "confirm": {
+              "title": "Confirme na TV",
+              "body": "O link aparece na TV. Pressione Importar no controle. Nada é adicionado até você fazer isso."
+            }
+          },
+          "label": "Link de assinatura",
+          "hint": "Cole um link de assinatura ou uma configuração",
+          "send": "Enviar para a TV",
+          "sentTitle": "Enviado para a TV",
+          "sent": "Agora pressione Importar na TV para adicionar. Você pode enviar outro link abaixo.",
+          "empty": "Cole um link primeiro.",
+          "footer": "Esta página só funciona enquanto “Adicionar perfil” está aberto na TV, e só na sua rede local."
+        }
+      },
+      "update": "Atualizar perfil",
+      "viewAllProfiles": "Ver todos os perfis",
+      "activeProfileName": "Nome do perfil ativo: “${name}”",
+      "nonActiveProfileName": "Selecionar “${name}” como perfil ativo",
+      "freeSubNotFound": "Nenhuma assinatura gratuita encontrada",
+      "freeSubNotFoundForRegion": "Nenhuma assinatura gratuita encontrada para a região “${region}”",
+      "failedToLoad": "Falha ao carregar",
+      "updateSubscriptions": "Atualizar assinaturas",
+      "share": {
+        "title": "Compartilhar perfil",
+        "scanHint": "Escaneie com o Vipro VPN em outro dispositivo para adicionar este perfil",
+        "link": "Link de assinatura",
+        "config": "Configuração",
+        "configHint": "O JSON completo com que este perfil funciona, incluindo suas configurações",
+        "configFailed": "Não foi possível gerar a configuração",
+        "copy": "Copiar",
+        "shareFile": "Compartilhar",
+        "saveFile": "Salvar",
+        "tooLargeToCopy": "Grande demais para a área de transferência: compartilhe ou salve como arquivo",
+        "toTv": {
+          "button": "Enviar para a TV",
+          "scanHint": "Na TV, abra o Vipro VPN e toque em + para adicionar um perfil, depois escaneie o código exibido. Os dois dispositivos devem estar no mesmo Wi-Fi.",
+          "sent": "Enviado. Pressione Importar na TV para adicioná-lo.",
+          "notTvCode": "Este não é um código de TV do Vipro VPN. Na TV, toque em + para adicionar um perfil e exibi-lo.",
+          "expired": "A TV não aceita mais links com este código. Abra novamente a tela de adicionar perfil na TV e escaneie o novo código.",
+          "busy": "A TV tem links demais na espera. Importe ou descarte-os na TV e tente novamente.",
+          "unreachable": "Não foi possível alcançar a TV. Verifique se o celular e a TV estão na mesma rede Wi-Fi."
+        }
+      },
+      "msg": {
+        "save": {
+          "success": "Perfil salvo"
+        },
+        "invalidUrl": "URL inválida",
+        "add": {
+          "failure": "Falha ao adicionar perfil"
+        },
+        "update": {
+          "success": "Perfil atualizado",
+          "failure": "Falha ao atualizar perfil",
+          "failureNamed": "Falha ao atualizar “${name}”",
+          "bulkSuccess(plural, param=count)": {
+            "one": "$count perfil atualizado",
+            "other": "$count perfis atualizados"
+          },
+          "bulkPartial": "${success} atualizados\n${failed} com falha: ${names}"
+        },
+        "delete": {
+          "success": "Perfil excluído",
+          "bulkSuccess(plural, param=count)": {
+            "one": "$count perfil excluído",
+            "other": "$count perfis excluídos"
+          },
+          "bulkPartial": "${deleted} de ${total} perfis excluídos"
+        }
+      },
+      "removeInactive": {
+        "action": "Remover assinaturas inativas",
+        "title": "Remover assinaturas inativas",
+        "hint": "Estas assinaturas não funcionam mais. As marcadas serão excluídas; desmarque as que quiser manter.",
+        "none": "Nenhuma assinatura inativa",
+        "remove(plural, param=count)": {
+          "one": "Excluir $count",
+          "other": "Excluir $count"
+        },
+        "reason": {
+          "expired": "Expirada",
+          "expiredOn": "Expirou em ${date}",
+          "noTraffic": "Sem tráfego restante",
+          "updateFailing": "As atualizações continuam falhando",
+          "updateFailingSince": "Atualizações falhando desde ${date}"
+        }
+      }
+    },
+    "profileDetails": {
+      "title": "Perfil",
+      "lastUpdate": "Última atualização",
+      "form": {
+        "nameHint": "Nome do perfil",
+        "emptyName": "O nome é obrigatório",
+        "invalidUrl": "URL inválida",
+        "urlHint": "URL de configuração completa",
+        "disableAutoUpdate": "Desativar atualização automática",
+        "autoUpdateInterval": "Intervalo de atualização automática",
+        "loading": "Adicionando perfil…",
+        "retrying": "A tentativa ${failed} não funcionou: ${reason}",
+        "retryingNext": "Tentando novamente (${next} de ${of})…",
+        "adminPreference": "Permissão de administrador",
+        "adminPreferenceAskEachTime": "Perguntar sempre",
+        "adminPreferencePreferAdmin": "Sempre usar a permissão de administrador",
+        "adminPreferencePreferNoAdmin": "Sempre continuar sem permissão de administrador",
+        "adminPreferenceReset": "Perguntar sempre sobre a permissão de administrador"
+      }
+    },
+    "logs": {
+      "title": "Registros",
+      "category": "Categoria",
+      "level": "Nível",
+      "recentLogs": "Registros recentes",
+      "recentLogsMsg": "O que você vê nesta página",
+      "errorLog": "Registro do aplicativo e do núcleo",
+      "errorLogMsg": "Erros de ambos, em todas as execuções",
+      "coreLog": "Registro do núcleo",
+      "coreLogMsg": "Tudo o que o núcleo registrou",
+      "coreCrash": "Falha do núcleo",
+      "coreCrashMsg": "O que o núcleo fazia na última falha",
+      "exportToFile": "Exportar para arquivo",
+      "linesMatch": "$count linhas correspondem",
+      "fileSaved": "Arquivo salvo",
+      "fileSaveFailed": "Não foi possível salvar o arquivo",
+      "coreLogLevel": "Nível do núcleo",
+      "coreLogLevelMsg": "Entra em vigor após reconectar",
+      "buffer": "Buffer",
+      "diagnostics": "Relatório de diagnóstico",
+      "diagnosticsMsg": "Relatórios de falha, logs e suas configurações, sem servidores nem senhas, em um único zip",
+      "fullReport": "Relatório completo"
+    },
+    "about": {
+      "title": "Sobre",
+      "notAvailableMsg": "Você está usando a versão mais recente",
+      "checkForUpdate": "Verificar atualizações",
+      "betaUpdates": "Atualizações beta",
+      "betaUpdatesMsg": "Receba as novas versões antes de serem lançadas para todos",
+      "openWorkingDir": "Abrir diretório de trabalho",
+      "sourceCode": "Código-fonte",
+      "telegramChannel": "Canal do Telegram",
+      "termsAndConditions": "Termos e condições",
+      "privacyPolicy": "Política de privacidade",
+      "reportProblem": "Relatar um problema",
+      "reportProblemMsg": "Envie os registros e o estado do app para os desenvolvedores"
+    },
+    "settings": {
+      "title": "Configurações",
+      "resetTunnel": "Redefinir perfil de VPN",
+      "options": {
+        "import": {
+          "clipboard": "Importar opções da área de transferência",
+          "file": "Importar opções de um arquivo"
+        },
+        "export": {
+          "anonymousToClipboard": "Copiar opções anônimas para a área de transferência",
+          "anonymousToFile": "Exportar opções anônimas para um arquivo",
+          "allToClipboard": "Copiar todas as opções para a área de transferência",
+          "allToFile": "Exportar todas as opções para um arquivo"
+        },
+        "reset": "Redefinir opções"
+      },
+      "general": {
+        "title": "Geral",
+        "locale": "Idioma",
+        "themeMode": "Tema",
+        "themeModes": {
+          "system": "Padrão do sistema",
+          "dark": "Modo escuro",
+          "light": "Modo claro",
+          "black": "Modo preto"
+        },
+        "enableAnalytics": "Ativar análise de dados",
+        "enableAnalyticsMsg": "Envie dados de análise e relatórios de falhas do seu dispositivo para ajudar a melhorar o aplicativo",
+        "reduceAnimations": "Reduzir animações",
+        "reduceAnimationsMsg": "Mantém parada a luz ao redor do botão de conexão enquanto conectado, para economizar bateria",
+        "dynamicNotification": "Exibir velocidade na notificação",
+        "hapticFeedback": "Feedback tátil",
+        "alwaysOnVpn": "VPN sempre ativa",
+        "actionAtClosing": "Ao fechar a janela",
+        "autoStart": "Iniciar com o sistema",
+        "silentStart": "Iniciar minimizado",
+        "ignoreBatteryOptimizations": "Desativar otimização de bateria",
+        "ignoreBatteryOptimizationsMsg": "Remover restrições para um desempenho ideal da VPN",
+        "memoryLimit": "Limite de memória",
+        "memoryLimitMsg": "Ative se estiver enfrentando erros de falta de memória ou travamentos frequentes do aplicativo",
+        "connectionTestUrl": "URL de teste de conexão",
+        "clashApiPort": "Porta da API do Clash",
+        "useSystemTlsEngine": "Usar o TLS do sistema quando disponível",
+        "useSystemTlsEngineMsg": "As conexões sem impressão digital TLS usam o TLS do macOS, iOS ou Windows depois que ele passa em uma verificação neste dispositivo; caso contrário, elas se parecem com o Chrome.",
+        "uploadTestSize": "Tamanho do teste de envio",
+        "megabytes": "$n MB",
+        "speedTest": "Teste de velocidade"
+      },
+      "routing": {
+        "title": "Roteamento",
+        "routeRule": {
+          "add": "Adicionar regra",
+          "delete": "Excluir regra",
+          "duplicate": "Duplicar regra",
+          "duplicated": "Copiada como nova regra: edite como quiser",
+          "copyAll": "Copiar tudo",
+          "options": {
+            "import": {
+              "clipboard": "Importar regras da área de transferência",
+              "file": "Importar regras de um arquivo"
+            },
+            "export": {
+              "clipboard": "Copiar regras para a área de transferência",
+              "file": "Salvar regras em um arquivo"
+            },
+            "reset": "Redefinir para as regras padrão"
+          },
+          "rule": {
+            "title": "Regra",
+            "onlyTunMode": "Disponível apenas no modo TUN",
+            "notAvailableInThisPlatform": "Não disponível nesta plataforma",
+            "canNotBeEmpty": "Não pode estar vazio",
+            "validUrlEx": "https://example.com",
+            "validUrl": "“URL” válido como\n@:pages.settings.routing.routeRule.rule.validUrlEx",
+            "validProcessNameEx": "Chrome.exe ou google chrome ou chrome",
+            "validProcessName": "“Nome do processo” válido como\n@:pages.settings.routing.routeRule.rule.validProcessNameEx",
+            "validProcessPathEx": "C:\\Pro...\\chrome.exe\n/App.../Google Chrome\n/usr/lib.../chrome",
+            "validProcessPath": "“Caminho do processo” válido como\n@:pages.settings.routing.routeRule.rule.validProcessPathEx",
+            "validPortRangeEx": "80 ou 1:65000",
+            "validPortRange": "“Porta” ou “Intervalo de portas” válido como\n@:pages.settings.routing.routeRule.rule.validPortRangeEx",
+            "validIpCidrEx": "8.8.8.8, 10.0.0.0/24 ou fd00::/8",
+            "validIpCidr": "IP CIDR válido como\n@:pages.settings.routing.routeRule.rule.validIpCidrEx",
+            "validDomainEx": "Google.com ou dl.google.com",
+            "validDomain": "“Domínio” válido como\n@:pages.settings.routing.routeRule.rule.validDomainEx",
+            "validDomainSuffixEx": ".com ou .ir",
+            "validDomainSuffix": "“Sufixo de domínio” válido como\n@:pages.settings.routing.routeRule.rule.validDomainSuffixEx",
+            "builtinReadOnly": "Uma regra integrada não pode ser alterada. Duplique-a e edite a cópia.",
+            "tileTitle(map)": {
+              "name": "Nome",
+              "outbound": "Saída se corresponder",
+              "rule_set": "URL do conjunto de regras",
+              "package_name": "Nomes dos pacotes",
+              "process_name": "Nomes dos processos",
+              "process_path": "Caminhos dos processos",
+              "network": "Redes",
+              "port_range": "Portas de destino",
+              "source_port_range": "Portas de origem",
+              "protocol": "Protocolo",
+              "ip_cidr": "IP CIDR de destino",
+              "source_ip_cidr": "IP CIDR de origem",
+              "domain": "Domínio",
+              "domain_suffixe": "Sufixo de domínio",
+              "domain_keyword": "Palavra-chave de domínio",
+              "domain_regex": "Expressão regular de domínio"
+            },
+            "outbound(map)": {
+              "proxy": "Proxy",
+              "direct": "Direto",
+              "direct_with_fragment": "Direto com fragmento",
+              "block": "Bloquear"
+            },
+            "network(map)": {
+              "all": "Todos",
+              "tcp": "TCP",
+              "udp": "UDP"
+            },
+            "protocol(map)": {
+              "": "Todos",
+              "tls": "TLS",
+              "http": "HTTP",
+              "quic": "QUIC",
+              "stun": "STUN",
+              "dns": "DNS",
+              "bittorrent": "BitTorrent"
+            }
+          },
+          "genericList": {
+            "addNew": "Adicionar novo valor",
+            "update": "Atualizar valor",
+            "clearList": "Limpar lista",
+            "clearListMsg": "Todos os itens serão excluídos"
+          }
+        },
+        "builtinRules": {
+          "tag": "Integrada",
+          "bypassLan": "Ignorar LAN",
+          "systemDirect": {
+            "apple": "Serviços da Apple",
+            "microsoft": "Serviços da Microsoft",
+            "android": "Serviços do Android",
+            "linux": "Atualizações do Linux"
+          },
+          "blockAds": "Bloquear anúncios e malware",
+          "bypassRegion": "Ignorar sites da região $region"
+        },
+        "appBasedRouting": {
+          "title": "Roteamento por aplicativo",
+          "hideSysApps": "Ocultar aplicativos do sistema",
+          "listTitle": {
+            "bypass": "Aplicativos ignorados",
+            "proxy": "Aplicativos com proxy"
+          },
+          "chooseApps": "Escolher aplicativos",
+          "apps": {
+            "one": "aplicativo",
+            "other": "aplicativos"
+          },
+          "moreApps": {
+            "one": "+$n aplicativo",
+            "other": "+$n aplicativos"
+          },
+          "autoTag": "Auto",
+          "outsideVpn": "Fora da VPN",
+          "ruleWontApply": "Fora da VPN · a regra não será aplicada",
+          "notInstalled": "Não instalado",
+          "share": {
+            "invite": "Ajude a melhorar a seleção automática",
+            "removed": {
+              "one": "$n removido",
+              "other": "$n removidos"
+            },
+            "added": {
+              "one": "$n adicionado",
+              "other": "$n adicionados"
+            },
+            "title": "Compartilhe suas alterações",
+            "action": "Continuar no GitHub"
+          },
+          "options": {
+            "import": {
+              "clipboard": "Importar seleção da área de transferência",
+              "file": "Importar seleção de um arquivo",
+              "msg": "A importação substitui suas seleções atuais. Continuar?"
+            },
+            "export": {
+              "clipboard": "Copiar seleção para a área de transferência",
+              "file": "Exportar seleção para um arquivo"
+            },
+            "clearAllSelections": "Limpar todas as seleções"
+          },
+          "modes": {
+            "proxy": "Apenas proxy",
+            "bypass": "Ignorar"
+          },
+          "autoSelection": {
+            "title": "Seleção automática baseada na região $region",
+            "performNow": "Atualizar agora",
+            "updated": {
+              "zero": "Atualizada hoje",
+              "one": "Atualizada há $n dia",
+              "other": "Atualizada há $n dias"
+            },
+            "noList": "Nenhuma lista para esta região",
+            "loadFailed": "Não foi possível carregar a lista",
+            "restore": {
+              "one": "Restaurar $n seleção automática",
+              "other": "Restaurar $n seleções automáticas"
+            },
+            "restored": {
+              "one": "$n seleção automática restaurada",
+              "other": "$n seleções automáticas restauradas"
+            }
+          }
+        },
+        "region": "Região",
+        "regions": {
+          "ir": "Irã (ir)",
+          "cn": "China (cn)",
+          "ru": "Rússia (ru)",
+          "af": "Afeganistão (af)",
+          "id": "Indonésia (id)",
+          "tr": "Turquia (tr)",
+          "br": "Brasil (br)",
+          "other": "Outro"
+        },
+        "resolveDestination": "Resolver destino",
+        "ipv6Route": "IPv6",
+        "ipv6RouteHelpTitle": "Por que o IPv6 está desativado?",
+        "ipv6RouteTurnOnTitle": "Ativar o IPv6?",
+        "ipv6RouteTurnOn": "Ativar",
+        "ipv6RouteHelp": "A maioria dos proxies não tem IPv6 na saída.\n\nUma conexão que o proxy não consegue transportar falha logo depois de abrir, e os navegadores nunca tentam de novo por IPv4, então o Google e o YouTube não carregam.\n\nQuando ativado, cada proxy é verificado uma vez no teste de conexão. O IPv6 é usado só por um proxy que o suporta; todo o resto passa por IPv4, sem que você perceba.\n\nO IPv6 sempre passa por dentro da VPN, nunca por fora.",
+        "ipv6Modes": {
+          "ipv4Only": "Desativado (somente IPv4)",
+          "preferIpv4": "IPv4 primeiro",
+          "preferIpv6": "IPv6 primeiro",
+          "ipv4OnlyDescription": "Os aplicativos usam somente IPv4. O IPv6 é recusado de imediato.",
+          "preferIpv4Description": "IPv4 primeiro. IPv6 só por um proxy verificado que o suporte.",
+          "preferIpv6Description": "IPv6 primeiro, só por um proxy verificado que o suporte."
+        }
+      },
+      "dns": {
+        "title": "DNS",
+        "remoteDns": "DNS remoto",
+        "remoteDnsDomainStrategy": "Estratégia de domínio de DNS remoto",
+        "directDns": "Resolvedor de servidor de saída (direto)",
+        "directDnsDomainStrategy": "Estratégia de domínio de saída",
+        "enableFakeDns": "Ativar DNS falso",
+        "domainStrategy": {
+          "auto": "Automático",
+          "preferIpv6": "Preferir IPv6",
+          "preferIpv4": "Preferir IPv4",
+          "ipv4Only": "Apenas IPv4",
+          "ipv6Only": "Apenas IPv6"
+        }
+      },
+      "inbound": {
+        "title": "Entrada",
+        "serviceMode": "Modo de serviço",
+        "serviceModes": {
+          "proxy": "Apenas serviço de proxy",
+          "systemProxy": "Definir proxy do sistema",
+          "tun": "VPN",
+          "router": "Roteador (rede inteira)"
+        },
+        "shortServiceModes": {
+          "proxy": "Proxy",
+          "systemProxy": "Proxy do sistema",
+          "tun": "VPN",
+          "router": "Roteador"
+        },
+        "strictRoute": "Roteamento estrito",
+        "tunImplementation": "Implementação de TUN",
+        "tunImplementations": {
+          "sing15": "Sing 15",
+          "mixed": "Misto",
+          "system": "Sistema",
+          "gvisor": "gVisor"
+        },
+        "mixedPort": "Porta do proxy (SOCKS5/4, HTTP)",
+        "tproxyPort": "Porta de proxy transparente",
+        "directPort": "Porta direta",
+        "redirectPort": "Porta de redirecionamento",
+        "lanSharing": "Compartilhamento seguro de VPN",
+        "connectionSharing": "Compartilhamento de conexão",
+        "qrCode": "Código QR",
+        "closedInVpn": "fechado no modo VPN, a menos que compartilhado",
+        "proxySecret": "Segredo do proxy",
+        "noSecret": "Sem segredo: qualquer app ou dispositivo que alcance a porta pode usá-la",
+        "generateSecret": "Gerar novo",
+        "removeSecret": "Remover o segredo?",
+        "removeSecretMsg": "Sem segredo, qualquer app neste dispositivo, e qualquer dispositivo da rede ao compartilhar, pode usar o proxy sem usuário nem senha. Remova por sua conta e risco.",
+        "localProxy": "Proxy local",
+        "localProxyInVpn": "Manter aberto no modo VPN",
+        "localProxyInVpnHint": "Os apps já usam a VPN; só para apps configurados com o proxy",
+        "localProxyAuth": "Exigir senha",
+        "localProxyAuthHint": "Alguns apps, como navegadores, não conseguem enviar senha SOCKS",
+        "notAsSystemProxy": "Não é pedida como proxy do sistema, que não consegue enviá-la",
+        "lanGroup": "Compartilhar na rede local",
+        "lanSharingPort": "Porta de compartilhamento",
+        "otherPorts": "Outras portas",
+        "closedInVpnLocal": "fechada no modo VPN"
+      },
+      "tlsTricks": {
+        "title": "Truques de TLS",
+        "enable": "Ativar fragmento",
+        "packets": "Pacotes de fragmentação",
+        "packetsTlsHello": "TLS Hello",
+        "packets1_1": "1-1",
+        "packets1_2": "1-2",
+        "packets1_3": "1-3",
+        "packets1_4": "1-4",
+        "packets1_5": "1-5",
+        "size": "Tamanho do fragmento",
+        "sleep": "Atraso do fragmento",
+        "mixedSniCase": {
+          "enable": "Ativar maiúsculas/minúsculas mistas no SNI"
+        },
+        "padding": {
+          "enable": "Ativar padding",
+          "size": "Tamanho do padding"
+        }
+      },
+      "chain": {
+        "quick": {
+          "off": "Desativado",
+          "extraSecurity": {
+            "title": "Segurança extra",
+            "subtitle": "Quando você não confia no proxy",
+            "ipBy": "Seu IP é definido por $mode",
+            "notTracked": "Seu provedor de VPN não consegue ver seu tráfego",
+            "forPublic": "Bom para proxies públicos e anônimos",
+            "slower": "Pode reduzir a velocidade"
+          },
+          "unblocker": {
+            "title": "Desbloqueador de proxy",
+            "subtitle": "Faz o proxy passar pela filtragem",
+            "mayConnect": "Um proxy filtrado pode conectar",
+            "personalOnly": "Útil apenas para um proxy pessoal",
+            "notForPublic": "Não é adequado para proxies públicos",
+            "slower": "O proxy fica um pouco mais lento"
+          }
+        },
+        "title": "Cadeia",
+        "subtitle": "Segurança extra & desbloqueador",
+        "needProfile": "Adicione um perfil primeiro para usar a cadeia",
+        "finalIp": "IP final",
+        "levels": {
+          "app": {
+            "title": "App",
+            "msg": "Ponto de início: o tráfego do seu app entra na cadeia aqui e passa pelas camadas seguintes para se preparar para o bypass final"
+          },
+          "extraSecurity": {
+            "title": "Segurança extra",
+            "msg": "Adiciona um escudo extra para manter seus dados privados, mesmo que seu perfil principal não seja confiável"
+          },
+          "mainProfile": {
+            "title": "Perfil principal"
+          },
+          "unblocker": {
+            "title": "Desbloqueador",
+            "msg": "Ajuda a contornar restrições de rede. Se o auxiliar conectar, seu perfil principal ainda pode funcionar mesmo que esteja bloqueado no momento."
+          },
+          "filtering": {
+            "title": "Filtragem",
+            "msg": "Saída final: seu tráfego passa pelas camadas ativas, que podem ser Segurança extra, Perfil principal ou Desbloqueador. Depois que os efeitos são aplicados, ele é roteado para contornar a filtragem da rede local."
+          }
+        },
+        "warp": {
+          "missingConfig": "Configuração WARP ausente",
+          "licenseKey": "Chave de licença",
+          "tunnel": "Túnel",
+          "cleanIp": "IP limpo",
+          "port": "Porta",
+          "noise": {
+            "count": "Contagem de ruído",
+            "mode": "Modo de ruído",
+            "size": "Tamanho do ruído",
+            "delay": "Atraso do ruído",
+            "modes": {
+              "standard": "Padrão",
+              "random": "Aleatório",
+              "quic": "QUIC (HTTPS)",
+              "quicMimic": "Handshake QUIC",
+              "dns": "DNS (google.com)",
+              "dnsCloudflare": "DNS (cloudflare.com)",
+              "sip": "SIP (chamada VoIP)",
+              "stun": "STUN (chamada de vídeo)"
+            },
+            "title": "Ruído do WireGuard"
+          },
+          "endpoint": "Ponto de conexão",
+          "endpointSources": {
+            "profile": "Atribuído pela Cloudflare",
+            "scan": "Varredura",
+            "custom": "Personalizado"
+          },
+          "customServer": "Endereço",
+          "mtu": "MTU",
+          "customized": "Personalizado",
+          "scanner": {
+            "title": "Scanner",
+            "searchNoise": "Ruído da busca",
+            "maxRtt": "RTT máx. (ms)",
+            "timeout": "Tempo limite da sondagem (ms)",
+            "count": "Endereços a sondar",
+            "concurrency": "Sondagens paralelas",
+            "ports": "Portas",
+            "cidrs": "Intervalos"
+          },
+          "masque": {
+            "title": "MASQUE",
+            "vhttp": "Versão do HTTP",
+            "serverName": "Nome do servidor",
+            "useIpv6": "Preferir IPv6",
+            "udpTimeout": "Tempo limite do UDP (s)",
+            "keepalive": "Keepalive do UDP (s)",
+            "packetSize": "Tamanho inicial do pacote",
+            "reconnectDelay": "Atraso para reconectar (s)",
+            "tlsInsecure": "Ignorar verificação do TLS",
+            "fragment": "Fragmentar TLS",
+            "fragmentDelay": "Atraso de fallback da fragmentação (ms)",
+            "recordFragment": "Fragmentar registros TLS",
+            "ech": "Encrypted Client Hello",
+            "echConfig": "Configuração do ECH",
+            "echQueryServerName": "Nome da consulta do ECH"
+          },
+          "awg": {
+            "title": "AmneziaWG",
+            "jc": "Pacotes de lixo",
+            "jmin": "Tamanho mín. do lixo",
+            "jmax": "Tamanho máx. do lixo"
+          }
+        },
+        "psiphon": {
+          "selectServerRegion": "Selecionar região do servidor",
+          "regions": {
+            "auto": "@:common.auto",
+            "at": "Áustria (at)",
+            "au": "Austrália (au)",
+            "be": "Bélgica (be)",
+            "bg": "Bulgária (bg)",
+            "ca": "Canadá (ca)",
+            "ch": "Suíça (ch)",
+            "cz": "República Tcheca (cz)",
+            "de": "Alemanha (de)",
+            "dk": "Dinamarca (dk)",
+            "ee": "Estônia (ee)",
+            "es": "Espanha (es)",
+            "fi": "Finlândia (fi)",
+            "fr": "França (fr)",
+            "gb": "Reino Unido (gb)",
+            "hr": "Croácia (hr)",
+            "hu": "Hungria (hu)",
+            "ie": "Irlanda (ie)",
+            "in": "Índia (in)",
+            "it": "Itália (it)",
+            "jp": "Japão (jp)",
+            "lv": "Letônia (lv)",
+            "nl": "Países Baixos (nl)",
+            "no": "Noruega (no)",
+            "pl": "Polônia (pl)",
+            "pt": "Portugal (pt)",
+            "ro": "Romênia (ro)",
+            "rs": "Sérvia (rs)",
+            "se": "Suécia (se)",
+            "sg": "Singapura (sg)",
+            "sk": "Eslováquia (sk)",
+            "us": "Estados Unidos (us)"
+          }
+        },
+        "profile": {
+          "selectProfile": "Selecionar perfil",
+          "conduitPairingId": "ID de emparelhamento Conduit"
+        }
+      }
+    }
+  },
+  "components": {
+    "stats": {
+      "connection": "Conexão",
+      "traffic": "Tráfego",
+      "trafficLive": "Tráfego ao vivo",
+      "trafficTotal": "Tráfego total",
+      "uplink": "Envio",
+      "downlink": "Recebimento",
+      "speed": "Velocidade",
+      "totalTransferred": "Total transferido"
+    },
+    "subscriptionInfo": {
+      "upload": "Upload",
+      "download": "Download",
+      "total": "Tráfego total",
+      "expireDate": "Data de validade",
+      "expired": "Expirado",
+      "noTraffic": "Cota esgotada",
+      "remainingDuration(plural, param=days)": {
+        "one": "Resta $days dia",
+        "other": "Restam $days dias"
+      },
+      "remainingUnlimited": "Ilimitado",
+      "remainingTrafficSemanticLabel": "${consumed} de ${total} de tráfego consumido",
+      "remainingTraffic": "Tráfego restante",
+      "openWebPage": "Abrir página web",
+      "support": "Suporte",
+      "openLinkTitle": "Abrir este link?",
+      "openLinkAction": "Abrir"
+    }
+  },
+  "dialogs": {
+    "sortProfiles": {
+      "title": "Ordenar por",
+      "sort": {
+        "name": "Alfabeticamente",
+        "lastUpdate": "Última atualização"
+      },
+      "direction": {
+        "newestFirst": "Mais recentes primeiro",
+        "oldestFirst": "Mais antigos primeiro"
+      }
+    },
+    "warpLicense": {
+      "title": "Consentimento do Cloudflare WARP",
+      "description(rich)": "O Cloudflare WARP é um provedor de VPN WireGuard gratuito. Ao ativar esta opção, você concorda com os ${tos(Termos de serviço)} e a ${privacy(Política de privacidade)} do Cloudflare WARP."
+    },
+    "psiphonLicense": {
+      "title": "Contrato de licença do Psiphon",
+      "description(rich)": "Ao usar o Psiphon, você concorda com os ${tos(Termos de serviço)} e reconhece a ${privacy(Política de privacidade)}. Leia com atenção antes de continuar."
+    },
+    "newVersion": {
+      "title": "Atualização disponível",
+      "msg": "Uma nova versão do @:common.appTitle está disponível. Atualizar agora?",
+      "currentVersion": "Versão atual",
+      "newVersion": "Nova versão",
+      "changelog": "Novidades",
+      "updateNow": "Atualizar agora",
+      "downloading": "Baixando…",
+      "installing": "Iniciando o instalador…",
+      "allowInstall": "Permita que o Vipro VPN instale apps nas configurações que abriram e tente de novo.",
+      "failed": "Não foi possível instalar a atualização.",
+      "openPage": "Abrir a página da versão",
+      "tryAgain": "Tentar de novo"
+    },
+    "confirmation": {
+      "settings": {
+        "import": {
+          "msg": "Isso sobrescreve todas as opções de configuração com os valores importados. Continuar?"
+        }
+      },
+      "profile": {
+        "delete": {
+          "title": "Excluir perfil",
+          "msg": "Excluir este perfil? Não é possível desfazer."
+        }
+      },
+      "appList": {
+        "import": {
+          "msg": "Isso substitui seus aplicativos de Ignorar e Apenas proxy. Continuar?"
+        }
+      },
+      "routeRule": {
+        "delete": {
+          "title": "Excluir regra",
+          "msg": "Excluir a regra “$rulename”? Não é possível desfazer."
+        }
+      },
+      "addProfileByDeepLinkWarning": {
+        "title": "Adicionar perfil?",
+        "message": "Um link externo de “${host}” quer adicionar um novo perfil. Importar?"
+      },
+      "importRouteRuleByDeepLinkWarning": {
+        "title": "Importar regra de roteamento?",
+        "message": "As regras de roteamento decidem por onde o seu tráfego passa.\nSó importe de uma fonte em que você confia."
+      }
+    },
+    "adminBgService": {
+      "vpnNeedsAdmin": {
+        "title": "Permissão de administrador necessária",
+        "vpnMode": "Modo VPN",
+        "allApps": "Todos os aplicativos",
+        "recommended": "Recomendado",
+        "systemProxyMode": "Proxy do sistema",
+        "someApps": "Navegadores e a maioria dos aplicativos",
+        "switched": "Mudou para o modo de proxy do sistema. Você pode alterar isso em Configurações.",
+        "waitingTitle": "Aguardando permissão de administrador",
+        "waitingMsg": "O Vipro VPN está esperando você permitir o modo VPN.",
+        "waitingWhere": "Na janela que abriu:",
+        "waitingWindows": "Clique em “Sim”.",
+        "waitingMac": "Digite a senha do seu Mac e confirme.",
+        "waitingLinux": "Digite sua senha e confirme.",
+        "back": "Voltar",
+        "needsAdmin": "Exige administrador, uma vez",
+        "needsAdminAppImage": "Exige administrador a cada início",
+        "noAdmin": "Sem necessidade de administrador",
+        "someAppsExcept": "O Telegram e alguns aplicativos ficam de fora",
+        "useVpn": "Usar o modo VPN",
+        "useSystemProxy": "Usar o proxy do sistema",
+        "helpTooltip": "O que é isto?",
+        "helpWhatTitle": "Como funciona",
+        "helpProsTitle": "Pontos positivos",
+        "helpConsTitle": "Tenha em mente",
+        "helpVpn": {
+          "what": "O Vipro VPN adiciona uma rede virtual ao seu computador, e o tráfego de internet de cada aplicativo passa por ela automaticamente: navegadores, Telegram, jogos, atualizações e o resto. Nada precisa ser configurado em cada aplicativo.",
+          "pros": [
+            "Todos os aplicativos passam pelo Vipro VPN, sem configurações em cada um.",
+            "Aplicativos que ignoram as configurações de proxy, como o Telegram e jogos, também funcionam.",
+            "As consultas de nomes (DNS) também passam pelo Vipro VPN, então sites bloqueados dessa forma também abrem."
+          ],
+          "cons": [
+            "Na primeira vez, o computador pede permissão de administrador para instalar o serviço em segundo plano do Vipro VPN. Depois disso, ele conecta sem perguntar.",
+            "Desative outros aplicativos de VPN enquanto usa este: dois ao mesmo tempo atrapalham um ao outro."
+          ]
+        },
+        "helpSystemProxy": {
+          "what": "O Vipro VPN altera a configuração de proxy do seu computador. Os aplicativos que seguem essa configuração, como os navegadores, enviam seu tráfego pelo Vipro VPN; os demais se conectam diretamente, como se o Vipro VPN estivesse desligado.",
+          "pros": [
+            "Não exige permissão de administrador.",
+            "Rápido de ativar e desativar, e o Vipro VPN restaura a configuração quando você desconecta.",
+            "Funciona junto com outras ferramentas de rede do seu computador."
+          ],
+          "cons": [
+            "Aplicativos que ignoram o proxy do sistema, como o Telegram, muitos jogos e algumas ferramentas de atualização, não ficam protegidos.",
+            "Se eles pararem de funcionar, escolha o modo VPN."
+          ]
+        }
+      },
+      "proxyNeedsAdmin": {
+        "title": "Permissão de administrador recomendada",
+        "msg": "Algumas configurações deste perfil funcionam melhor com permissão de administrador. Você pode executar com permissão de administrador, ou continuar sem ela e desativar essas configurações para esta conexão.",
+        "seeConfigs": "Mostrar configurações",
+        "hideConfigs": "Ocultar configurações",
+        "neverAskAgain": "Não perguntar de novo para este perfil",
+        "runAsAdmin": "Executar como administrador",
+        "continueWithoutAdmin": "Continuar sem permissão de administrador",
+        "elevationFailedTitle": "Não foi possível obter a permissão de administrador",
+        "elevationFailedMsg": "A solicitação de administrador foi negada ou falhou. Tente de novo ou continue sem permissão de administrador para esta conexão.",
+        "tryAgain": "Tentar de novo"
+      }
+    },
+    "experimentalNotice": {
+      "title": "Recursos experimentais em uso",
+      "msg": "Você ativou alguns recursos experimentais que podem afetar a qualidade da conexão e causar erros inesperados. Você sempre pode alterar ou redefinir essas opções nas Configurações.",
+      "disable": "Não mostrar novamente"
+    },
+    "noActiveProfile": {
+      "title": "Escolha um perfil",
+      "msg": "Vamos começar. Adicione um perfil de conexão com os detalhes do seu servidor VPN.\n\nAinda não tem servidor? Sem problema. O guia abaixo mostra como criar um de graça.",
+      "helpBtn": {
+        "label": "Mostre-me como",
+        "url": "https://hiddify.com/manager/"
+      }
+    },
+    "unknownDomainsWarning": {
+      "title": "Verifique este link primeiro",
+      "cannotVerify": "Este link não está verificado",
+      "avoidIfUnsure": "Se você não tiver total certeza, não pague nem compartilhe informações sensíveis",
+      "ownResponsibility": "Você continua por sua própria conta e risco",
+      "open": "Abrir",
+      "openIn": "Abrir (${seconds})"
+    },
+    "proxyInfo": {
+      "fullTag": "Tag completa",
+      "type": "Tipo",
+      "status": "Status",
+      "testTime": "Hora do teste",
+      "testDelay": "Latência do teste",
+      "isSelected": "Selecionado",
+      "isGroup": "Grupo",
+      "isSecure": "Seguro",
+      "port": "Porta",
+      "host": "Host",
+      "ip": "IP",
+      "countryCode": "Código do país",
+      "region": "Região",
+      "city": "Cidade",
+      "asn": "ASN",
+      "organization": "Organização",
+      "location": "Localização",
+      "postalCode": "Código postal",
+      "download": "Download",
+      "upload": "Upload",
+      "ping": "Ping",
+      "speed": "Velocidade",
+      "server": "Servidor",
+      "country": "País",
+      "tapToTest": "Toque para testar",
+      "error": "Por que falhou",
+      "keepLoaded": "Fixar proxy",
+      "keepLoadedBody": "Ele continua carregado e testado junto com os mais rápidos, qualquer que seja o ping."
+    },
+    "windowClosing": {
+      "askEachTime": "Perguntar sempre",
+      "alertMessage": "Ocultar ou sair do aplicativo?",
+      "remember": "Lembrar minha escolha"
+    },
+    "qrCode": {
+      "copyFullLink": "Copiar link completo",
+      "copied": "Copiado",
+      "lanLine": "SOCKS5 · somente a mesma rede",
+      "noLocalNetwork": "Nenhuma rede local encontrada",
+      "ip": "IP",
+      "port": "Porta",
+      "username": "Nome de usuário",
+      "password": "Senha",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha"
+    },
+    "qrScanner": {
+      "notFound": "Nenhum código QR encontrado nesta imagem"
+    },
+    "crashReport": {
+      "recommended": "Recomendado",
+      "email": "E-mail",
+      "localOnly": "Somente local",
+      "localOnlyMsg": "Nada é enviado: guarde, veja o conteúdo ou envie você mesmo depois.",
+      "scrubSecrets": "Removendo IPs, domínios e chaves",
+      "encryptingLogs": "Criptografando os logs",
+      "notEncrypted": "Os logs não estão criptografados",
+      "title": "O Vipro VPN fechou inesperadamente da última vez",
+      "msg": "Envie um relatório para corrigirmos. Os logs vão junto.",
+      "sendHiddify": "Enviar para o Vipro VPN",
+      "sendHiddifyMsg": "O app envia o relatório sozinho",
+      "sent": "Relatório enviado. Obrigado!",
+      "sendFailed": "Não foi possível enviar o relatório. Tente por e-mail ou Telegram.",
+      "subject": "Relatório de falha do Vipro VPN",
+      "problemTitle": "Relatar um problema",
+      "problemMsg": "Conte o que deu errado. Os logs vão junto.",
+      "description": "O que aconteceu? (opcional)",
+      "descriptionHint": "O que você fez, o que esperava e o que viu em vez disso",
+      "problemSubject": "Relatório de problema do Vipro VPN",
+      "back": "Voltar",
+      "chooseHow": "Como você quer enviar?",
+      "steps": {
+        "preparing": "Coletando logs e configurações…",
+        "prepareFailed": "Não foi possível preparar o relatório. Volte e tente de novo.",
+        "uploading": "Enviando…",
+        "save": "Salve o relatório",
+        "saveDesktopMsg": "Escolha onde guardá-lo",
+        "saveMobileMsg": "No menu, escolha Save to Files ou Downloads",
+        "openBot": "Abra o bot de suporte e toque em Start",
+        "openBotButton": "Abrir bot",
+        "openMail": "Abra seu app de e-mail",
+        "openMailMsg": "Uma nova mensagem para $address com o assunto já preenchido",
+        "openMailButton": "Abrir e-mail",
+        "attachSend": "Anexe o relatório à nova mensagem e envie",
+        "openGithub": "Abra uma nova issue no GitHub",
+        "openGithubMsg": "Entre no GitHub. Sua descrição, plataforma, versão e sistema já estão preenchidos.",
+        "openGithubButton": "Abrir GitHub",
+        "dropInIssue": "Anexe o relatório e pressione Create",
+        "telegramPrivate": "Privado: só a equipe de suporte do Vipro VPN vê o relatório.",
+        "emailPrivate": "Privado: só a equipe do Vipro VPN lê o relatório.",
+        "attachInChat": "Anexe o relatório no chat do bot e envie",
+        "attachHow": "Arraste o arquivo para dentro ou use o clipe",
+        "dropInIssueHow": "Arraste o arquivo para Additional Context ou toque na barra abaixo dessa caixa",
+        "ready": "Relatório pronto",
+        "saveUnencryptedCopy": "Salvar uma cópia sem criptografia"
+      },
+      "trace": {
+        "offerTitle": "Pegue o problema no flagra",
+        "offerMsg": "Ative os logs detalhados, faça o problema acontecer de novo e depois envie. Assim achamos a causa bem mais rápido.",
+        "step1": "Os logs detalhados ficam ativos por $minutes minutos",
+        "step1Msg": "Depois eles desligam sozinhos",
+        "step2": "Conecte de novo e faça o problema acontecer",
+        "step2Msg": "Faça exatamente o que você fez quando deu errado",
+        "step2Connected": "O Vipro VPN se reconecta sozinho para começar a registrar. Agora repita o que deu errado antes.",
+        "step3": "Volte aqui e envie seu relatório",
+        "step3Msg": "Abra de novo “Relatar um problema” e descreva o que você viu",
+        "privacy": "IPs, domínios e chaves são removidos antes de qualquer coisa sair do seu dispositivo. Os logs voltam ao normal após $minutes minutos.",
+        "start": "Ativar logs detalhados",
+        "skip": "Pular",
+        "gotIt": "Entendi",
+        "connect": "Conectar",
+        "onTitle": "Logs detalhados ativados",
+        "onMsg": "Vá fazer o problema acontecer. Volte aqui quando tiver visto.",
+        "bannerTitle": "Logs detalhados · faltam $time",
+        "bannerMsg": "Descreva o que aconteceu e toque em Continuar",
+        "stop": "Parar",
+        "ended": "Os logs detalhados terminaram. Envie o relatório em “Relatar um problema”."
+      },
+      "send": "Enviar relatório"
+    },
+    "keepTop": {
+      "title": "Uma assinatura grande",
+      "subtitle": "$count proxies · executar todos gasta bateria, dados e memória",
+      "hint": "Você pode ativar todos de novo a qualquer momento, no fim da lista de proxies.",
+      "keeping": "Os $keep mais rápidos rodam, os demais pausam",
+      "all": "Todos os $count rodam",
+      "keep": "Manter os $keep mais rápidos",
+      "useAll": "Usar todos os $count",
+      "howMany": "Quantos manter ativos",
+      "pickByHand": "Escolher os proxies você mesmo",
+      "region": "Região",
+      "anyRegion": "Qualquer região",
+      "keepAnswering": "Manter os que funcionam",
+      "keepingAnswering": "Só os que funcionam ficam em execução",
+      "answering": "Funcionando",
+      "everyOne": "Todos",
+      "quick": "Teste rápido",
+      "quickHint": "Para assim que os mais rápidos são encontrados",
+      "quickHelp": "O que ele faz?",
+      "quickFirst": "Os mais rápidos da última vez são testados primeiro",
+      "quickStop": "O teste para quando os demais já foram mais lentos antes",
+      "quickNew": "Proxies novos e os não testados há um dia são sempre testados"
+    },
+    "keepTags": {
+      "title": "Escolher proxies",
+      "hint": "Só estes rodam, toda vez que você conecta.",
+      "search": "Pesquisar",
+      "all": "Selecionar tudo",
+      "none": "Limpar",
+      "run": "Usar estes $n",
+      "sort": "Ordenar",
+      "sortProfile": "Ordem do perfil",
+      "sortPing": "Ping",
+      "sortDownload": "Download",
+      "sortUpload": "Upload",
+      "selectFastest": "Os $n mais rápidos",
+      "statusChosen": "Escolhidos",
+      "statusAnswering": "Respondem",
+      "statusPaused": "Pausados",
+      "paused": "$n proxies estão pausados: não têm ping e não podem ser testados.",
+      "wake": "Ativar todos para testar",
+      "offline": "Conecte para ver o ping e testá-los.",
+      "offlineTitle": "Não conectado",
+      "shown": "$n exibidos",
+      "noMatch": "Nenhum proxy corresponde",
+      "chosenHint": "Toque em um proxy acima para escolhê-lo",
+      "allShown": "Todos estão na lista acima",
+      "notShown": "Não exibidos:",
+      "protocol": "Protocolo",
+      "country": "País",
+      "anyProtocol": "Qualquer protocolo",
+      "anyCountry": "Qualquer país",
+      "otherCountries": "Outros"
+    },
+    "localProxy": {
+      "steps": [
+        "Abra as configurações de proxy do app",
+        "Escolha SOCKS5 ou HTTP",
+        "Insira os valores abaixo · toque para copiar",
+        "Mantenha o Vipro VPN conectado"
+      ],
+      "hint": "Modo proxy · como usar",
+      "setPassword": "Definir senha",
+      "removePassword": "Remover senha",
+      "manual": "Manual",
+      "dontShowAgain": "Não mostrar novamente",
+      "thisDevice": "Este dispositivo",
+      "otherDevices": "Outros dispositivos",
+      "server": "Servidor",
+      "noPassword": "Nenhuma senha definida",
+      "turnOnSharing": "Ativar compartilhamento",
+      "copyLink": "Copiar link",
+      "telegramLink": "Link do Telegram",
+      "fullLink": "Link completo",
+      "portRange": "Use uma porta de 1024 a 65535",
+      "passwordTooShort": "Pelo menos 4 caracteres",
+      "edit": "Editar"
+    },
+    "dbNewerThanApp": {
+      "title": "Os dados salvos são de uma versão mais nova",
+      "msg": "Seus perfis e configurações foram salvos por uma versão mais nova do Vipro VPN, e esta versão mais antiga não consegue lê-los. Instale a versão mais recente para mantê-los ou exclua-os para usar esta versão.",
+      "deleteData": "Apagar dados",
+      "deleteConfirm": "Os dados salvos serão apagados. Suas assinaturas e perfis locais são adicionados de volta quando possível; tudo o mais salvo pela versão mais nova será perdido.",
+      "downloadLatest": "Baixar a versão mais recente"
+    },
+    "dbBroken": {
+      "title": "Não foi possível abrir os dados salvos",
+      "msg": "O Vipro VPN não conseguiu abrir seus perfis salvos. Apague os dados salvos para começar de novo: suas assinaturas e perfis locais são adicionados de volta quando possível, e suas configurações são mantidas.",
+      "wipeData": "Apagar dados",
+      "wipeConfirm": "Os dados salvos serão apagados e o Vipro VPN começa de novo. Os perfis que ainda puderem ser lidos são adicionados de volta; o resto não pode ser recuperado.",
+      "copyError": "Copiar erro"
+    },
+    "telegramChannel": {
+      "title": "Entre no Vipro VPN no Telegram",
+      "msg": "Siga o canal oficial do Vipro VPN para ver notícias, novas versões e dicas para continuar conectado.",
+      "join": "Entrar no canal"
+    }
+  },
+  "connection": {
+    "tapToConnect": "Toque para conectar",
+    "connect": "Conectar",
+    "connecting": "Conectando…",
+    "waiting": "Buscando a liberdade…",
+    "noAvailableProxies": "Falha na conexão",
+    "hotReloading": "Aplicando alterações…",
+    "connected": "Conectado",
+    "disconnect": "Desconectar",
+    "disconnecting": "Desconectando…",
+    "failed": "Não foi possível conectar",
+    "slow": "Está demorando mais que o normal…",
+    "tapToRetry": "Toque para tentar de novo",
+    "errorDetails": "Detalhes do erro",
+    "reconnect": "Reconectar",
+    "reconnectMsg": "Reconectando para aplicar as alterações…",
+    "health": {
+      "title": "Verificação da conexão",
+      "allGood": "Seu tráfego está passando",
+      "pickDead": "O proxy selecionado não está respondendo",
+      "hopPending": "${chain} está conectando…",
+      "hopFailed": "${chain} não conseguiu se conectar",
+      "coreTesting": "Testando os servidores…",
+      "coreNone": "Nenhum servidor responde",
+      "fastest": "Servidor mais rápido",
+      "yourServer": "Proxy selecionado",
+      "notResponding": "Não responde",
+      "testing": "Testando…",
+      "useFastest": "Mudar para o mais rápido",
+      "hopReady": "Conectado",
+      "hopConnecting": "Conectando…",
+      "hopBroken": "Não foi possível conectar",
+      "hopNoReply": "Conectado, mas não responde",
+      "hopBlocked": "Aguardando a resposta do proxy selecionado",
+      "retry": "Testar novamente",
+      "change": "Alterar",
+      "turnOff": "Desativar"
+    }
+  },
+  "errors": {
+    "unexpected": "Erro inesperado",
+    "connection": {
+      "unexpected": "Erro de conexão inesperado",
+      "timeout": "Tempo limite de conexão esgotado",
+      "badResponse": "Resposta inválida do servidor",
+      "connectionError": "Erro de conexão",
+      "badCertificate": "Certificado inválido"
+    },
+    "profiles": {
+      "unexpected": "Erro inesperado",
+      "notFound": "Perfil não encontrado",
+      "invalidConfig": "Configuração inválida",
+      "invalidUrl": "URL inválida",
+      "canceledByUser": "Cancelado pelo usuário"
+    },
+    "download": {
+      "details": "Detalhes",
+      "errorCode": "Código do erro",
+      "technicalDetails": "Detalhes técnicos",
+      "whatToTry": "O que você pode tentar",
+      "copyDetails": "Copiar detalhes",
+      "side": {
+        "provider": "Servidor do provedor de VPN",
+        "subscription": "Sua assinatura",
+        "network": "Sua conexão",
+        "unknown": "Causa desconhecida"
+      },
+      "path": {
+        "title": "Onde parou",
+        "device": "Seu dispositivo",
+        "internet": "Internet",
+        "provider": "Provedor de VPN"
+      },
+      "serverError": {
+        "title": "O servidor do provedor de VPN está com problema",
+        "why": "O servidor do seu provedor de VPN respondeu com um erro (código $code). Seu dispositivo e o app estão bem.",
+        "tips": [
+          "Tente de novo em alguns minutos",
+          "Se continuar acontecendo, fale com seu provedor de VPN"
+        ]
+      },
+      "notFound": {
+        "title": "Assinatura não encontrada",
+        "why": "Não há nenhuma assinatura neste link.",
+        "tips": [
+          "Confira se você copiou o link inteiro",
+          "Peça um novo link ao seu provedor de VPN: a assinatura pode ter sido removida"
+        ]
+      },
+      "denied": {
+        "title": "O provedor de VPN recusou este link",
+        "why": "O servidor do provedor de VPN não aceitou esta assinatura.",
+        "tips": [
+          "Sua assinatura pode ter vencido, sido desativada ou ficado sem dados",
+          "Fale com seu provedor de VPN para verificar ou renovar"
+        ]
+      },
+      "tooManyRequests": {
+        "title": "Tentativas demais",
+        "why": "O servidor do provedor de VPN está recebendo solicitações demais de você.",
+        "tips": [
+          "Espere alguns minutos e tente de novo"
+        ]
+      },
+      "badStatus": {
+        "title": "O servidor respondeu com um erro",
+        "why": "O servidor do provedor de VPN respondeu com um erro inesperado (código $code).",
+        "tips": [
+          "Confira o link",
+          "Fale com seu provedor de VPN"
+        ]
+      },
+      "tooLarge": {
+        "title": "A assinatura é grande demais",
+        "why": "O servidor enviou mais dados do que o app consegue ler.",
+        "tips": [
+          "Verifique se este é um link de assinatura",
+          "Entre em contato com seu provedor de VPN"
+        ]
+      },
+      "noInternet": {
+        "title": "Sem conexão com a internet",
+        "why": "Seu dispositivo não está conectado à internet.",
+        "tips": [
+          "Verifique seu Wi-Fi ou dados móveis",
+          "Confirme que o modo avião está desativado"
+        ]
+      },
+      "dns": {
+        "title": "Endereço do servidor não encontrado",
+        "why": "O nome do servidor não pôde ser encontrado.",
+        "tips": [
+          "Verifique se o link tem erros de digitação",
+          "Sua rede pode estar bloqueando este endereço: tente outra rede, como dados móveis em vez de Wi-Fi",
+          "Peça outro link ao seu provedor de VPN"
+        ]
+      },
+      "certificate": {
+        "title": "O certificado do servidor não é confiável",
+        "why": "O certificado de segurança do servidor não é válido, ou algo na sua rede está interceptando a conexão.",
+        "tips": [
+          "Verifique se a data e a hora do seu dispositivo estão corretas",
+          "Tente outra rede",
+          "Entre em contato com seu provedor de VPN"
+        ]
+      },
+      "reset": {
+        "title": "Conexão interrompida, possivelmente filtrada",
+        "why": "A conexão com o servidor foi interrompida durante o estabelecimento. Isso geralmente significa que sua rede ou provedor de internet está filtrando este servidor.",
+        "tips": [
+          "Sua rede pode estar bloqueando este endereço: tente outra rede, como dados móveis em vez de Wi-Fi",
+          "Peça outro link ao seu provedor de VPN"
+        ]
+      },
+      "tls": {
+        "title": "Falha na conexão segura",
+        "why": "Não foi possível estabelecer uma conexão segura com o servidor. Sua rede pode estar filtrando.",
+        "tips": [
+          "Tente outra rede",
+          "Peça outro link ao seu provedor de VPN"
+        ]
+      },
+      "refused": {
+        "title": "O servidor recusou a conexão",
+        "why": "O servidor não está aceitando conexões. Ele pode estar fora do ar, ou o link pode estar errado.",
+        "tips": [
+          "Tente novamente mais tarde",
+          "Verifique o link",
+          "Entre em contato com seu provedor de VPN"
+        ]
+      },
+      "timeout": {
+        "title": "O servidor não respondeu",
+        "why": "O servidor não respondeu a tempo. Ele pode estar fora do ar, ou sua rede pode estar bloqueando.",
+        "tips": [
+          "Tente novamente",
+          "Sua rede pode estar bloqueando este endereço: tente outra rede, como dados móveis em vez de Wi-Fi",
+          "Entre em contato com seu provedor de VPN"
+        ]
+      },
+      "unknown": {
+        "title": "Não foi possível baixar a assinatura",
+        "why": "Algo deu errado ao baixar a assinatura.",
+        "tips": [
+          "Verifique sua conexão com a internet e o link, e tente novamente",
+          "Se continuar falhando, copie os detalhes e envie ao seu provedor de VPN"
+        ]
+      }
+    },
+    "connectivity": {
+      "unexpected": "Falha inesperada",
+      "missingVpnPermission": "Permissão de VPN ausente",
+      "missingNotificationPermission": "Permissão de notificação ausente",
+      "core": "Erro no núcleo"
+    },
+    "singbox": {
+      "serviceNotRunning": "O serviço não está em execução",
+      "missingPrivilege": "Permissão ausente",
+      "missingPrivilegeMsg": "O modo VPN não pode iniciar. Reinicie o aplicativo como administrador ou altere o modo de serviço.",
+      "tunAddressInUse": "Outra VPN está ativa",
+      "tunAddressInUseMsg": "O modo VPN não pode iniciar. Desative a outra VPN ou altere o modo de serviço.",
+      "invalidConfigOptions": "Opções de configuração inválidas",
+      "invalidConfig": "Configuração inválida",
+      "missingConfig": "A configuração deste perfil está ausente. Atualize o perfil ou adicione-o novamente."
+    },
+    "warp": {
+      "missingLicense": "Licença do WARP ausente",
+      "missingLicenseMsg": "Este perfil usa WARP. Aceite a licença do WARP para continuar."
+    },
+    "psiphon": {
+      "missingLicense": "Licença do Psiphon necessária",
+      "missingLicenseMsg": "Este perfil usa Psiphon. Aceite a licença do Psiphon para continuar."
+    }
+  }
+}

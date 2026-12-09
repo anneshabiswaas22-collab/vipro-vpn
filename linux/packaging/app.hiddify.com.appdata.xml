@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Vipro VPN AppStream Metadata
+  Place this file at: linux/packaging/myappid.appdata.xml
+-->
+<component type="desktop-application">
+  <id>app.hiddify.com</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Vipro VPN</name>
+  <summary>Modern Proxy and VPN Manager for Linux</summary>
+
+  <developer_name>Hiddify</developer_name>
+
+  <description>
+    <p>
+      Vipro VPN is an advanced proxy and VPN client built for privacy and control. 
+      It supports multiple backend protocols including V2Ray, Xray, Clash, and Sing-box, 
+      providing flexibility and performance for all kinds of network configurations.
+    </p>
+    <p>
+      Designed with simplicity in mind, Vipro VPN helps users connect securely and 
+      manage complex proxy configurations through a clean graphical interface.
+    </p>
+  </description>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/anneshabiswaas22-collab/vipro-vpn/main/docs/readme-demo/screens/phone-en.webp</image>
+      <caption>Main Interface of Vipro VPN</caption>
+    </screenshot>
+  </screenshots>
+
+  <launchable type="desktop-id">hiddify.desktop</launchable>
+
+  <icon type="stock">hiddify</icon>
+
+  <categories>
+    <category>Network</category>
+  </categories>
+
+  <keywords>
+    <keyword>Vipro VPN</keyword>
+    <keyword>Proxy</keyword>
+    <keyword>VPN</keyword>
+    <keyword>V2Ray</keyword>
+    <keyword>Nekoray</keyword>
+    <keyword>Xray</keyword>
+    <keyword>Psiphon</keyword>
+    <keyword>OpenVPN</keyword>
+  </keywords>
+
+  <mime-types>
+    <mime-type>x-scheme-handler/hiddify</mime-type>
+    <mime-type>x-scheme-handler/v2ray</mime-type>
+    <mime-type>x-scheme-handler/v2rayn</mime-type>
+    <mime-type>x-scheme-handler/v2rayng</mime-type>
+    <mime-type>x-scheme-handler/clash</mime-type>
+    <mime-type>x-scheme-handler/clashmeta</mime-type>
+    <mime-type>x-scheme-handler/sing-box</mime-type>
+  </mime-types>
+
+  <url type="homepage">https://github.com/anneshabiswaas22-collab/vipro-vpn</url>
+  <url type="bugtracker">https://github.com/anneshabiswaas22-collab/vipro-vpn/issues</url>
+  <url type="help">https://github.com/anneshabiswaas22-collab/vipro-vpn/issues</url>
+
+  <provides>
+    <binary>hiddify</binary>
+  </provides>
+
+  <releases>
+    <release version="1.0.0" date="2025-10-25">
+      <description>
+        <p>Initial Linux release of Vipro VPN with multi-protocol support and modern UI.</p>
+      </description>
+    </release>
+  </releases>
+
+  <translation type="gettext">hiddify</translation>
+
+  <custom>
+    <value key="PackageName">hiddify</value>
+    <value key="Priority">optional</value>
+    <value key="Section">x11</value>
+    <value key="InstalledSize">6604</value>
+    <value key="Essential">false</value>
+  </custom>
+</component>

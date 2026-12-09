@@ -1,0 +1,18 @@
+# Destination under hiddify-core, HTTPS repository, upstream gitlink commit
+hiddify-sing-box https://github.com/hiddify/hiddify-sing-box.git e4ec26bfb0fc0f2ff189612326e26070e8abe815
+ray2sing https://github.com/hiddify/ray2sing.git d92533c76437c5897fbc0acb5242380fef28a96f
+hiddify-sing-box/replace/MasterDnsVPN https://github.com/hiddify/MasterDnsVPN a6b693698ee8246ca415a994bb6da40d66dddba7
+hiddify-sing-box/replace/amneziawg-go https://github.com/hiddify/amneziawg-go.git a2ae165a1b3f062ce9dd3dc3353ebd1c591847a5
+hiddify-sing-box/replace/gvisor https://github.com/hiddify/gvisor.git 5618c875fd006f0f1d9b92bc2b16392fb6babc9a
+hiddify-sing-box/replace/psiphon-quic-go https://github.com/hiddify/psiphon-quic-go.git c43fd98d13a8b954ef23fd51c68b238a8d8a780e
+hiddify-sing-box/replace/psiphon-tls https://github.com/hiddify/psiphon-tls.git 3e697502354da72c121c7eb5266f3819bc8f91bd
+hiddify-sing-box/replace/quic-go https://github.com/hiddify/quic-go.git 8fcc437dcc8f174d0776f2dc3b5b0732e9f83ab3
+hiddify-sing-box/replace/sing https://github.com/hiddify/sing.git 0bead7d14fd09e2eaea206a13553b1dc8da8b7d3
+hiddify-sing-box/replace/sing-mux https://github.com/hiddify/sing-mux.git 259e52ffcce6c304d8eeef2c5241f5671d079f0f
+hiddify-sing-box/replace/sing-openvpn https://github.com/hiddify/sing-openvpn.git 5a1a991d6bb1f2bb667c63af63c405f3b34944e0
+hiddify-sing-box/replace/sing-trusttunnel https://github.com/hiddify/sing-trusttunnel.git 0df38281ad32888d30444dc824e5b08772f673c6
+hiddify-sing-box/replace/sing-tun https://github.com/hiddify/sing-tun.git d7609802c92cc2728ef4c760e6f8dc8d92827046
+hiddify-sing-box/replace/sing-vmess https://github.com/hiddify/sing-vmess.git 0ddad5cb306a928c229c00dd4d3ace7b33465059
+hiddify-sing-box/replace/soar https://github.com/hiddify/soar d7c81ce7dff97a295a90f9b61d9ef91bb903633a
+hiddify-sing-box/replace/tailscale https://github.com/hiddify/tailscale.git 955bbc6b828c60b322d0415deb4d85932df82271
+hiddify-sing-box/replace/wireguard-go https://github.com/hiddify/wireguard-go.git 70a3a2082003a8b3deea2cdb53ccda1c53fcce47

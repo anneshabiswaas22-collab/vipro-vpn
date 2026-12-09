@@ -1,0 +1,28 @@
+*.dylib
+*.dll
+*.so
+
+*cronet*
+/bin/*
+!/bin/.gitkeep
+.build
+.idea
+cert
+data
+**/*.log
+.DS_Store
+
+**/*.syso
+node_modules
+*.db
+*.json
+**/*_test.go
+
+# go-winres resource definitions for the Windows PE files (see make windows-winres)
+!/release/winres/*.json
+
+# the old WRT hash job committed the downloaded release tarball; never again
+/hiddify-core.tar.gz
+
+# local build secrets (HIDDIFY_PRIVATE_KEY, PSIPHON_CONFIG), read by the Makefile
+.env

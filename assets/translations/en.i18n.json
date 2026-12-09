@@ -1,0 +1,2170 @@
+{
+  "common": {
+    "appTitle": "Vipro VPN",
+    "start": "Start",
+    "version": "Version",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "kContinue": "Continue",
+    "undo": "Undo",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "filter": "Filter",
+    "all": "All",
+    "pause": "Pause",
+    "resume": "Resume",
+    "clear": "Clear",
+    "close": "Close",
+    "auto": "Auto",
+    "manually": "Manually",
+    "name": "Name",
+    "url": "URL",
+    "add": "Add",
+    "clipboard": "Clipboard",
+    "addToClipboard": "Copy to clipboard",
+    "qrCode": "QR code",
+    "free": "Free",
+    "warp": "WARP",
+    "fragment": "Fragment",
+    "help": "Help",
+    "save": "Save",
+    "update": "Update",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "share": "Share",
+    "edit": "Edit",
+    "delete": "Delete",
+    "discard": "Discard",
+    "import": "Import",
+    "export": "Export",
+    "later": "Later",
+    "ignore": "Ignore",
+    "quit": "Quit",
+    "notSet": "Not set",
+    "hide": "Hide",
+    "exit": "Exit",
+    "reset": "Reset",
+    "done": "Done",
+    "decline": "Decline",
+    "agree": "Agree",
+    "empty": "Empty",
+    "unknown": "Unknown",
+    "hidden": "Hidden",
+    "timeout": "Timeout",
+    "sort": "Sort",
+    "dashboard": "Dashboard",
+    "disable": "Turn off",
+    "psiphon": "Psiphon",
+    "profile": "Profile",
+    "configuration": "Configuration",
+    "file": "File",
+    "interval": {
+      "day": {
+        "zero": "",
+        "one": "$n day",
+        "other": "$n days"
+      },
+      "hour": {
+        "zero": "",
+        "one": "$n hour",
+        "other": "$n hours"
+      }
+    },
+    "msg": {
+      "permission": {
+        "denied": "Permission denied"
+      },
+      "export": {
+        "clipboard": {
+          "success": "Copied to clipboard",
+          "failure": "Failed to copy to clipboard",
+          "contentTooLarge": "Content too large. Export to a file instead."
+        },
+        "file": {
+          "success": "JSON file created",
+          "failure": "Failed to create file"
+        }
+      },
+      "import": {
+        "confirm": "Confirm import",
+        "success": "Imported",
+        "failure": "Failed to import"
+      },
+      "autoSave": {
+        "success": "Changes saved automatically"
+      }
+    }
+  },
+  "intro": {
+    "banner": "All you need for an unrestricted internet",
+    "termsAndPolicyCaution(rich)": "By continuing you agree to ${tap(@:pages.about.termsAndConditions)}",
+    "info(rich)": "Vipro VPN is based on Hiddify. ${tap_source(Open source)} and ${tap_license(License)}"
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "quickSettings": "Quick settings"
+    },
+    "proxies": {
+      "title": "Proxies",
+      "sort": "Sort proxies",
+      "testDelay": "Test delay",
+      "empty": "No proxies available",
+      "connectToSeeProxies": "Connect to see proxies",
+      "loadFailed": "Couldn’t load proxies. Tap to retry.",
+      "activeProxy": "Active proxy",
+      "unknownIp": "Unknown IP",
+      "checkingIp": "Checking IP…",
+      "switchFailed": "Couldn’t switch to this proxy. Try again.",
+      "notResponding": "Not responding",
+      "noneResponding": "No proxy is responding",
+      "deepSearch": {
+        "title": "Keep searching?",
+        "message": "${name} looked for a way through (a WARP endpoint or a Psiphon route) for a minute and found none. A deep search keeps looking with no time limit. It may take hours and use a lot of battery and CPU.",
+        "start": "Deep search",
+        "notNow": "Not now",
+        "failed": "Couldn’t start the deep search.",
+        "regionTitle": "No server in ${region}?",
+        "regionMessage": "${name} looked for a Psiphon server in ${region} for a minute and reached none: this network may block every server there. With any country, Psiphon can use many more servers, and routes through a CDN. A deep search keeps looking in ${region} only, with no time limit; it may take hours and use a lot of battery and CPU.",
+        "anyRegion": "Use any country"
+      },
+      "sortOptions": {
+        "unsorted": "Default",
+        "name": "Alphabetically",
+        "delay": "By delay",
+        "usage": "By usage",
+        "upload": "By upload speed",
+        "download": "By download speed"
+      },
+      "ipInfo": {
+        "address": "IP address",
+        "country": "Country",
+        "organization": "Organization"
+      },
+      "delay": {
+        "result": "Delay: ${delay}ms",
+        "timeout": "Delay test timeout",
+        "unavailable": "Unavailable",
+        "testing": "Delay: testing…"
+      },
+      "status": {
+        "connecting": "Connecting",
+        "registering": "Registering",
+        "failed": "Failed",
+        "ready": "Ready",
+        "searching": "Searching",
+        "reconnecting": "Reconnecting",
+        "resting": "Asleep"
+      },
+      "signalStyle": "Signal style",
+      "keepTop": {
+        "picking": "Finding the $keep fastest of $count…",
+        "pickingBody": "All the proxies are tested once; then only the fastest stay awake.",
+        "thenFastest": "After the test, only the $keep fastest$where keep running.",
+        "thenWorking": "After the test, only the working ones$where keep running.",
+        "thenAll": "After the test, only the ones$where keep running.",
+        "inRegions": " in $flags",
+        "pickingAnswering": "Testing all $count…",
+        "keptAnswering": "$n working proxies$where run",
+        "kept": "The $n fastest are running",
+        "keptFastest": "The $n fastest$where are running",
+        "keptBody": "The other $paused are asleep, to save memory, battery and data.",
+        "showAll": "Show all $count",
+        "big": "$count proxies are running",
+        "bigBody": "Keep only the $keep fastest running, to save battery and data.",
+        "keep": "Keep the $keep fastest",
+        "change": "Change",
+        "chosen": "Your $n chosen proxies are running",
+        "choose": "Choose",
+        "restingShow": "Show the $n sleeping proxies",
+        "restingHide": "Hide the sleeping proxies",
+        "restingHint": "A sleeping proxy is not loaded. Tap one to wake it: it is loaded and tested. Long press it to pin it.",
+        "restingTitle": "$n proxies are taking a nap",
+        "restingWhy": "Only the fastest stay awake, so your device stays quick and saves battery and data. Tap any of them to wake it up.",
+        "retest": "Test again",
+        "retesting": "Testing… $n left",
+        "fasterElsewhere": "$n proxies in other regions are faster",
+        "anyRegion": "Show all regions",
+        "running": "running",
+        "testing": "testing…",
+        "untested": "left to test…",
+        "modeTop": "Top $keep",
+        "modeWorking": "Working only",
+        "modeChosen": "Your picks",
+        "onlyAnswer": "Top $keep · only $n answer",
+        "working": "working",
+        "failing": "not working"
+      },
+      "upload": {
+        "test": "Test upload speed",
+        "failed": "Could not start the speed test",
+        "hint": "Tap: upload speed · Hold: download speed",
+        "hintBoth": "Tap: both speeds · Hold: download speed"
+      },
+      "speedTest": {
+        "title": "Speed test",
+        "what": "What to test",
+        "download": "Download",
+        "upload": "Upload",
+        "amount": "Amount per proxy",
+        "proxies": "Proxies to test",
+        "proxiesHint": "The fastest by ping",
+        "all": "All",
+        "fastest": "$n fastest",
+        "through": "$n MB through each of the $count fastest",
+        "throughAll": "$n MB through each of $count proxies",
+        "throughEach": "$n MB through each proxy",
+        "start": "Start test",
+        "save": "Save",
+        "testDownload": "Test download speed",
+        "both": "Both",
+        "bothWays": "down and up",
+        "amountHint": "more is more accurate",
+        "clear": "Clear saved results",
+        "cleared": "Cleared",
+        "which": "Which proxies",
+        "shown": "Shown ($n)",
+        "chosen": "Chosen ($n)"
+      },
+      "single": {
+        "share": "Share",
+        "edit": "Edit",
+        "shareTitle": "Share proxy",
+        "configHint": "This proxy alone, and any proxy it connects through. Vipro VPN imports it like any config.",
+        "editTitle": "Edit as a new profile",
+        "editMsg": "“${name}” is copied to a new profile that you can edit. The original stays as it is, since a subscription replaces its proxies on every update.",
+        "editConfirm": "Copy and edit",
+        "savedAsProfile": "Copied to the new profile “${name}”",
+        "failed": "Couldn't read this proxy's configuration"
+      },
+      "insecure": {
+        "badge": "Not secure",
+        "title": "This proxy is not secure",
+        "plaintext": "Nothing encrypts the traffic between this device and the proxy server: it uses no TLS and has no encryption of its own. Your network, your ISP or anyone filtering it can read and change what you send and receive.",
+        "noCipher": "The encryption of this proxy is turned off (method \"none\") and no TLS takes its place. Your network, your ISP or anyone filtering it can read and change what you send and receive.",
+        "weakCipher": "This proxy only scrambles the traffic with a weak method (such as table, rc4 or xor) that anyone on the way can undo, so it can be read and changed.",
+        "tlsInsecure": "This proxy uses TLS in insecure mode without a pinned certificate: it accepts any certificate, so anyone on the way can stand in for the server and read or change your traffic.",
+        "unknown": "The core marked this proxy as not secure ($reason).",
+        "advice": "Sites with HTTPS stay protected, but everything else, including DNS and the sites you visit, can be seen. Prefer a proxy with TLS, REALITY or its own encryption, or ask your provider for a secure config."
+      },
+      "serverUpgrade": {
+        "badge": "Server needs an update",
+        "title": "This server needs an update",
+        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current Vipro VPN versions, so Vipro VPN connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with Vipro VPN unless it is updated.",
+        "unknown": "This server relies on a compatibility mode ($id) that will be removed on ${date}.",
+        "advice": "If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don't, send this message to your provider.",
+        "profile": "A server of this profile needs an update"
+      }
+    },
+    "profiles": {
+      "title": "Profiles",
+      "add": "Add profile",
+      "fromPhone": {
+        "title": "Add from your phone",
+        "scan": "Scan this code with your phone's camera, paste a subscription link, and send it.",
+        "sameNetwork": "Your phone and this TV must be on the same Wi-Fi network.",
+        "noNetwork": "This TV is not on a local network. Connect it to Wi-Fi to add a link from your phone.",
+        "locked": "Too many wrong codes were tried, so this is locked. Close this and open it again for a new code.",
+        "received": "Received from your phone",
+        "from": "From $address",
+        "page": {
+          "title": "Send to Vipro VPN on your TV",
+          "intro": "Add a subscription to your TV in four quick steps, without typing it with the remote.",
+          "steps": {
+            "network": {
+              "title": "Join the same Wi-Fi",
+              "body": "Your phone and the TV must be on the same Wi-Fi network, or this page can't reach the TV."
+            },
+            "copy": {
+              "title": "Copy your link",
+              "body": "Copy the subscription link from your provider, or any proxy link or config."
+            },
+            "paste": {
+              "title": "Paste it here",
+              "body": "Tap the box below, paste the link, then tap “Send to TV”."
+            },
+            "confirm": {
+              "title": "Confirm on the TV",
+              "body": "The link shows up on the TV. Press Import with the remote. Nothing is added until you do."
+            }
+          },
+          "label": "Subscription link",
+          "hint": "Paste a subscription link or config",
+          "send": "Send to TV",
+          "sentTitle": "Sent to your TV",
+          "sent": "Now press Import on the TV to add it. You can send another link below.",
+          "empty": "Paste a link first.",
+          "footer": "This page works only while “Add profile” is open on the TV, and only on your local network."
+        }
+      },
+      "update": "Update profile",
+      "viewAllProfiles": "View all profiles",
+      "activeProfileName": "Active profile name: “${name}”",
+      "nonActiveProfileName": "Select “${name}” as active profile",
+      "freeSubNotFound": "No free subscription found",
+      "freeSubNotFoundForRegion": "No free subscription found for “${region}”",
+      "failedToLoad": "Failed to load",
+      "updateSubscriptions": "Update subscriptions",
+      "protection": {
+        "fullMsg": "This profile is encrypted by its provider. You can connect with it, but its config cannot be viewed, edited or shared.",
+        "fieldsMsg": "The servers, addresses and secrets of this profile are encrypted. You can change its other settings.",
+        "cannotUnderstand": "I do not understand this link. If it is encrypted content, enter its password.",
+        "wrongPassword": "The password is wrong. Try again.",
+        "password": "Password",
+        "showPassword": "Show password",
+        "hidePassword": "Hide password",
+        "encryptedValue": "Encrypted",
+        "replace": "Replace",
+        "unlock": "Unlock with password",
+        "unlockMsg": "Enter the decryption password the provider gave you to turn this profile into a normal one.",
+        "unlocked": "The profile is now a normal profile",
+        "cannotOpen": "This build of Vipro VPN cannot open configs encrypted for the app. Use an official build.",
+        "notALinkOrConfig": "The encrypted content could not be opened: ${reason}",
+        "persian": "Persian",
+        "english": "English",
+        "lockPassword": "Password (optional)",
+        "length": "${chars} characters, ${sms} SMS",
+        "decryptionPassword": "Decryption password (optional)",
+        "decryptionPasswordHint": "With it, and only with it, the config can be turned back into a normal one",
+        "publicKey": "Config encryption public key",
+        "publicKeyMsg": "Providers encrypt configs for Vipro VPN with this key (HiddifyCli config encrypt)."
+      },
+      "share": {
+        "title": "Share profile",
+        "configFailed": "Couldn't build the configuration",
+        "copy": "Copy",
+        "tooLargeToCopy": "Too large for the clipboard: share or save it as a file",
+        "toTv": {
+          "button": "Send to TV",
+          "scanHint": "On the TV, open Vipro VPN and tap + to add a profile, then scan the code it shows. Both devices must be on the same Wi-Fi.",
+          "sent": "Sent. Press Import on the TV to add it.",
+          "notTvCode": "That is not a Vipro VPN TV code. On the TV, tap + to add a profile to show it.",
+          "expired": "The TV no longer takes links at this code. Open the add profile screen on the TV again and scan the new code.",
+          "busy": "The TV has too many links waiting. Import or discard them on the TV, then try again.",
+          "unreachable": "Couldn't reach the TV. Make sure the phone and TV are on the same Wi-Fi network."
+        },
+        "mode": {
+          "lockStep": "Lock",
+          "lockStepHint": "Encrypt it for the Vipro VPN app",
+          "lockNone": "None",
+          "lockNoneHint": "Anyone can read it",
+          "lockFields": "Important parts",
+          "lockFieldsHint": "Servers, addresses and keys are encrypted; the rest stays editable",
+          "lockWhole": "All",
+          "lockWholeHint": "Everything is encrypted; only Vipro VPN can run it",
+          "linkOnly": "Only the link is disguised: a subscription's content comes plain from its server",
+          "noLockEncrypted": "Already encrypted: it can only be disguised",
+          "disguiseStep": "Disguise",
+          "disguiseStepHint": "Make it look like ordinary text",
+          "disguiseNone": "Normal",
+          "disguiseNoneHint": "The text as it is",
+          "methodNames": {
+            "letters": "Letters",
+            "mini": "Mini",
+            "compact": "Words",
+            "sentence": "Sentences",
+            "stealth": "Hidden",
+            "zwc": "Invisible",
+            "compressed": "Compressed"
+          },
+          "methodHints": {
+            "letters": "Letters and digits of the language, the shortest",
+            "mini": "A short code inside a sentence",
+            "compact": "A list of words, easy to read aloud",
+            "sentence": "Natural looking sentences",
+            "stealth": "Look-alike letters in ordinary text, for a few bytes only",
+            "zwc": "Invisible characters in ordinary text: messengers only, SMS may strip them",
+            "compressed": "Standard gz:// or zstd:// compression; shorter only for long text, not disguised"
+          },
+          "addDecryptionPassword": "Add a decryption password",
+          "openStep": "Opening password",
+          "openStepHint": "Needed to open the text",
+          "openNone": "None",
+          "openDevice": "Device ID",
+          "openPassword": "Password",
+          "openNoneHint": "Anyone with Vipro VPN can open it",
+          "openNoneReadableHint": "Anyone with Vipro VPN can open it, and the text itself can be read",
+          "openNoneDisguisedHint": "Disguised text is always encrypted for the Vipro VPN app: any Vipro VPN opens it",
+          "openDeviceHint": "Vipro VPN opens it by itself only on the device with this ID; elsewhere the ID is its password. Paste the receiver's ID to make it theirs. Left empty, only the Vipro VPN app is needed.",
+          "openPasswordHint": "Vipro VPN opens it only with this password. Left empty, only the Vipro VPN app is needed.",
+          "deviceId": "Device ID (HWID)",
+          "shareText": "Send text",
+          "shareTextHint": "The text itself, into a messenger or SMS",
+          "shareFile": "Send file",
+          "shareFileHint": "A .${ext} file, as an attachment",
+          "saveDevice": "Save",
+          "saveDeviceHint": "Save it on this device as a .${ext} file",
+          "tooLongForMethod": "This text is too long for it",
+          "qrShortest": "Too long for a QR code as it is: the code holds the same in its shortest form",
+          "miniBefore": "Text before the code",
+          "miniAfter": "Text after the code",
+          "miniHint": "The code goes between them. Empty for a ready-made sentence.",
+          "carrierTitle": "Carrier text",
+          "carrierZwcHint": "The visible message; the data hides invisibly inside it. Empty for a ready-made one.",
+          "carrierStealthHint": "Ordinary text whose look-alike letters carry the data; the longer, the more it holds. Empty for a ready-made one.",
+          "langTitle": "Language of the text",
+          "langRu": "Russian",
+          "langZh": "Chinese",
+          "noGain": "No gain",
+          "result": "Ready to share",
+          "chars": "${n} chars",
+          "sms": "${n} SMS",
+          "smsUnsupported": "Not supported in SMS: carriers drop invisible characters. Send it in a messenger.",
+          "showAll": "Tap to see the whole text",
+          "fullText": "The whole text",
+          "viewQr": "QR code",
+          "tooLongForQr": "Too long for a QR code: copy, send or save it"
+        }
+      },
+      "msg": {
+        "save": {
+          "success": "Profile saved"
+        },
+        "invalidUrl": "Invalid URL",
+        "add": {
+          "failure": "Failed to add profile"
+        },
+        "update": {
+          "success": "Profile updated",
+          "failure": "Failed to update profile",
+          "failureNamed": "Failed to update “${name}”",
+          "bulkSuccess(plural, param=count)": {
+            "one": "$count profile updated",
+            "other": "$count profiles updated"
+          },
+          "bulkPartial": "${success} updated\n${failed} failed: ${names}"
+        },
+        "delete": {
+          "success": "Profile deleted",
+          "bulkSuccess(plural, param=count)": {
+            "one": "$count profile deleted",
+            "other": "$count profiles deleted"
+          },
+          "bulkPartial": "${deleted} of ${total} profiles deleted"
+        }
+      },
+      "removeInactive": {
+        "action": "Remove inactive subscriptions",
+        "title": "Remove inactive subscriptions",
+        "hint": "These subscriptions no longer work. The checked ones will be deleted; uncheck any you want to keep.",
+        "none": "No inactive subscriptions",
+        "remove(plural, param=count)": {
+          "one": "Delete $count",
+          "other": "Delete $count"
+        },
+        "reason": {
+          "expired": "Expired",
+          "expiredOn": "Expired on ${date}",
+          "noTraffic": "No traffic left",
+          "updateFailing": "Updates keep failing",
+          "updateFailingSince": "Updates failing since ${date}"
+        }
+      },
+      "updateAll": {
+        "title": "Updating subscriptions",
+        "doneTitle": "Update finished",
+        "preparing": "Getting ready…",
+        "progress": "${done} of ${total}",
+        "background": "Continue in background",
+        "pill": "Updating ${done}/${total}",
+        "pillDone": "Update finished",
+        "waiting": "Waiting",
+        "updating": "Updating…",
+        "updated": "Updated",
+        "local(plural, param=count)": {
+          "one": "$count profile from a file has no link to update from",
+          "other": "$count profiles from files have no link to update from"
+        },
+        "stat": {
+          "updated": "Updated",
+          "files": "Files",
+          "failed": "Failed"
+        },
+        "allGood": "Every subscription is up to date",
+        "none": "There are no subscriptions to update",
+        "stale": {
+          "title": "Failing for over 3 days",
+          "hint": "These subscriptions have not updated for more than 3 days. Delete them?",
+          "since": "Failing since ${date}",
+          "delete(plural, param=count)": {
+            "one": "Delete $count",
+            "other": "Delete $count"
+          }
+        }
+      }
+    },
+    "profileDetails": {
+      "title": "Profile",
+      "lastUpdate": "Last update",
+      "form": {
+        "nameHint": "Profile name",
+        "emptyName": "Name is required",
+        "invalidUrl": "Invalid URL",
+        "urlHint": "Full configuration URL",
+        "disableAutoUpdate": "Turn off auto update",
+        "autoUpdateInterval": "Auto update interval",
+        "loading": "Adding profile…",
+        "retrying": "Attempt ${failed} didn’t work: ${reason}",
+        "retryingNext": "Trying again (${next} of ${of})…",
+        "adminPreference": "Administrator permission",
+        "adminPreferenceAskEachTime": "Ask each time",
+        "adminPreferencePreferAdmin": "Always use administrator permission",
+        "adminPreferencePreferNoAdmin": "Always continue without administrator permission",
+        "adminPreferenceReset": "Ask each time about administrator permission"
+      }
+    },
+    "configEditor": {
+      "proxies": "Proxies",
+      "endpoints": "Endpoints",
+      "addProxy": "Add proxy",
+      "search": "Search proxies",
+      "editAsJson": "Edit as JSON",
+      "jsonTitle": "Config as JSON",
+      "emptyTitle": "No proxies yet",
+      "emptyBody": "Pick a protocol and a short wizard sets up the server, the transport and the security. You can change every option after.",
+      "noMatch": "No proxy matches “$query”.",
+      "duplicate": "Duplicate",
+      "remove": "Remove",
+      "removed": "Removed $name",
+      "invalidJson": "Not valid JSON: $error",
+      "notAnObject": "The config must be a JSON object.",
+      "unparsable": "This config is not JSON, so it is shown as text.",
+      "learnMore": "Learn more",
+      "docs": "Documentation",
+      "newItem": "New $protocol",
+      "editItem": "Edit proxy",
+      "discardTitle": "Discard changes?",
+      "discardBody": "Your changes to this proxy will be lost.",
+      "general": "General",
+      "security": "Security",
+      "transport": "Transport",
+      "multiplex": "Multiplex",
+      "otherOptions": "Other options",
+      "connectionOptions": "Connection options",
+      "connectionOptionsHint": "How the core reaches the server: through another proxy, an interface, timeouts and packet tricks.",
+      "addOption": "Add option",
+      "searchOptions": "Search options",
+      "required": "Required",
+      "invalidNumber": "Enter a number",
+      "outOfRange": "Between $min and $max",
+      "invalidFormat": "Not a valid value.",
+      "durationHint": "Such as 30s, 5m or 1h",
+      "defaultValue": "Default",
+      "none": "None",
+      "kind": "Kind",
+      "addItem": "Add",
+      "addEntry": "Add entry",
+      "addValueHint": "Add a value",
+      "entryName": "Name",
+      "entryValue": "Value",
+      "unknownProtocol": "The core does not know the protocol “$type”, so it is edited as JSON.",
+      "formView": "Form",
+      "jsonView": "JSON",
+      "tagTaken": "Another proxy already has this name.",
+      "loadFailed": "The config editor could not load: $error",
+      "pickTitle": "Add a proxy",
+      "pickSubtitle": "Pick the protocol your server uses.",
+      "pickSearch": "Search protocols",
+      "endpointBadge": "Endpoint",
+      "category": {
+        "popular": "Popular",
+        "wireguard": "WireGuard, WARP and MASQUE",
+        "unblock": "For hard networks",
+        "dnsTunnel": "DNS tunnels",
+        "other": "Other"
+      },
+      "wizard": {
+        "next": "Next",
+        "back": "Back",
+        "skip": "Skip",
+        "createDraft": "Create draft",
+        "step": "Step $n of $total",
+        "missing": "Fill in the fields marked * first.",
+        "basicsTitle": "Server",
+        "basicsSubtitle": "Name this proxy and say where its server is.",
+        "nameLabel": "Name",
+        "nameHint": "Shown in the proxy list.",
+        "credentialsTitle": "Account",
+        "credentialsSubtitle": "What the server needs to let you in. Your provider gives you these.",
+        "transportTitle": "Transport",
+        "transportSubtitle": "How the traffic travels to the server. Pick what the server is set up with.",
+        "transportNone": "TCP",
+        "transportNoneHint": "Straight over TCP, with nothing on top. The fastest, when the network allows it.",
+        "transportWs": "Looks like a WebSocket of a web site. Works through CDNs such as Cloudflare.",
+        "transportGrpc": "Looks like gRPC over HTTP/2. Works through CDNs that pass gRPC.",
+        "transportHttpupgrade": "A plain HTTP upgrade, lighter than WebSocket. Works through most CDNs.",
+        "transportXhttp": "Xray's XHTTP: splits traffic into ordinary HTTP requests. Hard to tell from browsing.",
+        "transportHttp": "HTTP/2 streams, without a CDN in between.",
+        "transportQuic": "QUIC over UDP. Fast, but some networks block UDP.",
+        "securityTitle": "Security",
+        "securitySubtitle": "How the connection is encrypted, and what it looks like on the network.",
+        "securityNone": "None",
+        "securityNoneHint": "No TLS. Anyone on the way can read the traffic unless the protocol encrypts it by itself.",
+        "securityTls": "TLS",
+        "securityTlsHint": "Encrypted like any HTTPS site, and the server's certificate is checked.",
+        "securityReality": "REALITY",
+        "securityRealityHint": "TLS that borrows the identity of a real site. Needs no domain or certificate on the server.",
+        "reviewTitle": "Review",
+        "reviewSubtitle": "The draft opens in the editor, where you can change every option before you add it."
+      },
+      "manual": {
+        "title": "New profile",
+        "entry": "Build a profile from proxies",
+        "entryHint": "Add VLESS, WireGuard, WARP and other proxies one by one, with a wizard and a form.",
+        "subscriptionTitle": "Subscription link",
+        "nameHint": "Such as My servers",
+        "empty": "Add at least one proxy first."
+      }
+    },
+    "logs": {
+      "title": "Logs",
+      "category": "Category",
+      "level": "Level",
+      "recentLogs": "Recent logs",
+      "recentLogsMsg": "What you see on this page",
+      "errorLog": "App and core log",
+      "errorLogMsg": "Errors from both, across runs",
+      "coreLog": "Core log",
+      "coreLogMsg": "Everything the core recorded",
+      "coreCrash": "Core crash",
+      "coreCrashMsg": "What the core was doing when it last crashed",
+      "exportToFile": "Export to file",
+      "linesMatch": "$count lines match",
+      "fileSaved": "File saved",
+      "fileSaveFailed": "Could not save the file",
+      "coreLogLevel": "Core level",
+      "coreLogLevelMsg": "Takes effect after reconnecting",
+      "buffer": "Buffer",
+      "diagnostics": "Diagnostics report",
+      "diagnosticsMsg": "Send or save crash reports, logs, connection state and your settings without servers or passwords",
+      "fullReport": "Full report",
+      "toPhone": {
+        "title": "Download on your phone",
+        "scan": "Scan this code with your phone's camera to download $name.",
+        "sameNetwork": "Your phone and this TV must be on the same Wi-Fi network.",
+        "noNetwork": "This TV is not on a local network. Connect it to Wi-Fi to download the file on your phone.",
+        "downloaded": "Downloaded to your phone"
+      }
+    },
+    "about": {
+      "title": "About",
+      "notAvailableMsg": "You’re using the latest version",
+      "checkForUpdate": "Check for update",
+      "betaUpdates": "Beta updates",
+      "betaUpdatesMsg": "Get new versions before they are released to everyone",
+      "openWorkingDir": "Open working directory",
+      "sourceCode": "Source code",
+      "telegramChannel": "Telegram channel",
+      "termsAndConditions": "Terms and conditions",
+      "privacyPolicy": "Privacy policy",
+      "reportProblem": "Report a problem",
+      "reportProblemMsg": "Send the logs and app state to the developers"
+    },
+    "settings": {
+      "title": "Settings",
+      "resetTunnel": "Reset VPN profile",
+      "options": {
+        "import": {
+          "clipboard": "Import options from clipboard",
+          "file": "Import options from file"
+        },
+        "export": {
+          "anonymousToClipboard": "Copy anonymous options to clipboard",
+          "anonymousToFile": "Export anonymous options to file",
+          "allToClipboard": "Copy all options to clipboard",
+          "allToFile": "Export all options to file"
+        },
+        "reset": "Reset options"
+      },
+      "subscription": {
+        "title": "Device info",
+        "subtitle": "User agent, device ID and the config encryption key"
+      },
+      "general": {
+        "title": "General",
+        "locale": "Language",
+        "themeMode": "Theme mode",
+        "themeModes": {
+          "system": "System default",
+          "dark": "Dark mode",
+          "light": "Light mode",
+          "black": "Black mode"
+        },
+        "enableAnalytics": "Turn on analytics",
+        "enableAnalyticsMsg": "Send analytics and crash reports from your device to help improve the app",
+        "reduceAnimations": "Reduce animations",
+        "reduceAnimationsMsg": "Keep the light around the connect button still while connected, to save battery",
+        "dynamicNotification": "Display speed in notification",
+        "hapticFeedback": "Haptic feedback",
+        "alwaysOnVpn": "Always-on VPN",
+        "actionAtClosing": "When closing the window",
+        "autoStart": "Start at login",
+        "silentStart": "Start minimized",
+        "ignoreBatteryOptimizations": "Turn off battery optimization",
+        "ignoreBatteryOptimizationsMsg": "Remove restrictions for optimal VPN performance",
+        "memoryLimit": "Memory limit",
+        "memoryLimitMsg": "Turn on if you’re experiencing out-of-memory errors or frequent app crashes",
+        "connectionTestUrl": "Connection test URL",
+        "clashApiPort": "Clash API port",
+        "useSystemTlsEngine": "Use the system’s TLS when available",
+        "useSystemTlsEngineMsg": "Connections without a TLS fingerprint use the TLS of macOS, iOS, or Windows once it passes a check on this device; otherwise they look like Chrome.",
+        "certificateStore": {
+          "title": "Trusted root certificates",
+          "chrome": "Chrome’s list (recommended)",
+          "mozilla": "Mozilla’s list",
+          "system": "This device’s list"
+        },
+        "uploadTestSize": "Upload test size",
+        "megabytes": "$n MB",
+        "speedTest": "Speed test",
+        "subscriptionUserAgent": "Subscription user agent",
+        "subscriptionUserAgentDefault": "Default: $userAgent",
+        "sendHwid": "Send device ID (HWID)",
+        "sendHwidMsg": "Lets your provider count your devices, for subscriptions limited to a number of devices",
+        "hwid": "Device ID (HWID)",
+        "hwidMsg": "Each subscription domain gets its own ID made from this one. Set it to any value, or reset to make a new random one.",
+        "hwidAsIsMsg": "Sent as is to every subscription. Set it to any value, such as the HWID of another app, or reset to make a new random one.",
+        "uniqueHwid": "A different device ID for each provider",
+        "uniqueHwidMsg": "Two providers cannot tell they see the same device. Turn off to send the device ID below as is."
+      },
+      "autoSelect": {
+        "title": "Auto select",
+        "subtitle": "How a server is picked for you",
+        "goal": "Goal",
+        "lowest": "Fastest",
+        "lowestDescription": "The server with the lowest ping; moves to one that is clearly faster",
+        "stable": "Most stable",
+        "stableDescription": "Starts on a fast server and stays on it until it stops working",
+        "spread": "Spread",
+        "spreadDescription": "Spreads apps and sites over three good servers; each site keeps its own",
+        "firstAlive": "First working",
+        "firstAliveDescription": "The profile's first server that works, in the profile's order",
+        "gaming": "Gaming",
+        "gamingDescription": "Low and steady ping: servers are also tested for jitter, every minute",
+        "streaming": "Streaming",
+        "streamingDescription": "Fast and steady, rarely changes server: servers are also tested for jitter",
+        "checkInterval": "Test servers every",
+        "checkIntervalDefault": "$interval, the default for this goal",
+        "jitterNote": "Gaming and streaming also measure each server's jitter, how much its ping swings: a few more requests per test.",
+        "manualNote": "A server you pick by hand on the proxies page is kept until you choose a goal here again.",
+        "balanceGroup": "Auto",
+        "spreadNow": "several servers"
+      },
+      "routing": {
+        "title": "Routing",
+        "routeRule": {
+          "add": "Add rule",
+          "delete": "Delete rule",
+          "duplicate": "Duplicate rule",
+          "duplicated": "Copied as a new rule: edit it as you like",
+          "copyAll": "Copy all",
+          "options": {
+            "import": {
+              "clipboard": "Import rules from clipboard",
+              "file": "Import rules from file"
+            },
+            "export": {
+              "clipboard": "Copy rules to clipboard",
+              "file": "Save rules to file"
+            },
+            "reset": "Reset to default rules"
+          },
+          "rule": {
+            "title": "Rule",
+            "onlyTunMode": "Available only in TUN mode",
+            "notAvailableInThisPlatform": "Not available on this platform",
+            "canNotBeEmpty": "Cannot be empty",
+            "validUrlEx": "https://example.com",
+            "validUrl": "Valid “URL” like\n@:pages.settings.routing.routeRule.rule.validUrlEx",
+            "validProcessNameEx": "Chrome.exe or google chrome or chrome",
+            "validProcessName": "Valid “Process name” like\n@:pages.settings.routing.routeRule.rule.validProcessNameEx",
+            "validProcessPathEx": "C:\\Pro...\\chrome.exe\n/App.../Google Chrome\n/usr/lib.../chrome",
+            "validProcessPath": "Valid “Process path” like\n@:pages.settings.routing.routeRule.rule.validProcessPathEx",
+            "validPortRangeEx": "80 or 1:65000",
+            "validPortRange": "Valid “Port” or “Port range” like\n@:pages.settings.routing.routeRule.rule.validPortRangeEx",
+            "validIpCidrEx": "8.8.8.8, 10.0.0.0/24, or fd00::/8",
+            "validIpCidr": "Valid IP CIDR like\n@:pages.settings.routing.routeRule.rule.validIpCidrEx",
+            "validDomainEx": "Google.com or dl.google.com",
+            "validDomain": "Valid “Domain” like\n@:pages.settings.routing.routeRule.rule.validDomainEx",
+            "validDomainSuffixEx": ".com or .ir",
+            "validDomainSuffix": "Valid “Domain suffix” like\n@:pages.settings.routing.routeRule.rule.validDomainSuffixEx",
+            "builtinReadOnly": "A built-in rule cannot be changed. Duplicate it and edit the copy.",
+            "tileTitle(map)": {
+              "name": "Name",
+              "outbound": "Outbound if match",
+              "rule_set": "URLset",
+              "package_name": "Package names",
+              "process_name": "Process names",
+              "process_path": "Process paths",
+              "network": "Networks",
+              "port_range": "Destination ports",
+              "source_port_range": "Source ports",
+              "protocol": "Protocol",
+              "ip_cidr": "Destination IP CIDR",
+              "source_ip_cidr": "Source IP CIDR",
+              "domain": "Domain",
+              "domain_suffixe": "Domain suffix",
+              "domain_keyword": "Domain keyword",
+              "domain_regex": "Domain regex"
+            },
+            "outbound(map)": {
+              "proxy": "Proxy",
+              "direct": "Direct",
+              "direct_with_fragment": "Direct with fragment",
+              "block": "Block"
+            },
+            "network(map)": {
+              "all": "All",
+              "tcp": "TCP",
+              "udp": "UDP"
+            },
+            "protocol(map)": {
+              "": "All",
+              "tls": "TLS",
+              "http": "HTTP",
+              "quic": "QUIC",
+              "stun": "STUN",
+              "dns": "DNS",
+              "bittorrent": "BitTorrent"
+            }
+          },
+          "genericList": {
+            "addNew": "Add new value",
+            "update": "Update value",
+            "clearList": "Clear list",
+            "clearListMsg": "All items will be deleted"
+          }
+        },
+        "builtinRules": {
+          "tag": "Built-in rule",
+          "bypassLan": "Bypass LAN",
+          "systemDirect": {
+            "apple": "Apple services",
+            "microsoft": "Microsoft services",
+            "android": "Android services",
+            "linux": "Linux updates"
+          },
+          "blockAds": "Ads and malware",
+          "bypassRegion": "Sites in $region"
+        },
+        "appBasedRouting": {
+          "title": "App-based routing",
+          "hideSysApps": "Hide system apps",
+          "listTitle": {
+            "bypass": "Bypassed apps",
+            "proxy": "Proxied apps"
+          },
+          "chooseApps": "Choose apps",
+          "apps": {
+            "one": "app",
+            "other": "apps"
+          },
+          "moreApps": {
+            "one": "+$n app",
+            "other": "+$n apps"
+          },
+          "autoTag": "Auto",
+          "outsideVpn": "Outside the VPN",
+          "ruleWontApply": "Outside the VPN · rule won’t apply",
+          "notInstalled": "Not installed",
+          "share": {
+            "invite": "Help improve auto selection",
+            "removed": {
+              "one": "$n removed",
+              "other": "$n removed"
+            },
+            "added": {
+              "one": "$n added",
+              "other": "$n added"
+            },
+            "title": "Share your changes",
+            "bot": {
+              "where": "Sends these app names as one file to our Telegram bot, $bot. No GitHub account needed. Open the bot first, then send the file and pick the bot in Telegram.",
+              "open": "Open the bot",
+              "send": "Send the file"
+            },
+            "action": "Continue on GitHub"
+          },
+          "options": {
+            "import": {
+              "clipboard": "Import selection from clipboard",
+              "file": "Import selection from file",
+              "msg": "Importing replaces your current selections. Continue?"
+            },
+            "export": {
+              "clipboard": "Copy selection to clipboard",
+              "file": "Export selection to file"
+            },
+            "clearAllSelections": "Clear all selections"
+          },
+          "modes": {
+            "proxy": "Proxy only",
+            "bypass": "Bypass"
+          },
+          "autoSelection": {
+            "title": "Auto selection based on $region",
+            "performNow": "Update now",
+            "updated": {
+              "zero": "Updated today",
+              "one": "Updated $n day ago",
+              "other": "Updated $n days ago"
+            },
+            "noList": "No list for this region",
+            "loadFailed": "Couldn’t load the list",
+            "restore": {
+              "one": "Restore $n auto pick",
+              "other": "Restore $n auto picks"
+            },
+            "restored": {
+              "one": "$n auto pick restored",
+              "other": "$n auto picks restored"
+            }
+          }
+        },
+        "region": "Region",
+        "regions": {
+          "ir": "Iran (ir)",
+          "cn": "China (cn)",
+          "ru": "Russia (ru)",
+          "af": "Afghanistan (af)",
+          "id": "Indonesia (id)",
+          "tr": "Türkiye (tr)",
+          "br": "Brazil (br)",
+          "other": "Other"
+        },
+        "resolveDestination": "Resolve destination",
+        "resolveDestinationHint": "Looks up domains first so the IP rules (region, LAN) apply to them too; a little slower",
+        "ipv6Route": "IPv6",
+        "ipv6RouteHelpTitle": "Why is IPv6 off?",
+        "ipv6RouteTurnOnTitle": "Turn on IPv6?",
+        "ipv6RouteTurnOn": "Turn on",
+        "ipv6RouteHelp": "Most proxies have no IPv6 at their exit.\n\nA connection the proxy cannot carry dies right after it opens, and browsers never retry it over IPv4, so Google and YouTube fail to load.\n\nWhen on, every proxy is checked once at its connection test. IPv6 is used only through a proxy that carries it; everything else goes over IPv4, unnoticed.\n\nIPv6 always travels inside the VPN, never around it.",
+        "ipv6Modes": {
+          "ipv4Only": "Off (IPv4 only)",
+          "preferIpv4": "On, IPv4 first",
+          "preferIpv6": "On, IPv6 first",
+          "ipv4OnlyDescription": "Apps use IPv4 only. IPv6 is refused at once.",
+          "preferIpv4Description": "IPv4 first. IPv6 only through a proxy verified to carry it.",
+          "preferIpv6Description": "IPv6 first, only through a proxy verified to carry it."
+        },
+        "blockQuic": "Block QUIC",
+        "blockQuicHelp": "QUIC (HTTP/3) runs over UDP. When the connection to your server runs over TCP (XHTTP, WebSocket or gRPC, for example), QUIC inside it is slow, and apps wait before they fall back to TCP.\n\nBlocking QUIC refuses it at once, so apps use TCP right away. Traffic that goes direct keeps its QUIC.\n\nBy default your subscription decides.",
+        "blockQuicModes": {
+          "profile": "By subscription",
+          "on": "On",
+          "off": "Off",
+          "profileDescription": "Blocked only when your subscription asks for it.",
+          "onDescription": "QUIC through the proxy is refused, apps use TCP.",
+          "offDescription": "QUIC goes through the proxy, whatever the subscription says."
+        }
+      },
+      "dns": {
+        "title": "DNS",
+        "remoteDns": "Remote DNS",
+        "remoteDnsDomainStrategy": "Remote DNS domain strategy",
+        "directDns": "Outbound server resolver (direct)",
+        "directDnsDomainStrategy": "Outbound domain strategy",
+        "enableFakeDns": "Turn on fake DNS",
+        "domainStrategy": {
+          "auto": "Auto",
+          "preferIpv6": "Prefer IPv6",
+          "preferIpv4": "Prefer IPv4",
+          "ipv4Only": "IPv4 only",
+          "ipv6Only": "IPv6 only"
+        }
+      },
+      "inbound": {
+        "title": "Inbound",
+        "serviceMode": "Service mode",
+        "serviceModes": {
+          "proxy": "Proxy service only",
+          "systemProxy": "Set system proxy",
+          "tun": "VPN",
+          "router": "Router (whole network)"
+        },
+        "shortServiceModes": {
+          "proxy": "Proxy",
+          "systemProxy": "System proxy",
+          "tun": "VPN",
+          "router": "Router"
+        },
+        "strictRoute": "Strict route",
+        "autoRedirect": "Auto redirect (nftables)",
+        "autoRedirectHint": "Faster routing on Linux. Turn it off if another VPN on this device (OpenVPN, WireGuard) cannot reach its networks.",
+        "tunImplementation": "TUN implementation",
+        "tunImplementations": {
+          "sing15": "Sing 15",
+          "mixed": "Mixed",
+          "system": "System",
+          "gvisor": "gVisor"
+        },
+        "mixedPort": "Proxy port (SOCKS5/4, HTTP)",
+        "tproxyPort": "Transparent proxy port",
+        "directPort": "Direct port",
+        "redirectPort": "Redirect port",
+        "lanSharing": "Share on local network",
+        "connectionSharing": "Connection sharing",
+        "qrCode": "QR code",
+        "closedInVpn": "closed in VPN mode, unless shared",
+        "proxySecret": "Proxy secret",
+        "noSecret": "No secret: any app or device that reaches the port can use it",
+        "generateSecret": "Generate new",
+        "removeSecret": "Remove the secret?",
+        "removeSecretMsg": "Without a secret, any app on this device, and any device on the network while sharing, can use the proxy with no user or password. Remove it at your own risk.",
+        "localProxy": "Local proxy",
+        "localProxyInVpn": "Keep open in VPN mode",
+        "localProxyInVpnHint": "Apps already use the VPN; only for apps set to use the proxy",
+        "localProxyAuth": "Require password",
+        "localProxyAuthHint": "Some apps, like browsers, can't send a SOCKS password",
+        "notAsSystemProxy": "Not asked as the system proxy, which can't send one",
+        "lanGroup": "Local network sharing",
+        "lanSharingPort": "Sharing port",
+        "otherPorts": "Other ports",
+        "closedInVpnLocal": "closed in VPN mode"
+      },
+      "tlsTricks": {
+        "title": "TLS tricks",
+        "enable": "Turn on fragment",
+        "packets": "Fragmentation packets",
+        "packetsTlsHello": "TLS Hello",
+        "packets1_1": "1-1",
+        "packets1_2": "1-2",
+        "packets1_3": "1-3",
+        "packets1_4": "1-4",
+        "packets1_5": "1-5",
+        "size": "Fragment size",
+        "sleep": "Fragment sleep",
+        "mixedSniCase": {
+          "enable": "Turn on mixed SNI case"
+        },
+        "padding": {
+          "enable": "Turn on padding",
+          "size": "Padding size"
+        }
+      },
+      "chain": {
+        "quick": {
+          "off": "Off",
+          "extraSecurity": {
+            "title": "Extra security",
+            "subtitle": "When you don't trust the proxy",
+            "ipBy": "Your IP is set by $mode",
+            "notTracked": "Your VPN provider can't see your traffic",
+            "forPublic": "Good for public and anonymous proxies",
+            "slower": "May reduce speed"
+          },
+          "unblocker": {
+            "title": "Proxy unblocker",
+            "subtitle": "Gets the proxy past filtering",
+            "mayConnect": "A filtered proxy may connect",
+            "personalOnly": "Only useful for a personal proxy",
+            "notForPublic": "Not suited to public proxies",
+            "slower": "The proxy gets a bit slower"
+          }
+        },
+        "title": "Chain",
+        "subtitle": "Extra security & unblocker",
+        "needProfile": "Add a profile first to use Chain",
+        "finalIp": "Final IP",
+        "levels": {
+          "app": {
+            "title": "App",
+            "msg": "Start point: Your app traffic enters the chain here and passes through the next layers to prepare for the final bypass"
+          },
+          "extraSecurity": {
+            "title": "Extra security",
+            "msg": "Adds an extra shield to keep your data private, even if your main profile is untrusted"
+          },
+          "mainProfile": {
+            "title": "Main profile"
+          },
+          "unblocker": {
+            "title": "Unblocker",
+            "msg": "Helps bypass network restrictions. If the helper connects, your main profile can still work even if it’s currently blocked."
+          },
+          "filtering": {
+            "title": "Filtering",
+            "msg": "Final exit: Your traffic passes through the active layers, which can be Extra security, Main profile, or Unblocker. Once their effects are applied, it is routed to bypass local network filtering."
+          }
+        },
+        "warp": {
+          "missingConfig": "Missing WARP config",
+          "licenseKey": "License key",
+          "tunnel": "Tunnel",
+          "cleanIp": "Clean IP",
+          "port": "Port",
+          "noise": {
+            "count": "Noise count",
+            "mode": "Noise mode",
+            "size": "Noise size",
+            "delay": "Noise delay",
+            "modes": {
+              "standard": "Standard",
+              "random": "Random",
+              "quic": "QUIC (HTTPS)",
+              "quicMimic": "QUIC handshake",
+              "dns": "DNS (google.com)",
+              "dnsCloudflare": "DNS (cloudflare.com)",
+              "sip": "SIP (VoIP call)",
+              "stun": "STUN (video call)"
+            },
+            "title": "WireGuard noise"
+          },
+          "endpoint": "Endpoint",
+          "endpointSources": {
+            "profile": "Assigned by Cloudflare",
+            "scan": "Scan",
+            "custom": "Custom"
+          },
+          "customServer": "Address",
+          "mtu": "MTU",
+          "customized": "Customized",
+          "scanner": {
+            "title": "Scanner",
+            "searchNoise": "Search noise",
+            "maxRtt": "Max RTT (ms)",
+            "timeout": "Probe timeout (ms)",
+            "count": "Addresses to probe",
+            "concurrency": "Parallel probes",
+            "ports": "Ports",
+            "cidrs": "Ranges"
+          },
+          "masque": {
+            "title": "MASQUE",
+            "vhttp": "HTTP version",
+            "serverName": "Server name",
+            "useIpv6": "Prefer IPv6",
+            "udpTimeout": "UDP timeout (s)",
+            "keepalive": "UDP keepalive (s)",
+            "packetSize": "Initial packet size",
+            "reconnectDelay": "Reconnect delay (s)",
+            "tlsInsecure": "Skip TLS verification",
+            "fragment": "Fragment TLS",
+            "fragmentDelay": "Fragment fallback delay (ms)",
+            "recordFragment": "Fragment TLS records",
+            "ech": "Encrypted Client Hello",
+            "echConfig": "ECH config",
+            "echQueryServerName": "ECH query name"
+          },
+          "awg": {
+            "title": "AmneziaWG",
+            "jc": "Junk packets",
+            "jmin": "Min junk size",
+            "jmax": "Max junk size"
+          }
+        },
+        "psiphon": {
+          "selectServerRegion": "Select server region",
+          "regions": {
+            "auto": "@:common.auto",
+            "at": "Austria (at)",
+            "au": "Australia (au)",
+            "be": "Belgium (be)",
+            "bg": "Bulgaria (bg)",
+            "ca": "Canada (ca)",
+            "ch": "Switzerland (ch)",
+            "cz": "Czech Republic (cz)",
+            "de": "Germany (de)",
+            "dk": "Denmark (dk)",
+            "ee": "Estonia (ee)",
+            "es": "Spain (es)",
+            "fi": "Finland (fi)",
+            "fr": "France (fr)",
+            "gb": "United Kingdom (gb)",
+            "hr": "Croatia (hr)",
+            "hu": "Hungary (hu)",
+            "ie": "Ireland (ie)",
+            "in": "India (in)",
+            "it": "Italy (it)",
+            "jp": "Japan (jp)",
+            "lv": "Latvia (lv)",
+            "nl": "Netherlands (nl)",
+            "no": "Norway (no)",
+            "pl": "Poland (pl)",
+            "pt": "Portugal (pt)",
+            "ro": "Romania (ro)",
+            "rs": "Serbia (rs)",
+            "se": "Sweden (se)",
+            "sg": "Singapore (sg)",
+            "sk": "Slovakia (sk)",
+            "us": "United States (us)"
+          }
+        },
+        "profile": {
+          "selectProfile": "Select profile",
+          "conduitPairingId": "Conduit pairing ID"
+        }
+      }
+    },
+    "leakTest": {
+      "title": "Leak test",
+      "entry": "Check for leaks",
+      "again": "Test again",
+      "hero": {
+        "running": "Checking your connection…",
+        "progress": "${done} of ${total} checks done",
+        "safe": "No leaks found",
+        "safeMsg": "Sites see your proxy, not you.",
+        "unsure": "Check one thing",
+        "unsureMsg": "A server outside your proxy shows up. See below whether it’s yours.",
+        "leak": "Your connection leaks",
+        "leakMsg": "Sites can see your own network. See below how to fix it.",
+        "unknown": "The test didn’t finish",
+        "unknownMsg": "A test server didn’t answer. Try again in a moment.",
+        "disconnected": "Connect to run the test",
+        "disconnectedMsg": "The test checks what sites can learn about you while you’re connected.",
+        "waiting": "Waiting for the connection…",
+        "localProxy": "One step before the test",
+        "localProxyMsg": "Android keeps Vipro VPN itself outside the VPN, so the test goes through Vipro VPN’s local proxy. Let it stay open while the VPN runs.",
+        "allowLocalProxy": "Open and test"
+      },
+      "route": {
+        "you": "You",
+        "proxy": "Proxy",
+        "sites": "Sites"
+      },
+      "identity": {
+        "title": "What sites see",
+        "throughProxy": "Your address through the proxy",
+        "withoutProxy": "Your own address",
+        "notFound": "Couldn’t find out",
+        "hint": "Tap an address to show it, hold to copy it.",
+        "region": "Your region",
+        "regionFrom": "From your ${sources}"
+      },
+      "kind": {
+        "proxy": "Your proxy",
+        "publicDns": "Public DNS",
+        "yours": "Your network",
+        "other": "Not your proxy",
+        "yourCountry": "Your country",
+        "configuredDns": "Your DNS"
+      },
+      "source": {
+        "network": "mobile network",
+        "sim": "SIM card",
+        "timeZone": "time zone",
+        "setting": "region setting",
+        "language": "language"
+      },
+      "dns": {
+        "title": "DNS",
+        "about": "DNS turns the names of sites into addresses. Whoever answers can see every site you visit.",
+        "checking": "Checking which servers answer…",
+        "safe": "Site names are looked up through your proxy",
+        "unsure": "A DNS server outside your proxy answers",
+        "leak": "Your own network sees the sites you visit",
+        "leakCountry": "A DNS server in your country sees the sites you visit",
+        "unknown": "The DNS test server didn’t answer",
+        "servers": "Servers that answered",
+        "unsureTip": "If ${org} is your internet provider, your DNS leaks. If not, your proxy chose this server, and it doesn’t reveal you.",
+        "leakTipProxy": "In proxy mode, apps that aren’t set to use the proxy look up names themselves. VPN mode sends the DNS of every app through the proxy.",
+        "leakTipVpn": "Names are looked up outside the proxy. Set the remote DNS to a public server, such as 1.1.1.1.",
+        "notAnswered": "Your DNS server isn’t the one answering",
+        "notAnsweredTip": "${server} didn’t answer through your proxy, so Vipro VPN asked a fallback DNS server. Your lookups still go through the proxy. Check the address, or pick another DNS server.",
+        "yourServer": "Your DNS server",
+        "answered": "Answers your lookups, through your proxy",
+        "notAnsweredShort": "Didn’t answer: a fallback server did",
+        "notFound": "Couldn’t find its address"
+      },
+      "webrtc": {
+        "title": "WebRTC",
+        "about": "Browsers use WebRTC for calls. Any site can ask it for your address, even through a proxy.",
+        "checking": "Asking STUN servers for your address…",
+        "safe": "WebRTC shows only your proxy’s address",
+        "blocked": "No UDP gets out, so WebRTC shows no address",
+        "blockedTip": "Calls in the browser may not work while UDP is blocked.",
+        "unsure": "WebRTC shows an address that isn’t your proxy’s",
+        "leak": "WebRTC shows your own address",
+        "leakCountry": "WebRTC shows an address in your country",
+        "noAnswer": "No answer",
+        "unsureTip": "If ${org} is your internet provider, WebRTC reveals you.",
+        "leakTipProxy": "In proxy mode, UDP doesn’t go through the proxy. Use VPN mode, or turn off WebRTC in your browser.",
+        "leakTipV6": "Your IPv6 traffic goes around the proxy. Turn on IPv6 in the routing settings, or turn off IPv6 on this device.",
+        "leakTipVpn": "UDP goes around the proxy. Turn off WebRTC in your browser, or use an extension that blocks it."
+      },
+      "browser": {
+        "title": "Cookies and fingerprint",
+        "verdict": "Up to your browser, not the proxy",
+        "about": "Sites can recognize you by cookies and by the details of your browser, whatever your address. A proxy can’t change that, but your browser can.",
+        "tipPrivate": "Use a private window for sites you don’t want linked to you.",
+        "tipCookies": "Block third-party cookies and turn on tracking protection.",
+        "browsers": "Browsers that resist fingerprinting",
+        "browsersAbout": "A site can tell your browser apart by its window size, time zone, operating system, version, fonts, and how it draws canvas and plays audio. These browsers hide that, in one of two ways.",
+        "randomOrder": "Listed in a random order, new each time: none is ranked above the others.",
+        "uniform": "Looks like everyone",
+        "randomized": "Changes for each site",
+        "mullvad": "Mullvad Browser: every user looks the same, with a standard window size (letterboxing), UTC time zone, one OS and version string, and no canvas, audio or font traces. Made with the Tor Project, without the Tor network; use it with your proxy.",
+        "tor": "Tor Browser: the same uniform crowd as Mullvad Browser, over the Tor network.",
+        "librewolf": "LibreWolf: Firefox with fingerprinting resistance turned on, letterboxing, UTC time zone, and uBlock Origin built in.",
+        "brave": "Brave: blocks trackers and changes the canvas, audio and font values it reports for each site, so a fingerprint doesn't follow you. It reports your real window size.",
+        "extensions": "Extensions are dangerous. Each one can read the pages you open, your cookies and what you type, and send them away; and each one you add makes your browser easier to tell apart. Keep what the browser ships with (uBlock Origin in Mullvad Browser and LibreWolf), and install nothing else you don't fully trust.",
+        "tipTest": "See how unique your browser looks to sites.",
+        "test": "Test your browser"
+      },
+      "action": {
+        "useVpn": "Use VPN mode",
+        "dnsSettings": "DNS settings",
+        "routingSettings": "Routing settings"
+      },
+      "details": {
+        "network": "Network",
+        "range": "Range",
+        "place": "Place",
+        "timeZone": "Time zone",
+        "registered": "Registered in ${country}"
+      },
+      "ipv6": {
+        "title": "IPv4 and IPv6",
+        "about": "Many networks carry IPv6 next to IPv4. If the proxy carries only IPv4, IPv6 traffic can go around it and show your own address.",
+        "checking": "Checking your address over IPv4 and IPv6…",
+        "safe": "IPv6 goes through your proxy",
+        "none": "No IPv6 gets out, so it can’t leak",
+        "unsure": "IPv6 leaves from a network that isn’t your proxy’s",
+        "leak": "IPv6 goes around your proxy",
+        "leakCountry": "IPv6 shows an address in your country",
+        "unknown": "The IPv4 and IPv6 test servers didn’t answer",
+        "unsureTip": "If ${org} is your internet provider, your IPv6 traffic goes around the proxy. Turn on IPv6 in the routing settings, or turn off IPv6 on this device.",
+        "leakTip": "Your IPv6 traffic goes around the proxy. Turn on IPv6 in the routing settings, or turn off IPv6 on this device.",
+        "noAnswer": "Doesn’t get out",
+        "preferred": "Tried first",
+        "fallback": "Fallback"
+      },
+      "torrent": {
+        "title": "Torrent",
+        "about": "A torrent client tells trackers and peers the address it can be reached at. It can go around the proxy even when your browser doesn’t.",
+        "idle": "Optional: test your torrent client",
+        "waiting": "Waiting for your torrent client…",
+        "safe": "Your torrent client shows your proxy’s address",
+        "unsure": "Your torrent client shows an address that isn’t your proxy’s",
+        "leak": "Your torrent client shows your own address",
+        "leakCountry": "Your torrent client shows an address in your country",
+        "howTo": "Add this magnet link to your torrent client. It downloads nothing: its only tracker, at ipleak.net, notes the address your client announces. Results show here within a few seconds.",
+        "start": "Get a magnet link",
+        "copy": "Copy link",
+        "open": "Open in torrent app",
+        "port": "Port ${port}",
+        "unsureTip": "If ${org} is your internet provider, your torrent client goes around the proxy.",
+        "leakTip": "Your torrent client goes around the proxy. Use VPN mode, or set the client’s proxy to Vipro VPN’s local proxy.",
+        "noAnswer": "ipleak.net didn’t answer. Trying again…"
+      },
+      "services": {
+        "title": "Services",
+        "about": "Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.",
+        "running": "${done} of ${total} answered",
+        "summary": "${available} of ${total} work"
+      },
+      "more": {
+        "title": "What else sites see",
+        "verdict": "Up to your browser and device",
+        "about": "Besides your address, a browser tells sites your time zone and languages, and can ask for your location. A proxy changes none of these.",
+        "timeZone": "Time zone",
+        "languages": "Languages",
+        "unknown": "Unknown",
+        "mismatch": "Your time zone is in ${country}, but your address is elsewhere: sites can tell you use a proxy.",
+        "tipLocation": "Don’t let browsers use your location, or let them ask each time.",
+        "test": "Full check at ipleak.net"
+      },
+      "copied": "Copied",
+      "privacy": "The test asks ipleak.net, bash.ws, ip.sb and the STUN servers of Google and Cloudflare. Nothing goes to Vipro VPN."
+    },
+    "killSwitch": {
+      "title": "Kill switch",
+      "subtitle": "No leaks, even if the VPN drops",
+      "on": "On",
+      "off": "Off",
+      "modeLocked": "The kill switch keeps VPN mode on",
+      "stopHint": "The kill switch is on. Hold the button to stop, or turn the kill switch off in its settings.",
+      "holdToStop": "Hold to stop",
+      "tipBlocks": "Nothing gets out around the VPN",
+      "tipHold": "Hold the connect button to stop",
+      "tipStrict": "VPN mode, strict routes, no region bypass",
+      "heroOn": "Your traffic can only leave through the VPN",
+      "heroOff": "Turn it on so nothing leaves outside the VPN",
+      "how": {
+        "title": "How it protects you",
+        "vpn": "Runs in VPN mode with strict routes, so every app goes through the tunnel.",
+        "region": "Sites of your region go through the proxy too, not around it.",
+        "drop": "While the VPN connects, and if it drops or Vipro VPN stops by itself, traffic is blocked instead of going out directly.",
+        "hold": "The connection stops only when you hold the connect button."
+      },
+      "options": "Options",
+      "firewall": "Firewall block",
+      "firewallSubtitle": "A system firewall rule blocks everything outside the tunnel, also if the core crashes.",
+      "firewallStatus": "Firewall",
+      "firewallActive": "Active: traffic outside the tunnel is blocked",
+      "firewallInactive": "Not active",
+      "firewallUnknown": "Can't tell: connect once to check",
+      "firewallCheck": "Check",
+      "allowLan": "Allow local network",
+      "allowLanSubtitle": "Printers, a NAS and your router still work while traffic is blocked.",
+      "hold": "Hold to stop",
+      "holdSubtitle": "A tap on the connect button, the tray, the notification or the tile doesn't stop the VPN.",
+      "quick": "Show in quick settings",
+      "quickSubtitle": "Always shown there while it's on.",
+      "alwaysOn": "Always-on VPN",
+      "alwaysOnSubtitle": "Also turn on Block connections without VPN in Android's settings, so traffic stays blocked even when Vipro VPN isn't running.",
+      "leakTest": "Check for leaks",
+      "leakTestSubtitle": "See what sites can learn about you",
+      "warning": {
+        "title": "Turn on the kill switch?",
+        "intro": "Vipro VPN will keep every byte inside the VPN. That also means:",
+        "noInternet": "If the VPN drops or can't connect, you have no internet until it connects again or you turn the kill switch off.",
+        "vpnMode": "VPN mode is required and can't be changed while it's on.",
+        "admin": "On this computer it runs with administrator rights, to keep a firewall rule in place.",
+        "region": "Sites of your region also go through the proxy, so they may be slower.",
+        "hold": "To disconnect, hold the connect button.",
+        "confirm": "Turn on",
+        "system": "Apple's VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed."
+      },
+      "bySystem": "Kept by the system",
+      "bySystemSubtitle": "Apple's VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.",
+      "releaseFailed": {
+        "title": "The firewall is still on",
+        "msg": "Vipro VPN's VPN service didn't answer, so its firewall rule may still block your internet. Vipro VPN keeps trying as the service starts again. To remove it now, run as administrator: HiddifyCli admin_bgservice killswitch release",
+        "ok": "OK"
+      }
+    }
+  },
+  "components": {
+    "stats": {
+      "connection": "Connection",
+      "traffic": "Traffic",
+      "trafficLive": "Live traffic",
+      "trafficTotal": "Total traffic",
+      "uplink": "Uplink",
+      "downlink": "Downlink",
+      "speed": "Speed",
+      "totalTransferred": "Total transferred"
+    },
+    "subscriptionInfo": {
+      "upload": "Upload",
+      "download": "Download",
+      "total": "Total traffic",
+      "expireDate": "Expiry date",
+      "expired": "Expired",
+      "noTraffic": "Out of quota",
+      "remainingDuration(plural, param=days)": {
+        "one": "$days day remaining",
+        "other": "$days days remaining"
+      },
+      "remainingUnlimited": "Unlimited",
+      "remainingTrafficSemanticLabel": "${consumed} of ${total} traffic consumed",
+      "remainingTraffic": "Remaining traffic",
+      "openWebPage": "Open web page",
+      "support": "Support",
+      "openLinkTitle": "Open this link?",
+      "openLinkAction": "Open"
+    }
+  },
+  "dialogs": {
+    "sortProfiles": {
+      "title": "Sort by",
+      "sort": {
+        "name": "Alphabetically",
+        "lastUpdate": "Recently updated"
+      },
+      "direction": {
+        "newestFirst": "Newest first",
+        "oldestFirst": "Oldest first"
+      }
+    },
+    "warpLicense": {
+      "title": "Cloudflare WARP consent",
+      "description(rich)": "Cloudflare WARP is a free WireGuard VPN provider. By turning this on you agree to Cloudflare WARP’s ${tos(Terms of service)} and ${privacy(Privacy policy)}."
+    },
+    "psiphonLicense": {
+      "title": "Psiphon license agreement",
+      "description(rich)": "By using Psiphon, you agree to the ${tos(Terms of service)} and acknowledge the ${privacy(Privacy policy)}. Read them carefully before you continue."
+    },
+    "newVersion": {
+      "title": "Update available",
+      "msg": "A new version of @:common.appTitle is available. Update now?",
+      "currentVersion": "Current version",
+      "newVersion": "New version",
+      "changelog": "What's new",
+      "updateNow": "Update now",
+      "downloading": "Downloading…",
+      "installing": "Starting the installer…",
+      "allowInstall": "Allow Vipro VPN to install apps in the settings that opened, then try again.",
+      "failed": "The update could not be installed.",
+      "openPage": "Open the release page",
+      "tryAgain": "Try again"
+    },
+    "confirmation": {
+      "settings": {
+        "import": {
+          "msg": "This overwrites all configuration options with the imported values. Continue?"
+        }
+      },
+      "profile": {
+        "delete": {
+          "title": "Delete profile",
+          "msg": "Delete this profile? You can’t undo this."
+        }
+      },
+      "appList": {
+        "import": {
+          "msg": "This replaces your Bypass and Proxy only apps. Continue?"
+        }
+      },
+      "routeRule": {
+        "delete": {
+          "title": "Delete rule",
+          "msg": "Delete the “$rulename” rule? You can’t undo this."
+        }
+      },
+      "addProfileByDeepLinkWarning": {
+        "title": "Add profile?",
+        "message": "An external link from “${host}” wants to add a new profile. Import it?"
+      },
+      "importRouteRuleByDeepLinkWarning": {
+        "title": "Import route rule?",
+        "message": "Route rules decide where your traffic goes.\nOnly import them from a source you trust."
+      }
+    },
+    "adminBgService": {
+      "vpnNeedsAdmin": {
+        "title": "Send all apps through the VPN?",
+        "vpnMode": "VPN mode",
+        "allApps": "All apps",
+        "recommended": "Recommended",
+        "systemProxyMode": "System proxy",
+        "someApps": "Browsers and most apps",
+        "switched": "Switched to system proxy mode. You can change it in Settings.",
+        "waitingTitle": "Waiting for administrator permission",
+        "waitingMsg": "Vipro VPN is waiting for you to allow VPN mode.",
+        "waitingWhere": "In the window that opened:",
+        "waitingWindows": "Click “Yes”.",
+        "waitingMac": "Enter your Mac password and confirm.",
+        "waitingLinux": "Enter your password and confirm.",
+        "back": "Back",
+        "needsAdmin": "Needs admin, once",
+        "needsAdminAppImage": "Needs admin at each start",
+        "noAdmin": "No admin needed",
+        "someAppsExcept": "Telegram and a few apps are left out",
+        "useVpn": "Use VPN mode",
+        "useSystemProxy": "Use system proxy",
+        "helpTooltip": "What is this?",
+        "helpWhatTitle": "How it works",
+        "helpProsTitle": "Good points",
+        "helpConsTitle": "Keep in mind",
+        "helpVpn": {
+          "what": "Vipro VPN adds a virtual network to your computer, and every app's internet traffic goes through it on its own: browsers, Telegram, games, updates and the rest. Nothing has to be set up in each app.",
+          "pros": [
+            "Every app goes through Vipro VPN, with no settings in each app.",
+            "Apps that ignore proxy settings, such as Telegram and games, work too.",
+            "Name lookups (DNS) go through Vipro VPN as well, so sites blocked that way open too."
+          ],
+          "cons": [
+            "The first time, your computer asks for administrator permission, to install Vipro VPN's background service. After that it connects without asking.",
+            "Turn off other VPN apps while you use it: two at once get in each other's way."
+          ]
+        },
+        "helpSystemProxy": {
+          "what": "Vipro VPN changes your computer's proxy setting. Apps that follow that setting, such as web browsers, send their traffic through Vipro VPN; the rest connect directly, as if Vipro VPN were off.",
+          "pros": [
+            "No administrator permission needed.",
+            "Quick to turn on and off, and Vipro VPN puts the setting back when you disconnect.",
+            "Works next to other network tools on your computer."
+          ],
+          "cons": [
+            "Apps that ignore the system proxy, such as Telegram, many games and some update tools, are not protected.",
+            "If they stop working, choose VPN mode instead."
+          ]
+        }
+      },
+      "proxyNeedsAdmin": {
+        "title": "Administrator permission recommended",
+        "msg": "Some settings in this profile work better with administrator permission. You can run with administrator permission, or continue without it and turn those settings off for this connection.",
+        "seeConfigs": "Show configurations",
+        "hideConfigs": "Hide configurations",
+        "neverAskAgain": "Don’t ask again for this profile",
+        "runAsAdmin": "Run as administrator",
+        "continueWithoutAdmin": "Continue without administrator permission",
+        "elevationFailedTitle": "Couldn’t get administrator permission",
+        "elevationFailedMsg": "The administrator prompt was denied or failed. Try again, or continue without administrator permission for this connection.",
+        "tryAgain": "Try again"
+      }
+    },
+    "experimentalNotice": {
+      "title": "Experimental features in use",
+      "msg": "You’ve turned on some experimental features that might affect connection quality and cause unexpected errors. You can always change or reset these options in Settings.",
+      "disable": "Don’t show again"
+    },
+    "noActiveProfile": {
+      "title": "Choose a profile",
+      "msg": "Let’s get started. Add a connection profile with your VPN server details.\n\nNo server yet? No problem. The guide below shows how to set one up for free.",
+      "helpBtn": {
+        "label": "Show me how",
+        "url": "https://hiddify.com/manager/"
+      }
+    },
+    "unknownDomainsWarning": {
+      "title": "Check this link first",
+      "cannotVerify": "This link isn’t verified",
+      "avoidIfUnsure": "If you’re not fully sure, do not pay or share sensitive information",
+      "ownResponsibility": "You continue at your own risk",
+      "open": "Open",
+      "openIn": "Open (${seconds})"
+    },
+    "proxyInfo": {
+      "fullTag": "Full tag",
+      "type": "Type",
+      "status": "Status",
+      "testTime": "Test time",
+      "testDelay": "Test delay",
+      "isSelected": "Selected",
+      "isGroup": "Group",
+      "isSecure": "Secure",
+      "port": "Port",
+      "host": "Host",
+      "ip": "IP",
+      "countryCode": "Country code",
+      "region": "Region",
+      "city": "City",
+      "asn": "ASN",
+      "organization": "Organization",
+      "location": "Location",
+      "postalCode": "Postal code",
+      "download": "Download",
+      "upload": "Upload",
+      "ping": "Ping",
+      "speed": "Speed",
+      "server": "Server",
+      "country": "Country",
+      "tapToTest": "Tap to test",
+      "error": "Why it failed",
+      "realityRejected": "The server did not accept this app: the link is likely out of date (its key, short id or server name changed). Get the link again from your provider, and check that the device date and time are correct.",
+      "keepLoaded": "Pin proxy",
+      "keepLoadedBody": "It stays loaded and tested beside the fastest ones, whatever its ping.",
+      "changeCountry": "Change country",
+      "services": "Services"
+    },
+    "serviceCheck": {
+      "title": "Service check",
+      "subtitle": "Whether these services work through this proxy, and where they place it",
+      "checkAgain": "Check again",
+      "request": "Request another service",
+      "failed": "The check could not run: ${error}",
+      "seenAs": "Seen as ${ip}",
+      "categories": {
+        "ai": "AI",
+        "streaming": "Streaming",
+        "social": "Social",
+        "ipReputation": "IP reputation"
+      },
+      "status": {
+        "checking": "Checking…",
+        "available": "Available",
+        "partial": "Partly",
+        "blocked": "Blocked",
+        "unknown": "Unknown",
+        "failed": "No answer"
+      },
+      "services": {
+        "googleSearch": "Google Search",
+        "wikipediaEditing": "Wikipedia editing",
+        "steam": "Steam store",
+        "ipType": "Address type"
+      },
+      "details": {
+        "originalsOnly": "Netflix originals only",
+        "captcha": "Google asks for a CAPTCHA",
+        "editingBlocked": "Edits from this address are blocked",
+        "notOffered": "Not offered in this region",
+        "challenge": "The site asks the browser to prove it is a person",
+        "googlePlaces": "Google's own page takes this address for ${country}; Gemini goes by where the address is",
+        "offeredFrom": "On sale from ${price}",
+        "noPlan": "The page offers no plan and gives no reason"
+      },
+      "sheet": {
+        "howChecked": "How it is checked",
+        "requests": "Requests through the proxy",
+        "noRequests": "The check made no request",
+        "noAnswer": "No answer",
+        "time": "${ms} ms",
+        "error": "No answer: ${error}",
+        "redirects": "Redirected through",
+        "location": "Redirects to",
+        "found": "What the verdict rests on",
+        "answer": "The answer",
+        "copy": "Copy details",
+        "copied": "Copied",
+        "report": "Report a wrong result"
+      },
+      "about": {
+        "chatgpt": "Asks OpenAI's API whether the country is supported: it answers \"unsupported_country\" where ChatGPT is not offered. The country is where Cloudflare, in front of chatgpt.com, places the address.",
+        "claude": "Opens claude.ai without following its redirect: where Claude is not offered, it sends the visitor to an \"unavailable in region\" page. The country is where Cloudflare, in front of claude.ai, places the address.",
+        "gemini": "Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google's list of countries where Gemini is offered. Google's own page sometimes takes the exits of VPNs for the countries their users come from; that is shown, but does not decide.",
+        "grok": "Opens grok.com and reads the country xAI places the address in, and whether the page says Grok is not available there.",
+        "copilot": "Opens copilot.microsoft.com, which must answer, and reads the region Bing, whose services Copilot shares, places the address in.",
+        "antigravity": "Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google's list of countries where Antigravity is offered. Antigravity also goes by the country of your Google account, which no check can see.",
+        "netflix": "Opens a Netflix original, offered wherever Netflix is, and a licensed title, offered only where Netflix takes the address for a home. The country is in the address Netflix redirects to. Only the original: originals only.",
+        "youtubePremium": "Opens youtube.com/premium and looks for a plan on sale (its price, the trial button). YouTube sells Premium only where it places the address, and says \"Premium is not available in your country\" elsewhere; its \"ad-free\" text and country are on the page everywhere, so they decide nothing alone.",
+        "spotify": "Opens spotify.com/premium without following its redirect, and reads the country it sends the visitor to.",
+        "primeVideo": "Opens primevideo.com and reads the territory of the page, and whether it says the service is restricted there.",
+        "tiktok": "Opens tiktok.com and reads the region of the page.",
+        "googleSearch": "Searches Google: Google sends an address it takes for a bot to a CAPTCHA page, or refuses with \"too many requests\".",
+        "wikipediaEditing": "Opens the edit page of Wikipedia's sandbox, which says when edits from the address are blocked, as Wikipedia blocks open proxies and hosting networks.",
+        "steam": "Opens the Steam store and reads the country it shows prices for.",
+        "ipType": "Asks ipquery.io where the address the services see is, and whether it belongs to a datacenter, a VPN, a proxy or Tor, which is what makes sites turn it away, with its risk score and network. Cloudflare tells the country when ipquery.io does not answer."
+      },
+      "address": {
+        "title": "The address the services see",
+        "network": "Network",
+        "isp": "Provider",
+        "timeZone": "Time zone",
+        "coordinates": "Coordinates",
+        "risk": "Risk score",
+        "riskLow": "low",
+        "riskMedium": "medium",
+        "riskHigh": "high",
+        "kinds": {
+          "residential": "Residential",
+          "datacenter": "Datacenter",
+          "vpn": "VPN",
+          "proxy": "Proxy",
+          "tor": "Tor",
+          "mobile": "Mobile"
+        },
+        "source": "According to ${source}",
+        "copy": "Copy the address",
+        "copied": "Address copied"
+      }
+    },
+    "windowClosing": {
+      "askEachTime": "Ask each time",
+      "alertMessage": "Hide or exit the app?",
+      "remember": "Remember this choice"
+    },
+    "qrCode": {
+      "copyFullLink": "Copy full link",
+      "copied": "Copied",
+      "lanLine": "SOCKS5 · same network only",
+      "noLocalNetwork": "No local network found",
+      "ip": "IP",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "qrScanner": {
+      "notFound": "No QR code found in this image"
+    },
+    "crashReport": {
+      "recommended": "Recommended",
+      "email": "Email",
+      "localOnly": "Local only",
+      "localOnlyMsg": "Nothing is sent: keep it, look inside, or send it yourself later.",
+      "scrubSecrets": "Removing IPs, domains and keys",
+      "encryptingLogs": "Encrypting logs",
+      "notEncrypted": "Logs are not encrypted",
+      "title": "Vipro VPN crashed last time",
+      "msg": "Send a report so we can fix it. The logs come along.",
+      "sendHiddify": "Send to Vipro VPN",
+      "sendHiddifyMsg": "The app uploads the report itself",
+      "sent": "Report sent. Thank you!",
+      "sendFailed": "Could not send the report. Try email or Telegram instead.",
+      "subject": "Vipro VPN crash report",
+      "problemTitle": "Report a problem",
+      "problemMsg": "Tell us what went wrong. The logs come along.",
+      "description": "What happened? (optional)",
+      "descriptionHint": "What you did, what you expected, what you saw instead",
+      "problemSubject": "Vipro VPN problem report",
+      "back": "Back",
+      "chooseHow": "How do you want to send it?",
+      "steps": {
+        "preparing": "Collecting logs and settings…",
+        "prepareFailed": "Could not prepare the report. Go back and try again.",
+        "uploading": "Uploading…",
+        "save": "Save the report",
+        "saveDesktopMsg": "Choose where to keep it",
+        "saveMobileMsg": "In the menu, pick Save to Files or Downloads",
+        "openBot": "Open the support bot and tap Start",
+        "openBotButton": "Open bot",
+        "openMail": "Open your mail app",
+        "openMailMsg": "A new message to $address with the subject filled in",
+        "openMailButton": "Open mail",
+        "attachSend": "Attach the report to the new message and send it",
+        "openGithub": "Open a new GitHub issue",
+        "openGithubMsg": "Sign in to GitHub. Your description, platform, version and system are filled in.",
+        "openGithubButton": "Open GitHub",
+        "dropInIssue": "Attach the report and press Create",
+        "telegramPrivate": "Private: only the Vipro VPN support team sees the report.",
+        "emailPrivate": "Private: only the Vipro VPN team reads the report.",
+        "attachInChat": "Attach the report in the bot chat and send it",
+        "attachHow": "Drag the file in, or use the paperclip",
+        "dropInIssueHow": "Drag the file into Additional Context, or tap the bar under that box",
+        "ready": "Report ready",
+        "saveUnencryptedCopy": "Save an unencrypted copy"
+      },
+      "trace": {
+        "offerTitle": "Catch the problem in the act",
+        "offerMsg": "Turn on detailed logging, make the problem happen once more, then send. We find the cause much faster this way.",
+        "step1": "Detailed logging turns on for $minutes minutes",
+        "step1Msg": "It turns itself off after that",
+        "step2": "Connect again and make the problem happen",
+        "step2Msg": "Do exactly what you did when it went wrong",
+        "step2Connected": "Vipro VPN reconnects by itself to start logging. Now do what went wrong before.",
+        "step3": "Come back here and send your report",
+        "step3Msg": "Report a problem again, then describe what you saw",
+        "privacy": "IPs, domains and keys are removed before anything leaves your device. Logging returns to normal after $minutes minutes.",
+        "start": "Start detailed logging",
+        "skip": "Skip",
+        "gotIt": "Got it",
+        "connect": "Connect",
+        "onTitle": "Detailed logging is on",
+        "onMsg": "Go make the problem happen. Come back here when you've seen it.",
+        "bannerTitle": "Detailed logging · $time left",
+        "bannerMsg": "Describe what happened and press Continue",
+        "stop": "Stop",
+        "ended": "Detailed logging ended. Send it from Report a problem."
+      }
+    },
+    "keepTop": {
+      "title": "A big subscription",
+      "subtitle": "$count proxies · running them all costs battery, data and memory",
+      "hint": "Undo any time from the end of the list.",
+      "keeping": "The $keep fastest stay awake, the others sleep",
+      "all": "All $count run",
+      "keep": "Keep the $keep fastest",
+      "useAll": "Use all $count",
+      "howMany": "How many to keep running",
+      "pickByHand": "Choose the proxies yourself",
+      "region": "Region",
+      "anyRegion": "Any region",
+      "kind": "Protocol",
+      "anyKind": "Any protocol",
+      "protocols": "Protocols",
+      "transports": "Transports",
+      "keepAnswering": "Keep working ones",
+      "keepingAnswering": "Only working ones run",
+      "answering": "Working",
+      "everyOne": "All",
+      "quick": "Quick test",
+      "quickHint": "Stops once the fastest are found",
+      "quickHelp": "What does it do?",
+      "quickFirst": "The fastest from last time are tested first",
+      "quickStop": "Testing stops once the rest were slower before",
+      "quickNew": "New proxies, and ones not tested for a day, are always tested"
+    },
+    "keepTags": {
+      "title": "Choose proxies",
+      "hint": "Only these run, every time you connect.",
+      "search": "Search",
+      "all": "Select all",
+      "none": "Clear",
+      "run": "Use these $n",
+      "sort": "Sort",
+      "sortProfile": "Profile order",
+      "sortPing": "Ping",
+      "sortDownload": "Download",
+      "sortUpload": "Upload",
+      "selectFastest": "$n fastest",
+      "statusChosen": "Chosen",
+      "statusAnswering": "Answering",
+      "statusPaused": "Asleep",
+      "paused": "$n proxies are asleep: they have no ping and can't be tested until woken.",
+      "wake": "Wake all to test",
+      "offline": "Connect to see their ping and test them.",
+      "offlineTitle": "Not connected",
+      "shown": "$n shown",
+      "noMatch": "No proxy matches",
+      "chosenHint": "Tap a proxy above to choose it",
+      "allShown": "All of them are in the list above",
+      "notShown": "Not shown:",
+      "protocol": "Protocol",
+      "country": "Region",
+      "anyProtocol": "Any protocol",
+      "transport": "Transport",
+      "anyTransport": "Any transport",
+      "anyCountry": "Any region",
+      "otherCountries": "Others"
+    },
+    "localProxy": {
+      "steps": [
+        "Open the app's proxy settings",
+        "Choose SOCKS5 or HTTP",
+        "Enter the values below · tap to copy",
+        "Keep Vipro VPN connected"
+      ],
+      "hint": "Proxy mode · how to use",
+      "setPassword": "Set password",
+      "removePassword": "Remove password",
+      "manual": "Manual",
+      "dontShowAgain": "Don't show again",
+      "thisDevice": "This device",
+      "otherDevices": "Other devices",
+      "server": "Server",
+      "noPassword": "No password set",
+      "turnOnSharing": "Turn on sharing",
+      "copyLink": "Copy link",
+      "telegramLink": "Telegram link",
+      "fullLink": "Full link",
+      "portRange": "Use a port from 1024 to 65535",
+      "passwordTooShort": "At least 4 characters",
+      "edit": "Edit"
+    },
+    "dbNewerThanApp": {
+      "title": "Saved data is from a newer version",
+      "msg": "Your profiles and settings were saved by a newer version of Vipro VPN, and this older version cannot read them. Install the latest version to keep them, or delete them to use this version.",
+      "deleteData": "Wipe data",
+      "deleteConfirm": "The saved data is wiped. Your subscriptions and local profiles are added back where possible; anything else saved by the newer version is lost.",
+      "downloadLatest": "Download latest version"
+    },
+    "dbBroken": {
+      "title": "Saved data can't be opened",
+      "msg": "Vipro VPN couldn't open its saved profiles. Wipe the saved data to start again: your subscriptions and local profiles are added back where possible, and your settings are kept.",
+      "wipeData": "Wipe data",
+      "wipeConfirm": "The saved data is wiped and Vipro VPN starts again. Profiles that can still be read are added back; the rest can't be recovered.",
+      "copyError": "Copy error"
+    },
+    "telegramChannel": {
+      "title": "Join Vipro VPN on Telegram",
+      "msg": "Follow the official Vipro VPN channel for news, new releases and tips to stay connected.",
+      "join": "Join channel"
+    }
+  },
+  "connection": {
+    "tapToConnect": "Tap to connect",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "waiting": "Searching for freedom…",
+    "noAvailableProxies": "Connection failed",
+    "hotReloading": "Applying changes…",
+    "connected": "Connected",
+    "disconnect": "Disconnect",
+    "disconnecting": "Disconnecting…",
+    "failed": "Couldn't connect",
+    "slow": "Taking longer than usual…",
+    "tapToRetry": "Tap to try again",
+    "errorDetails": "Error details",
+    "reconnect": "Reconnect",
+    "reconnectMsg": "Reconnecting to apply changes…",
+    "health": {
+      "title": "Connection check",
+      "allGood": "Your traffic gets through",
+      "pickDead": "Selected proxy isn’t responding",
+      "hopPending": "${chain} is connecting…",
+      "hopFailed": "${chain} couldn’t connect",
+      "coreTesting": "Testing the servers…",
+      "coreNone": "None of the servers respond",
+      "fastest": "Fastest server",
+      "yourServer": "Selected proxy",
+      "notResponding": "Not responding",
+      "testing": "Testing…",
+      "useFastest": "Switch to fastest",
+      "hopReady": "Connected",
+      "hopConnecting": "Connecting…",
+      "hopBroken": "Couldn’t connect",
+      "hopNoReply": "Connected, but it doesn’t answer",
+      "hopBlocked": "Waits for the selected proxy to respond",
+      "retry": "Test again",
+      "change": "Change",
+      "turnOff": "Turn off"
+    }
+  },
+  "errors": {
+    "unexpected": "Unexpected error",
+    "connection": {
+      "unexpected": "Unexpected connection error",
+      "timeout": "Connection timeout",
+      "badResponse": "Invalid server response",
+      "connectionError": "Connection error",
+      "badCertificate": "Invalid certificate"
+    },
+    "profiles": {
+      "unexpected": "Unexpected error",
+      "notFound": "Profile not found",
+      "invalidConfig": "Invalid configuration",
+      "invalidUrl": "Invalid URL",
+      "canceledByUser": "Canceled by user",
+      "content": {
+        "empty": {
+          "title": "The subscription is empty",
+          "why": "The VPN provider’s server sent nothing at this link."
+        },
+        "html": {
+          "title": "The link opened a web page",
+          "why": "The VPN provider’s server sent a web page, not a subscription. The link may be wrong, or the page asks you to sign in."
+        },
+        "unreadable": {
+          "title": "No server found in the subscription",
+          "why": "Vipro VPN could not read any server in what it received."
+        },
+        "tips": [
+          "Get the link again from your VPN provider and copy it whole",
+          "The link may be made for another app: ask your VPN provider for a link that works in Vipro VPN"
+        ],
+        "received": "What was received",
+        "headers": "Headers",
+        "body": "Content",
+        "noHeaders": "No headers: the content was pasted or opened",
+        "truncated": "The first $shown of $total bytes",
+        "copy": "Copy what was received",
+        "reason": "Reason"
+      }
+    },
+    "download": {
+      "details": "Details",
+      "errorCode": "Error code",
+      "technicalDetails": "Technical details",
+      "whatToTry": "What you can try",
+      "copyDetails": "Copy details",
+      "side": {
+        "provider": "VPN provider’s server",
+        "subscription": "Your subscription",
+        "network": "Your connection",
+        "unknown": "Unknown cause"
+      },
+      "path": {
+        "title": "Where it stopped",
+        "device": "Your device",
+        "internet": "Internet",
+        "provider": "VPN provider"
+      },
+      "serverError": {
+        "title": "The VPN provider’s server has a problem",
+        "why": "Your VPN provider’s server answered with an error (code $code). Your device and the app are fine.",
+        "tips": [
+          "Try again in a few minutes",
+          "If it keeps happening, contact your VPN provider"
+        ]
+      },
+      "notFound": {
+        "title": "Subscription not found",
+        "why": "There’s no subscription at this link.",
+        "tips": [
+          "Check that you copied the whole link",
+          "Ask your VPN provider for a new link: the subscription may have been removed"
+        ]
+      },
+      "denied": {
+        "title": "The VPN provider refused this link",
+        "why": "The VPN provider’s server didn’t accept this subscription.",
+        "tips": [
+          "Your subscription may have expired, been turned off, or used up its data",
+          "Contact your VPN provider to check or renew it"
+        ]
+      },
+      "tooManyRequests": {
+        "title": "Too many tries",
+        "why": "The VPN provider’s server is getting too many requests from you.",
+        "tips": [
+          "Wait a few minutes, then try again"
+        ]
+      },
+      "badStatus": {
+        "title": "The server answered with an error",
+        "why": "The VPN provider’s server answered with an unexpected error (code $code).",
+        "tips": [
+          "Check the link",
+          "Contact your VPN provider"
+        ]
+      },
+      "tooLarge": {
+        "title": "The subscription is too large",
+        "why": "The server sent more data than the app can read.",
+        "tips": [
+          "Check that this is a subscription link",
+          "Contact your VPN provider"
+        ]
+      },
+      "noInternet": {
+        "title": "No internet connection",
+        "why": "Your device isn’t connected to the internet.",
+        "tips": [
+          "Check your Wi-Fi or mobile data",
+          "Make sure airplane mode is off"
+        ]
+      },
+      "dns": {
+        "title": "Server address not found",
+        "why": "The server’s name couldn’t be found.",
+        "tips": [
+          "Check the link for typos",
+          "Your network may be blocking this address: try another network, such as mobile data instead of Wi-Fi",
+          "Ask your VPN provider for another link"
+        ]
+      },
+      "certificate": {
+        "title": "The server’s certificate isn’t trusted",
+        "why": "The server’s security certificate isn’t valid, or something on your network is intercepting the connection.",
+        "tips": [
+          "Check that your device’s date and time are right",
+          "Try another network",
+          "Contact your VPN provider"
+        ]
+      },
+      "reset": {
+        "title": "Connection cut, possibly filtered",
+        "why": "The connection to the server was cut while it was being set up. This usually means your network or internet provider is filtering this server.",
+        "tips": [
+          "Try another network, such as mobile data instead of Wi-Fi",
+          "Ask your VPN provider for another link"
+        ]
+      },
+      "tls": {
+        "title": "Secure connection failed",
+        "why": "A secure connection to the server couldn’t be set up. Your network may be filtering it.",
+        "tips": [
+          "Try another network",
+          "Ask your VPN provider for another link"
+        ]
+      },
+      "refused": {
+        "title": "The server refused the connection",
+        "why": "The server isn’t accepting connections. It may be down, or the link may be wrong.",
+        "tips": [
+          "Try again later",
+          "Check the link",
+          "Contact your VPN provider"
+        ]
+      },
+      "timeout": {
+        "title": "The server didn’t answer",
+        "why": "The server didn’t answer in time. It may be down, or your network may be blocking it.",
+        "tips": [
+          "Try again",
+          "Try another network, such as mobile data instead of Wi-Fi",
+          "Contact your VPN provider"
+        ]
+      },
+      "unknown": {
+        "title": "Couldn’t download the subscription",
+        "why": "Something went wrong while downloading the subscription.",
+        "tips": [
+          "Check your internet connection and the link, then try again",
+          "If it keeps failing, copy the details and send them to your VPN provider"
+        ]
+      }
+    },
+    "connectivity": {
+      "unexpected": "Unexpected failure",
+      "missingVpnPermission": "Missing VPN permission",
+      "missingNotificationPermission": "Missing notification permission",
+      "core": "Core error",
+      "serviceLost": "The VPN service stopped"
+    },
+    "singbox": {
+      "serviceNotRunning": "Service is not running",
+      "missingPrivilege": "Missing privilege",
+      "missingPrivilegeMsg": "VPN mode can’t start. Relaunch the app as administrator or change service mode.",
+      "tunAddressInUse": "Another VPN is active",
+      "tunAddressInUseMsg": "VPN mode can’t start. Turn off the other VPN or change service mode.",
+      "invalidConfigOptions": "Invalid configuration options",
+      "invalidConfig": "Invalid configuration",
+      "missingConfig": "This profile's configuration is missing. Update the profile, or add it again."
+    },
+    "warp": {
+      "missingLicense": "WARP license required",
+      "missingLicenseMsg": "This profile uses WARP. Accept the WARP license to continue."
+    },
+    "psiphon": {
+      "missingLicense": "Psiphon license required",
+      "missingLicenseMsg": "This profile uses Psiphon. Accept the Psiphon license to continue."
+    }
+  }
+}

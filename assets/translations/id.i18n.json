@@ -1,0 +1,1493 @@
+{
+  "common": {
+    "appTitle": "Vipro VPN",
+    "start": "Mulai",
+    "version": "Versi",
+    "ok": "Oke",
+    "cancel": "Batal",
+    "kContinue": "Lanjutkan",
+    "undo": "Urungkan",
+    "showMore": "Tampilkan lebih banyak",
+    "showLess": "Tampilkan lebih sedikit",
+    "filter": "Filter",
+    "all": "Semua",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "clear": "Bersihkan",
+    "close": "Tutup",
+    "auto": "Otomatis",
+    "manually": "Manual",
+    "name": "Nama",
+    "url": "URL",
+    "add": "Tambah",
+    "clipboard": "Papan klip",
+    "addToClipboard": "Salin ke papan klip",
+    "qrCode": "Kode QR",
+    "free": "Gratis",
+    "warp": "WARP",
+    "fragment": "Fragment",
+    "help": "Bantuan",
+    "save": "Simpan",
+    "update": "Perbarui",
+    "pin": "Sematkan",
+    "unpin": "Lepas sematan",
+    "share": "Bagikan",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "discard": "Buang",
+    "import": "Impor",
+    "export": "Ekspor",
+    "later": "Nanti",
+    "ignore": "Abaikan",
+    "quit": "Keluar",
+    "notSet": "Belum diatur",
+    "hide": "Sembunyikan",
+    "exit": "Keluar",
+    "reset": "Setel ulang",
+    "done": "Selesai",
+    "decline": "Tolak",
+    "agree": "Setuju",
+    "empty": "Kosong",
+    "unknown": "Tidak dikenal",
+    "hidden": "Tersembunyi",
+    "timeout": "Waktu habis",
+    "sort": "Urutkan",
+    "dashboard": "Dasbor",
+    "disable": "Nonaktifkan",
+    "psiphon": "Psiphon",
+    "profile": "Profil",
+    "configuration": "Konfigurasi",
+    "file": "Berkas",
+    "interval": {
+      "day": {
+        "zero": "",
+        "one": "$n hari",
+        "other": "$n hari"
+      },
+      "hour": {
+        "zero": "",
+        "one": "$n jam",
+        "other": "$n jam"
+      }
+    },
+    "msg": {
+      "permission": {
+        "denied": "Izin ditolak"
+      },
+      "export": {
+        "clipboard": {
+          "success": "Disalin ke papan klip",
+          "failure": "Gagal menyalin ke papan klip",
+          "contentTooLarge": "Konten terlalu besar. Ekspor ke file saja."
+        },
+        "file": {
+          "success": "File JSON dibuat",
+          "failure": "Gagal membuat file"
+        }
+      },
+      "import": {
+        "confirm": "Konfirmasi impor",
+        "success": "Diimpor",
+        "failure": "Gagal mengimpor"
+      },
+      "autoSave": {
+        "success": "Perubahan disimpan secara otomatis"
+      }
+    }
+  },
+  "intro": {
+    "banner": "Semua yang Anda butuhkan untuk internet tanpa batasan",
+    "termsAndPolicyCaution(rich)": "Dengan melanjutkan, Anda menyetujui ${tap(@:pages.about.termsAndConditions)}",
+    "info(rich)": "Dibuat dengan ❤️ oleh Vipro VPN. ${tap_source(Sumber terbuka)} dan ${tap_license(Lisensi)}"
+  },
+  "pages": {
+    "home": {
+      "title": "Beranda",
+      "quickSettings": "Pengaturan cepat"
+    },
+    "proxies": {
+      "title": "Proxy",
+      "sort": "Urutkan proxy",
+      "testDelay": "Uji latensi",
+      "empty": "Tidak ada proxy yang tersedia",
+      "connectToSeeProxies": "Sambungkan untuk melihat proksi",
+      "loadFailed": "Tidak dapat memuat proksi. Ketuk untuk mencoba lagi.",
+      "activeProxy": "Proxy aktif",
+      "unknownIp": "IP tidak dikenal",
+      "checkingIp": "Memeriksa IP…",
+      "switchFailed": "Tidak dapat beralih ke proxy ini. Coba lagi.",
+      "notResponding": "Tidak merespons",
+      "noneResponding": "Tidak ada proxy yang merespons",
+      "sortOptions": {
+        "unsorted": "Default",
+        "name": "Berdasarkan abjad",
+        "delay": "Berdasarkan latensi",
+        "usage": "Berdasarkan penggunaan",
+        "upload": "Menurut kecepatan unggah",
+        "download": "Menurut kecepatan unduh"
+      },
+      "ipInfo": {
+        "address": "Alamat IP",
+        "country": "Negara",
+        "organization": "Organisasi"
+      },
+      "delay": {
+        "result": "Latensi: ${delay}ms",
+        "timeout": "Waktu tes latensi habis",
+        "unavailable": "Tidak tersedia",
+        "testing": "Latensi: sedang menguji…"
+      },
+      "status": {
+        "connecting": "Menghubungkan",
+        "registering": "Mendaftar",
+        "failed": "Gagal",
+        "ready": "Siap",
+        "searching": "Mencari",
+        "reconnecting": "Menghubungkan ulang",
+        "resting": "Tidur"
+      },
+      "signalStyle": "Gaya sinyal",
+      "keepTop": {
+        "picking": "Mencari $keep tercepat dari $count…",
+        "pickingBody": "Semua proxy diuji sekali; lalu hanya yang tercepat tetap berjalan.",
+        "thenFastest": "Setelah tes, hanya $keep tercepat$where yang tetap berjalan.",
+        "thenWorking": "Setelah tes, hanya yang merespons$where yang tetap berjalan.",
+        "thenAll": "Setelah tes, semua yang ada$where tetap berjalan.",
+        "inRegions": " di $flags",
+        "pickingAnswering": "Menguji semua $count…",
+        "keptAnswering": "$n proxy yang merespons$where berjalan",
+        "kept": "$n proxy tercepat sedang berjalan",
+        "keptFastest": "$n tercepat$where berjalan",
+        "keptBody": "$paused proxy lainnya dijeda untuk menghemat baterai dan data.",
+        "showAll": "Tampilkan semua $count",
+        "big": "$count proxy sedang berjalan",
+        "bigBody": "Jalankan hanya $keep yang tercepat untuk menghemat baterai dan data.",
+        "keep": "Pertahankan $keep tercepat",
+        "change": "Ubah jumlah",
+        "chosen": "$n proksi pilihan Anda sedang berjalan",
+        "choose": "Pilih",
+        "restingShow": "Tampilkan $n proxy yang tidur",
+        "restingHide": "Sembunyikan proxy yang tidur",
+        "restingHint": "Proxy yang tidur tidak dimuat. Ketuk satu untuk membangunkannya: proxy dimuat dan diuji. Tekan lama untuk menyematkannya.",
+        "restingTitle": "$n proxy sedang tidur sebentar",
+        "restingWhy": "Hanya yang tercepat yang tetap aktif, agar perangkat Anda tetap cepat serta hemat baterai dan data. Ketuk salah satunya untuk membangunkannya.",
+        "fasterElsewhere": "$n proxy di wilayah lain lebih cepat",
+        "anyRegion": "Tampilkan semua wilayah",
+        "running": "berjalan",
+        "testing": "menguji…",
+        "untested": "belum diuji…",
+        "modeTop": "$keep teratas",
+        "modeWorking": "Hanya yang berfungsi",
+        "modeChosen": "Pilihan Anda",
+        "onlyAnswer": "$keep teratas · hanya $n yang merespons",
+        "working": "berfungsi",
+        "failing": "tidak berfungsi"
+      },
+      "upload": {
+        "test": "Uji kecepatan unggah",
+        "failed": "Uji kecepatan tidak dapat dimulai",
+        "hint": "Ketuk: kecepatan unggah · Tahan: kecepatan unduh",
+        "hintBoth": "Ketuk: kedua kecepatan · Tahan: kecepatan unduh"
+      },
+      "speedTest": {
+        "title": "Tes kecepatan",
+        "what": "Yang dites",
+        "download": "Unduh",
+        "upload": "Unggah",
+        "amount": "Jumlah per proksi",
+        "proxies": "Proksi yang dites",
+        "proxiesHint": "Tercepat menurut ping",
+        "all": "Semua",
+        "fastest": "$n tercepat",
+        "through": "$n MB lewat tiap $count tercepat",
+        "throughAll": "$n MB lewat tiap $count proksi",
+        "throughEach": "$n MB lewat tiap proksi",
+        "start": "Mulai tes",
+        "save": "Simpan",
+        "testDownload": "Tes kecepatan unduh",
+        "both": "Keduanya",
+        "bothWays": "unduh dan unggah",
+        "amountHint": "lebih banyak lebih akurat",
+        "clear": "Hapus hasil tersimpan",
+        "cleared": "Dihapus",
+        "which": "Proksi mana",
+        "shown": "Ditampilkan ($n)",
+        "chosen": "Dipilih ($n)"
+      },
+      "single": {
+        "share": "Bagikan",
+        "edit": "Edit",
+        "shareTitle": "Bagikan proxy",
+        "configHint": "Hanya proxy ini, beserta proxy lain yang dilewatinya. Vipro VPN mengimpornya seperti konfigurasi lainnya.",
+        "editTitle": "Edit sebagai profil baru",
+        "editMsg": "“${name}” disalin ke profil baru yang bisa Anda edit. Aslinya tidak berubah, karena langganan mengganti proxy-nya setiap kali diperbarui.",
+        "editConfirm": "Salin dan edit",
+        "savedAsProfile": "Disalin ke profil baru “${name}”",
+        "failed": "Tidak dapat membaca konfigurasi proxy ini"
+      }
+    },
+    "profiles": {
+      "title": "Profil",
+      "add": "Tambah profil",
+      "fromPhone": {
+        "title": "Tambah dari ponsel",
+        "scan": "Pindai kode ini dengan kamera ponsel, tempel tautan langganan, lalu kirim.",
+        "sameNetwork": "Ponsel dan TV ini harus terhubung ke jaringan Wi-Fi yang sama.",
+        "noNetwork": "TV ini tidak terhubung ke jaringan lokal. Hubungkan ke Wi-Fi untuk menambahkan tautan dari ponsel.",
+        "locked": "Terlalu banyak kode salah dicoba, jadi ini dikunci. Tutup lalu buka lagi untuk mendapatkan kode baru.",
+        "received": "Diterima dari ponsel",
+        "from": "Dari $address",
+        "page": {
+          "title": "Kirim ke Vipro VPN di TV",
+          "intro": "Tambahkan langganan ke TV dalam empat langkah cepat, tanpa mengetik dengan remote.",
+          "steps": {
+            "network": {
+              "title": "Gunakan Wi-Fi yang sama",
+              "body": "Ponsel dan TV harus terhubung ke jaringan Wi-Fi yang sama, jika tidak halaman ini tidak bisa menjangkau TV."
+            },
+            "copy": {
+              "title": "Salin tautan",
+              "body": "Salin tautan langganan dari penyedia, atau tautan proxy atau konfigurasi apa pun."
+            },
+            "paste": {
+              "title": "Tempel di sini",
+              "body": "Ketuk kotak di bawah, tempel tautan, lalu ketuk “Kirim ke TV”."
+            },
+            "confirm": {
+              "title": "Konfirmasi di TV",
+              "body": "Tautan muncul di TV. Tekan Impor dengan remote. Tidak ada yang ditambahkan sebelum Anda melakukannya."
+            }
+          },
+          "label": "Tautan langganan",
+          "hint": "Tempel tautan langganan atau konfigurasi",
+          "send": "Kirim ke TV",
+          "sentTitle": "Terkirim ke TV",
+          "sent": "Sekarang tekan Impor di TV untuk menambahkannya. Anda bisa mengirim tautan lain di bawah.",
+          "empty": "Tempel tautan terlebih dahulu.",
+          "footer": "Halaman ini hanya berfungsi saat “Tambah profil” terbuka di TV, dan hanya di jaringan lokal Anda."
+        }
+      },
+      "update": "Perbarui profil",
+      "viewAllProfiles": "Lihat semua profil",
+      "activeProfileName": "Nama profil aktif: “${name}”",
+      "nonActiveProfileName": "Pilih “${name}” sebagai profil aktif",
+      "freeSubNotFound": "Tidak ada langganan gratis yang ditemukan",
+      "freeSubNotFoundForRegion": "Tidak ada langganan gratis yang ditemukan untuk wilayah “${region}”",
+      "failedToLoad": "Gagal memuat",
+      "updateSubscriptions": "Perbarui langganan",
+      "share": {
+        "title": "Bagikan profil",
+        "scanHint": "Pindai dengan Vipro VPN di perangkat lain untuk menambahkan profil ini",
+        "link": "Tautan langganan",
+        "config": "Konfigurasi",
+        "configHint": "JSON lengkap yang dijalankan profil ini, termasuk pengaturan Anda",
+        "configFailed": "Tidak dapat membuat konfigurasi",
+        "copy": "Salin",
+        "shareFile": "Bagikan",
+        "saveFile": "Simpan",
+        "tooLargeToCopy": "Terlalu besar untuk papan klip: bagikan atau simpan sebagai berkas",
+        "toTv": {
+          "button": "Kirim ke TV",
+          "scanHint": "Di TV, buka Vipro VPN dan ketuk + untuk menambah profil, lalu pindai kode yang muncul. Kedua perangkat harus terhubung ke Wi-Fi yang sama.",
+          "sent": "Terkirim. Tekan Impor di TV untuk menambahkannya.",
+          "notTvCode": "Itu bukan kode TV Vipro VPN. Di TV, ketuk + untuk menambah profil agar kodenya muncul.",
+          "expired": "TV tidak lagi menerima tautan dengan kode ini. Buka lagi layar tambah profil di TV dan pindai kode yang baru.",
+          "busy": "Terlalu banyak tautan yang menunggu di TV. Impor atau buang tautan itu di TV, lalu coba lagi.",
+          "unreachable": "Tidak dapat menjangkau TV. Pastikan ponsel dan TV berada di jaringan Wi-Fi yang sama."
+        }
+      },
+      "msg": {
+        "save": {
+          "success": "Profil disimpan"
+        },
+        "invalidUrl": "URL tidak valid",
+        "add": {
+          "failure": "Gagal menambahkan profil"
+        },
+        "update": {
+          "success": "Profil diperbarui",
+          "failure": "Gagal memperbarui profil",
+          "failureNamed": "Gagal memperbarui “${name}”",
+          "bulkSuccess(plural, param=count)": {
+            "one": "$count profil diperbarui",
+            "other": "$count profil diperbarui"
+          },
+          "bulkPartial": "${success} diperbarui\n${failed} gagal: ${names}"
+        },
+        "delete": {
+          "success": "Profil dihapus",
+          "bulkSuccess(plural, param=count)": {
+            "one": "$count profil dihapus",
+            "other": "$count profil dihapus"
+          },
+          "bulkPartial": "${deleted} dari ${total} profil dihapus"
+        }
+      },
+      "removeInactive": {
+        "action": "Hapus langganan tidak aktif",
+        "title": "Hapus langganan tidak aktif",
+        "hint": "Langganan ini sudah tidak berfungsi. Yang dicentang akan dihapus; hapus centang pada yang ingin Anda simpan.",
+        "none": "Tidak ada langganan tidak aktif",
+        "remove(plural, param=count)": {
+          "one": "Hapus $count",
+          "other": "Hapus $count"
+        },
+        "reason": {
+          "expired": "Kedaluwarsa",
+          "expiredOn": "Kedaluwarsa pada ${date}",
+          "noTraffic": "Kuota habis",
+          "updateFailing": "Pembaruan terus gagal",
+          "updateFailingSince": "Pembaruan gagal sejak ${date}"
+        }
+      }
+    },
+    "profileDetails": {
+      "title": "Profil",
+      "lastUpdate": "Terakhir diperbarui",
+      "form": {
+        "nameHint": "Nama profil",
+        "emptyName": "Nama wajib diisi",
+        "invalidUrl": "URL tidak valid",
+        "urlHint": "URL konfigurasi lengkap",
+        "disableAutoUpdate": "Nonaktifkan pembaruan otomatis",
+        "autoUpdateInterval": "Interval pembaruan otomatis",
+        "loading": "Menambahkan profil…",
+        "retrying": "Percobaan ${failed} gagal: ${reason}",
+        "retryingNext": "Mencoba lagi (${next} dari ${of})…",
+        "adminPreference": "Izin administrator",
+        "adminPreferenceAskEachTime": "Tanya setiap kali",
+        "adminPreferencePreferAdmin": "Selalu gunakan izin administrator",
+        "adminPreferencePreferNoAdmin": "Selalu lanjutkan tanpa izin administrator",
+        "adminPreferenceReset": "Tanya setiap kali soal izin administrator"
+      }
+    },
+    "logs": {
+      "title": "Log",
+      "category": "Kategori",
+      "level": "Level",
+      "recentLogs": "Log terbaru",
+      "recentLogsMsg": "Yang Anda lihat di halaman ini",
+      "errorLog": "Log aplikasi dan inti",
+      "errorLogMsg": "Kesalahan keduanya, di seluruh sesi",
+      "coreLog": "Log inti",
+      "coreLogMsg": "Semua yang dicatat inti",
+      "coreCrash": "Crash inti",
+      "coreCrashMsg": "Yang sedang dilakukan inti saat crash terakhir",
+      "exportToFile": "Ekspor ke berkas",
+      "linesMatch": "$count baris cocok",
+      "fileSaved": "Berkas disimpan",
+      "fileSaveFailed": "Tidak dapat menyimpan berkas",
+      "coreLogLevel": "Level inti",
+      "coreLogLevelMsg": "Berlaku setelah menyambung ulang",
+      "buffer": "Bufer",
+      "diagnostics": "Laporan diagnostik",
+      "diagnosticsMsg": "Laporan kerusakan, log, dan pengaturan Anda tanpa server atau kata sandi, dalam satu file zip",
+      "fullReport": "Laporan lengkap"
+    },
+    "about": {
+      "title": "Tentang",
+      "notAvailableMsg": "Anda menggunakan versi terbaru",
+      "checkForUpdate": "Periksa pembaruan",
+      "betaUpdates": "Pembaruan beta",
+      "betaUpdatesMsg": "Dapatkan versi baru sebelum dirilis untuk semua orang",
+      "openWorkingDir": "Buka direktori kerja",
+      "sourceCode": "Kode sumber",
+      "telegramChannel": "Saluran Telegram",
+      "termsAndConditions": "Syarat dan ketentuan",
+      "privacyPolicy": "Kebijakan privasi",
+      "reportProblem": "Laporkan masalah",
+      "reportProblemMsg": "Kirim log dan status aplikasi ke pengembang"
+    },
+    "settings": {
+      "title": "Pengaturan",
+      "resetTunnel": "Setel ulang profil VPN",
+      "options": {
+        "import": {
+          "clipboard": "Impor opsi dari papan klip",
+          "file": "Impor opsi dari file"
+        },
+        "export": {
+          "anonymousToClipboard": "Salin opsi anonim ke papan klip",
+          "anonymousToFile": "Ekspor opsi anonim ke file",
+          "allToClipboard": "Salin semua opsi ke papan klip",
+          "allToFile": "Ekspor semua opsi ke file"
+        },
+        "reset": "Setel ulang opsi"
+      },
+      "general": {
+        "title": "Umum",
+        "locale": "Bahasa",
+        "themeMode": "Tema",
+        "themeModes": {
+          "system": "Default sistem",
+          "dark": "Mode gelap",
+          "light": "Mode terang",
+          "black": "Mode hitam"
+        },
+        "enableAnalytics": "Aktifkan analitik",
+        "enableAnalyticsMsg": "Kirim analitik dan laporan kerusakan dari perangkat Anda untuk membantu meningkatkan aplikasi",
+        "reduceAnimations": "Kurangi animasi",
+        "reduceAnimationsMsg": "Cahaya di sekitar tombol sambung tetap diam saat tersambung untuk menghemat baterai",
+        "dynamicNotification": "Tampilkan kecepatan di notifikasi",
+        "hapticFeedback": "Umpan balik haptik",
+        "alwaysOnVpn": "VPN selalu aktif",
+        "actionAtClosing": "Saat menutup jendela",
+        "autoStart": "Mulai saat masuk",
+        "silentStart": "Mulai diminimalkan",
+        "ignoreBatteryOptimizations": "Nonaktifkan optimasi baterai",
+        "ignoreBatteryOptimizationsMsg": "Hapus batasan untuk kinerja VPN yang optimal",
+        "memoryLimit": "Batas memori",
+        "memoryLimitMsg": "Aktifkan jika Anda mengalami kesalahan kehabisan memori atau aplikasi sering macet",
+        "connectionTestUrl": "URL uji koneksi",
+        "clashApiPort": "Port API Clash",
+        "useSystemTlsEngine": "Gunakan TLS sistem jika tersedia",
+        "useSystemTlsEngineMsg": "Koneksi tanpa sidik jari TLS menggunakan TLS macOS, iOS, atau Windows setelah lolos pemeriksaan di perangkat ini; jika tidak, koneksi akan terlihat seperti Chrome.",
+        "uploadTestSize": "Ukuran uji unggah",
+        "megabytes": "$n MB",
+        "speedTest": "Tes kecepatan"
+      },
+      "routing": {
+        "title": "Perutean",
+        "routeRule": {
+          "add": "Tambah aturan",
+          "delete": "Hapus aturan",
+          "duplicate": "Gandakan aturan",
+          "duplicated": "Disalin sebagai aturan baru: ubah sesuka Anda",
+          "copyAll": "Salin semua",
+          "options": {
+            "import": {
+              "clipboard": "Impor aturan dari papan klip",
+              "file": "Impor aturan dari file"
+            },
+            "export": {
+              "clipboard": "Salin aturan ke papan klip",
+              "file": "Simpan aturan ke file"
+            },
+            "reset": "Setel ulang ke aturan bawaan"
+          },
+          "rule": {
+            "title": "Aturan",
+            "onlyTunMode": "Hanya tersedia dalam mode TUN",
+            "notAvailableInThisPlatform": "Tidak tersedia di platform ini",
+            "canNotBeEmpty": "Tidak boleh kosong",
+            "validUrlEx": "https://example.com",
+            "validUrl": "“URL” yang valid seperti\n@:pages.settings.routing.routeRule.rule.validUrlEx",
+            "validProcessNameEx": "Chrome.exe atau google chrome atau chrome",
+            "validProcessName": "“Nama proses” yang valid seperti\n@:pages.settings.routing.routeRule.rule.validProcessNameEx",
+            "validProcessPathEx": "C:\\Pro...\\chrome.exe\n/App.../Google Chrome\n/usr/lib.../chrome",
+            "validProcessPath": "“Jalur proses” yang valid seperti\n@:pages.settings.routing.routeRule.rule.validProcessPathEx",
+            "validPortRangeEx": "80 atau 1:65000",
+            "validPortRange": "“Port” atau “Rentang port” yang valid seperti\n@:pages.settings.routing.routeRule.rule.validPortRangeEx",
+            "validIpCidrEx": "8.8.8.8, 10.0.0.0/24, atau fd00::/8",
+            "validIpCidr": "IP CIDR yang valid seperti\n@:pages.settings.routing.routeRule.rule.validIpCidrEx",
+            "validDomainEx": "Google.com atau dl.google.com",
+            "validDomain": "“Domain” yang valid seperti\n@:pages.settings.routing.routeRule.rule.validDomainEx",
+            "validDomainSuffixEx": ".com atau .ir",
+            "validDomainSuffix": "“Sufiks domain” yang valid seperti\n@:pages.settings.routing.routeRule.rule.validDomainSuffixEx",
+            "builtinReadOnly": "Aturan bawaan tidak dapat diubah. Gandakan aturan itu lalu edit salinannya.",
+            "tileTitle(map)": {
+              "name": "Nama",
+              "outbound": "Keluar jika cocok",
+              "rule_set": "URL set aturan",
+              "package_name": "Nama paket",
+              "process_name": "Nama proses",
+              "process_path": "Jalur proses",
+              "network": "Jaringan",
+              "port_range": "Port tujuan",
+              "source_port_range": "Port sumber",
+              "protocol": "Protokol",
+              "ip_cidr": "IP CIDR tujuan",
+              "source_ip_cidr": "IP CIDR sumber",
+              "domain": "Domain",
+              "domain_suffixe": "Sufiks domain",
+              "domain_keyword": "Kata kunci domain",
+              "domain_regex": "Regex domain"
+            },
+            "outbound(map)": {
+              "proxy": "Proxy",
+              "direct": "Langsung",
+              "direct_with_fragment": "Langsung dengan Fragment",
+              "block": "Blokir"
+            },
+            "network(map)": {
+              "all": "Semua",
+              "tcp": "TCP",
+              "udp": "UDP"
+            },
+            "protocol(map)": {
+              "": "Semua",
+              "tls": "TLS",
+              "http": "HTTP",
+              "quic": "QUIC",
+              "stun": "STUN",
+              "dns": "DNS",
+              "bittorrent": "BitTorrent"
+            }
+          },
+          "genericList": {
+            "addNew": "Tambah nilai baru",
+            "update": "Perbarui nilai",
+            "clearList": "Bersihkan daftar",
+            "clearListMsg": "Semua item akan dihapus"
+          }
+        },
+        "builtinRules": {
+          "tag": "Bawaan",
+          "bypassLan": "Lewati LAN",
+          "systemDirect": {
+            "apple": "Layanan Apple",
+            "microsoft": "Layanan Microsoft",
+            "android": "Layanan Android",
+            "linux": "Pembaruan Linux"
+          },
+          "blockAds": "Blokir iklan dan malware",
+          "bypassRegion": "Lewati situs di $region"
+        },
+        "appBasedRouting": {
+          "title": "Perutean berbasis aplikasi",
+          "hideSysApps": "Sembunyikan aplikasi sistem",
+          "listTitle": {
+            "bypass": "Aplikasi yang dilewati",
+            "proxy": "Aplikasi dengan proxy"
+          },
+          "chooseApps": "Pilih aplikasi",
+          "apps": {
+            "one": "aplikasi",
+            "other": "aplikasi"
+          },
+          "moreApps": {
+            "one": "+$n aplikasi",
+            "other": "+$n aplikasi"
+          },
+          "autoTag": "Otomatis",
+          "outsideVpn": "Di luar VPN",
+          "ruleWontApply": "Di luar VPN · aturan tidak berlaku",
+          "notInstalled": "Tidak terpasang",
+          "share": {
+            "invite": "Bantu tingkatkan pilihan otomatis",
+            "removed": {
+              "one": "$n dihapus",
+              "other": "$n dihapus"
+            },
+            "added": {
+              "one": "$n ditambahkan",
+              "other": "$n ditambahkan"
+            },
+            "title": "Bagikan perubahan Anda",
+            "action": "Lanjutkan di GitHub"
+          },
+          "options": {
+            "import": {
+              "clipboard": "Impor pilihan dari papan klip",
+              "file": "Impor pilihan dari file",
+              "msg": "Mengimpor menggantikan pilihan Anda saat ini. Lanjutkan?"
+            },
+            "export": {
+              "clipboard": "Salin pilihan ke papan klip",
+              "file": "Ekspor pilihan ke file"
+            },
+            "clearAllSelections": "Hapus semua pilihan"
+          },
+          "modes": {
+            "proxy": "Hanya proxy",
+            "bypass": "Lewati"
+          },
+          "autoSelection": {
+            "title": "Pilihan otomatis berdasarkan $region",
+            "performNow": "Perbarui sekarang",
+            "updated": {
+              "zero": "Diperbarui hari ini",
+              "one": "Diperbarui $n hari lalu",
+              "other": "Diperbarui $n hari lalu"
+            },
+            "noList": "Tidak ada daftar untuk wilayah ini",
+            "loadFailed": "Tidak dapat memuat daftar",
+            "restore": {
+              "one": "Pulihkan $n pilihan otomatis",
+              "other": "Pulihkan $n pilihan otomatis"
+            },
+            "restored": {
+              "one": "$n pilihan otomatis dipulihkan",
+              "other": "$n pilihan otomatis dipulihkan"
+            }
+          }
+        },
+        "region": "Wilayah",
+        "regions": {
+          "ir": "Iran (ir)",
+          "cn": "Tiongkok (cn)",
+          "ru": "Rusia (ru)",
+          "af": "Afghanistan (af)",
+          "id": "Indonesia (id)",
+          "tr": "Turki (tr)",
+          "br": "Brasil (br)",
+          "other": "Lainnya"
+        },
+        "resolveDestination": "Resolusi tujuan",
+        "ipv6Route": "IPv6",
+        "ipv6RouteHelpTitle": "Mengapa IPv6 nonaktif?",
+        "ipv6RouteTurnOnTitle": "Aktifkan IPv6?",
+        "ipv6RouteTurnOn": "Aktifkan",
+        "ipv6RouteHelp": "Sebagian besar proxy tidak punya IPv6 di sisi keluarnya.\n\nKoneksi yang tidak bisa dibawa proxy akan putus tepat setelah terbuka, dan peramban tidak pernah mencobanya lagi lewat IPv4, sehingga Google dan YouTube gagal dimuat.\n\nSaat aktif, setiap proxy diperiksa sekali saat tes koneksinya. IPv6 hanya dipakai lewat proxy yang mendukungnya; yang lain berjalan lewat IPv4 tanpa terasa.\n\nIPv6 selalu lewat di dalam VPN, tidak pernah di luarnya.",
+        "ipv6Modes": {
+          "ipv4Only": "Nonaktif (hanya IPv4)",
+          "preferIpv4": "IPv4 dulu",
+          "preferIpv6": "IPv6 dulu",
+          "ipv4OnlyDescription": "Aplikasi hanya memakai IPv4. IPv6 langsung ditolak.",
+          "preferIpv4Description": "IPv4 dulu. IPv6 hanya lewat proxy yang terbukti mendukungnya.",
+          "preferIpv6Description": "IPv6 dulu, hanya lewat proxy yang terbukti mendukungnya."
+        }
+      },
+      "dns": {
+        "title": "DNS",
+        "remoteDns": "DNS jarak jauh",
+        "remoteDnsDomainStrategy": "Strategi domain DNS jarak jauh",
+        "directDns": "Penyelesai server keluar (langsung)",
+        "directDnsDomainStrategy": "Strategi domain keluar",
+        "enableFakeDns": "Aktifkan DNS palsu",
+        "domainStrategy": {
+          "auto": "Otomatis",
+          "preferIpv6": "Pilih IPv6",
+          "preferIpv4": "Pilih IPv4",
+          "ipv4Only": "Hanya IPv4",
+          "ipv6Only": "Hanya IPv6"
+        }
+      },
+      "inbound": {
+        "title": "Masuk",
+        "serviceMode": "Mode layanan",
+        "serviceModes": {
+          "proxy": "Hanya layanan proxy",
+          "systemProxy": "Atur proxy sistem",
+          "tun": "VPN",
+          "router": "Router (seluruh jaringan)"
+        },
+        "shortServiceModes": {
+          "proxy": "Proxy",
+          "systemProxy": "Proxy sistem",
+          "tun": "VPN",
+          "router": "Router"
+        },
+        "strictRoute": "Rute ketat",
+        "tunImplementation": "Implementasi TUN",
+        "tunImplementations": {
+          "sing15": "Sing 15",
+          "mixed": "Campuran",
+          "system": "Sistem",
+          "gvisor": "gVisor"
+        },
+        "mixedPort": "Port proksi (SOCKS5/4, HTTP)",
+        "tproxyPort": "Port proxy transparan",
+        "directPort": "Port langsung",
+        "redirectPort": "Port pengalihan",
+        "lanSharing": "Berbagi VPN yang aman",
+        "connectionSharing": "Berbagi koneksi",
+        "qrCode": "Kode QR",
+        "closedInVpn": "tertutup di mode VPN, kecuali dibagikan",
+        "proxySecret": "Rahasia proksi",
+        "noSecret": "Tanpa rahasia: aplikasi atau perangkat apa pun yang mencapai port dapat memakainya",
+        "generateSecret": "Buat baru",
+        "removeSecret": "Hapus rahasia?",
+        "removeSecretMsg": "Tanpa rahasia, aplikasi apa pun di perangkat ini, dan perangkat apa pun di jaringan saat berbagi, dapat memakai proksi tanpa pengguna atau kata sandi. Risiko ditanggung sendiri.",
+        "localProxy": "Proksi lokal",
+        "localProxyInVpn": "Tetap terbuka dalam mode VPN",
+        "localProxyInVpnHint": "Aplikasi sudah memakai VPN; hanya untuk aplikasi yang diatur ke proksi",
+        "localProxyAuth": "Wajibkan kata sandi",
+        "localProxyAuthHint": "Sebagian aplikasi, seperti peramban, tidak bisa mengirim kata sandi SOCKS",
+        "notAsSystemProxy": "Tidak diminta sebagai proksi sistem, yang tidak bisa mengirimnya",
+        "lanGroup": "Berbagi di jaringan lokal",
+        "lanSharingPort": "Port berbagi",
+        "otherPorts": "Port lain",
+        "closedInVpnLocal": "tertutup dalam mode VPN"
+      },
+      "tlsTricks": {
+        "title": "Trik TLS",
+        "enable": "Aktifkan Fragment",
+        "packets": "Paket Fragment",
+        "packetsTlsHello": "TLS Hello",
+        "packets1_1": "1-1",
+        "packets1_2": "1-2",
+        "packets1_3": "1-3",
+        "packets1_4": "1-4",
+        "packets1_5": "1-5",
+        "size": "Ukuran Fragment",
+        "sleep": "Jeda Fragment",
+        "mixedSniCase": {
+          "enable": "Aktifkan huruf campuran SNI"
+        },
+        "padding": {
+          "enable": "Aktifkan padding",
+          "size": "Ukuran padding"
+        }
+      },
+      "chain": {
+        "quick": {
+          "off": "Mati",
+          "extraSecurity": {
+            "title": "Keamanan tambahan",
+            "subtitle": "Saat Anda tidak memercayai proxy",
+            "ipBy": "IP Anda ditentukan oleh $mode",
+            "notTracked": "Penyedia VPN Anda tidak dapat melihat lalu lintas Anda",
+            "forPublic": "Cocok untuk proxy publik dan anonim",
+            "slower": "Dapat mengurangi kecepatan"
+          },
+          "unblocker": {
+            "title": "Pembuka blokir proxy",
+            "subtitle": "Membantu proxy melewati penyaringan",
+            "mayConnect": "Proxy yang difilter mungkin bisa terhubung",
+            "personalOnly": "Hanya berguna untuk proxy pribadi",
+            "notForPublic": "Tidak cocok untuk proxy publik",
+            "slower": "Proxy menjadi sedikit lebih lambat"
+          }
+        },
+        "title": "Rantai",
+        "subtitle": "Keamanan tambahan & pembuka blokir",
+        "needProfile": "Tambahkan profil terlebih dahulu untuk memakai Rantai",
+        "finalIp": "IP akhir",
+        "levels": {
+          "app": {
+            "title": "App",
+            "msg": "Titik awal: Lalu lintas aplikasi Anda masuk ke rantai di sini dan melewati lapisan berikutnya untuk bersiap melakukan bypass akhir"
+          },
+          "extraSecurity": {
+            "title": "Keamanan tambahan",
+            "msg": "Menambahkan pelindung ekstra untuk menjaga privasi data Anda, bahkan jika profil utama Anda tidak dipercaya"
+          },
+          "mainProfile": {
+            "title": "Profil utama"
+          },
+          "unblocker": {
+            "title": "Pembuka blokir",
+            "msg": "Membantu melewati batasan jaringan. Jika pembantu terhubung, profil utama Anda tetap dapat bekerja meskipun saat ini sedang diblokir."
+          },
+          "filtering": {
+            "title": "Pemfilteran",
+            "msg": "Keluar akhir: Lalu lintas Anda melewati lapisan aktif, yaitu Keamanan tambahan, Profil utama, atau Pembuka blokir. Setelah efeknya diterapkan, lalu lintas dirutekan untuk melewati pemfilteran jaringan lokal."
+          }
+        },
+        "warp": {
+          "missingConfig": "Konfigurasi WARP hilang",
+          "licenseKey": "Kunci lisensi",
+          "tunnel": "Terowongan",
+          "cleanIp": "IP bersih",
+          "port": "Port",
+          "noise": {
+            "count": "Jumlah kebisingan",
+            "mode": "Mode kebisingan",
+            "size": "Ukuran kebisingan",
+            "delay": "Penundaan kebisingan",
+            "modes": {
+              "standard": "Standar",
+              "random": "Acak",
+              "quic": "QUIC (HTTPS)",
+              "quicMimic": "Handshake QUIC",
+              "dns": "DNS (google.com)",
+              "dnsCloudflare": "DNS (cloudflare.com)",
+              "sip": "SIP (panggilan VoIP)",
+              "stun": "STUN (panggilan video)"
+            },
+            "title": "Derau WireGuard"
+          },
+          "endpoint": "Titik akhir",
+          "endpointSources": {
+            "profile": "Ditetapkan Cloudflare",
+            "scan": "Pindai",
+            "custom": "Kustom"
+          },
+          "customServer": "Alamat",
+          "mtu": "MTU",
+          "customized": "Disesuaikan",
+          "scanner": {
+            "title": "Pemindai",
+            "searchNoise": "Cari derau",
+            "maxRtt": "RTT maks (ms)",
+            "timeout": "Batas waktu uji (ms)",
+            "count": "Alamat yang diuji",
+            "concurrency": "Uji paralel",
+            "ports": "Port",
+            "cidrs": "Rentang"
+          },
+          "masque": {
+            "title": "MASQUE",
+            "vhttp": "Versi HTTP",
+            "serverName": "Nama server",
+            "useIpv6": "Pilih IPv6",
+            "udpTimeout": "Batas waktu UDP (dtk)",
+            "keepalive": "Keepalive UDP (dtk)",
+            "packetSize": "Ukuran paket awal",
+            "reconnectDelay": "Jeda sambung ulang (dtk)",
+            "tlsInsecure": "Lewati verifikasi TLS",
+            "fragment": "Fragment TLS",
+            "fragmentDelay": "Jeda cadangan Fragment (ms)",
+            "recordFragment": "Fragment rekaman TLS",
+            "ech": "Encrypted Client Hello",
+            "echConfig": "Konfigurasi ECH",
+            "echQueryServerName": "Nama kueri ECH"
+          },
+          "awg": {
+            "title": "AmneziaWG",
+            "jc": "Paket sampah",
+            "jmin": "Ukuran sampah min",
+            "jmax": "Ukuran sampah maks"
+          }
+        },
+        "psiphon": {
+          "selectServerRegion": "Pilih wilayah server",
+          "regions": {
+            "auto": "@:common.auto",
+            "at": "Austria (at)",
+            "au": "Australia (au)",
+            "be": "Belgia (be)",
+            "bg": "Bulgaria (bg)",
+            "ca": "Kanada (ca)",
+            "ch": "Swiss (ch)",
+            "cz": "Republik Ceko (cz)",
+            "de": "Jerman (de)",
+            "dk": "Denmark (dk)",
+            "ee": "Estonia (ee)",
+            "es": "Spanyol (es)",
+            "fi": "Finlandia (fi)",
+            "fr": "Prancis (fr)",
+            "gb": "Britania Raya (gb)",
+            "hr": "Kroasia (hr)",
+            "hu": "Hongaria (hu)",
+            "ie": "Irlandia (ie)",
+            "in": "India (in)",
+            "it": "Italia (it)",
+            "jp": "Jepang (jp)",
+            "lv": "Latvia (lv)",
+            "nl": "Belanda (nl)",
+            "no": "Norwegia (no)",
+            "pl": "Polandia (pl)",
+            "pt": "Portugal (pt)",
+            "ro": "Rumania (ro)",
+            "rs": "Serbia (rs)",
+            "se": "Swedia (se)",
+            "sg": "Singapura (sg)",
+            "sk": "Slovakia (sk)",
+            "us": "Amerika Serikat (us)"
+          }
+        },
+        "profile": {
+          "selectProfile": "Pilih profil",
+          "conduitPairingId": "ID pemasangan Conduit"
+        }
+      }
+    }
+  },
+  "components": {
+    "stats": {
+      "connection": "Koneksi",
+      "traffic": "Lalu lintas",
+      "trafficLive": "Lalu lintas langsung",
+      "trafficTotal": "Total lalu lintas",
+      "uplink": "Unggah",
+      "downlink": "Unduh",
+      "speed": "Kecepatan",
+      "totalTransferred": "Total ditransfer"
+    },
+    "subscriptionInfo": {
+      "upload": "Unggah",
+      "download": "Unduh",
+      "total": "Total lalu lintas",
+      "expireDate": "Tanggal kedaluwarsa",
+      "expired": "Kedaluwarsa",
+      "noTraffic": "Kuota habis",
+      "remainingDuration(plural, param=days)": {
+        "one": "Sisa $days hari",
+        "other": "Sisa $days hari"
+      },
+      "remainingUnlimited": "Tanpa batas",
+      "remainingTrafficSemanticLabel": "${consumed} dari ${total} lalu lintas terpakai",
+      "remainingTraffic": "Sisa lalu lintas",
+      "openWebPage": "Buka halaman web",
+      "support": "Dukungan",
+      "openLinkTitle": "Buka tautan ini?",
+      "openLinkAction": "Buka"
+    }
+  },
+  "dialogs": {
+    "sortProfiles": {
+      "title": "Urut berdasarkan",
+      "sort": {
+        "name": "Menurut abjad",
+        "lastUpdate": "Terakhir diperbarui"
+      },
+      "direction": {
+        "newestFirst": "Terbaru dulu",
+        "oldestFirst": "Terlama dulu"
+      }
+    },
+    "warpLicense": {
+      "title": "Persetujuan Cloudflare WARP",
+      "description(rich)": "Cloudflare WARP adalah penyedia VPN WireGuard gratis. Dengan mengaktifkan opsi ini, Anda menyetujui ${tos(Ketentuan layanan)} dan ${privacy(Kebijakan privasi)} Cloudflare WARP."
+    },
+    "psiphonLicense": {
+      "title": "Perjanjian lisensi Psiphon",
+      "description(rich)": "Dengan menggunakan Psiphon, Anda menyetujui ${tos(Ketentuan layanan)} dan mengakui ${privacy(Kebijakan privasi)}. Baca dengan teliti sebelum melanjutkan."
+    },
+    "newVersion": {
+      "title": "Pembaruan tersedia",
+      "msg": "Versi baru @:common.appTitle tersedia. Perbarui sekarang?",
+      "currentVersion": "Versi saat ini",
+      "newVersion": "Versi baru",
+      "changelog": "Yang baru",
+      "updateNow": "Perbarui sekarang",
+      "downloading": "Mengunduh…",
+      "installing": "Memulai pemasang…",
+      "allowInstall": "Izinkan Vipro VPN memasang aplikasi di pengaturan yang terbuka, lalu coba lagi.",
+      "failed": "Pembaruan tidak dapat dipasang.",
+      "openPage": "Buka halaman rilis",
+      "tryAgain": "Coba lagi"
+    },
+    "confirmation": {
+      "settings": {
+        "import": {
+          "msg": "Ini menimpa semua opsi konfigurasi dengan nilai yang diimpor. Lanjutkan?"
+        }
+      },
+      "profile": {
+        "delete": {
+          "title": "Hapus profil",
+          "msg": "Hapus profil ini? Tindakan ini tidak dapat dibatalkan."
+        }
+      },
+      "appList": {
+        "import": {
+          "msg": "Ini menggantikan aplikasi Lewati dan Hanya proxy Anda. Lanjutkan?"
+        }
+      },
+      "routeRule": {
+        "delete": {
+          "title": "Hapus aturan",
+          "msg": "Hapus aturan “$rulename”? Tindakan ini tidak dapat dibatalkan."
+        }
+      },
+      "addProfileByDeepLinkWarning": {
+        "title": "Tambah profil?",
+        "message": "Tautan eksternal dari “${host}” ingin menambahkan profil baru. Impor?"
+      },
+      "importRouteRuleByDeepLinkWarning": {
+        "title": "Impor aturan rute?",
+        "message": "Aturan rute menentukan ke mana lalu lintas Anda pergi.\nHanya impor dari sumber yang Anda percayai."
+      }
+    },
+    "adminBgService": {
+      "vpnNeedsAdmin": {
+        "title": "Izin administrator diperlukan",
+        "vpnMode": "Mode VPN",
+        "allApps": "Semua aplikasi",
+        "recommended": "Disarankan",
+        "systemProxyMode": "Proxy sistem",
+        "someApps": "Peramban dan sebagian besar aplikasi",
+        "switched": "Beralih ke mode proxy sistem. Anda dapat mengubahnya di Pengaturan.",
+        "waitingTitle": "Menunggu izin administrator",
+        "waitingMsg": "Vipro VPN menunggu Anda mengizinkan mode VPN.",
+        "waitingWhere": "Di jendela yang terbuka:",
+        "waitingWindows": "Klik “Yes”.",
+        "waitingMac": "Masukkan kata sandi Mac Anda dan konfirmasi.",
+        "waitingLinux": "Masukkan kata sandi Anda dan konfirmasi.",
+        "back": "Kembali",
+        "needsAdmin": "Perlu izin administrator, sekali saja",
+        "needsAdminAppImage": "Perlu izin administrator di setiap awal",
+        "noAdmin": "Tanpa izin administrator",
+        "someAppsExcept": "Telegram dan beberapa aplikasi tidak termasuk",
+        "useVpn": "Gunakan mode VPN",
+        "useSystemProxy": "Gunakan proxy sistem",
+        "helpTooltip": "Apa ini?",
+        "helpWhatTitle": "Cara kerjanya",
+        "helpProsTitle": "Kelebihan",
+        "helpConsTitle": "Perlu diingat",
+        "helpVpn": {
+          "what": "Vipro VPN menambahkan jaringan virtual ke komputer Anda, dan lalu lintas internet setiap aplikasi lewat di sana dengan sendirinya: peramban, Telegram, game, pembaruan, dan lainnya. Tidak ada yang perlu diatur di setiap aplikasi.",
+          "pros": [
+            "Setiap aplikasi lewat Vipro VPN, tanpa pengaturan di tiap aplikasi.",
+            "Aplikasi yang mengabaikan pengaturan proxy, seperti Telegram dan game, ikut berfungsi.",
+            "Pencarian nama (DNS) juga lewat Vipro VPN, jadi situs yang diblokir dengan cara itu ikut terbuka."
+          ],
+          "cons": [
+            "Pertama kali, komputer Anda meminta izin administrator untuk memasang layanan latar belakang Vipro VPN. Setelah itu, koneksi berjalan tanpa permintaan lagi.",
+            "Matikan aplikasi VPN lain saat Anda memakainya: dua sekaligus saling mengganggu."
+          ]
+        },
+        "helpSystemProxy": {
+          "what": "Vipro VPN mengubah pengaturan proxy komputer Anda. Aplikasi yang mengikuti pengaturan itu, seperti peramban web, mengirim lalu lintasnya lewat Vipro VPN; sisanya tersambung langsung, seolah Vipro VPN mati.",
+          "pros": [
+            "Tidak perlu izin administrator.",
+            "Cepat dinyalakan dan dimatikan, dan Vipro VPN mengembalikan pengaturan saat Anda memutuskan koneksi.",
+            "Berjalan berdampingan dengan alat jaringan lain di komputer Anda."
+          ],
+          "cons": [
+            "Aplikasi yang mengabaikan proxy sistem, seperti Telegram, banyak game, dan beberapa alat pembaruan, tidak terlindungi.",
+            "Jika tidak berfungsi, pilih mode VPN."
+          ]
+        }
+      },
+      "proxyNeedsAdmin": {
+        "title": "Izin administrator disarankan",
+        "msg": "Beberapa pengaturan di profil ini bekerja lebih baik dengan izin administrator. Anda dapat menjalankan dengan izin administrator, atau melanjutkan tanpanya dan mematikan pengaturan tersebut untuk koneksi ini.",
+        "seeConfigs": "Tampilkan konfigurasi",
+        "hideConfigs": "Sembunyikan konfigurasi",
+        "neverAskAgain": "Jangan tanya lagi untuk profil ini",
+        "runAsAdmin": "Jalankan sebagai administrator",
+        "continueWithoutAdmin": "Lanjutkan tanpa izin administrator",
+        "elevationFailedTitle": "Tidak dapat memperoleh izin administrator",
+        "elevationFailedMsg": "Permintaan administrator ditolak atau gagal. Coba lagi, atau lanjutkan tanpa izin administrator untuk koneksi ini.",
+        "tryAgain": "Coba lagi"
+      }
+    },
+    "experimentalNotice": {
+      "title": "Fitur eksperimental sedang digunakan",
+      "msg": "Anda telah mengaktifkan beberapa fitur eksperimental yang mungkin memengaruhi kualitas koneksi dan menyebabkan kesalahan tak terduga. Anda selalu dapat mengubah atau menyetel ulang opsi ini di Pengaturan.",
+      "disable": "Jangan tampilkan lagi"
+    },
+    "noActiveProfile": {
+      "title": "Pilih profil",
+      "msg": "Mari mulai. Tambahkan profil koneksi dengan detail server VPN Anda.\n\nBelum punya server? Tidak masalah. Panduan di bawah ini menunjukkan cara membuatnya secara gratis.",
+      "helpBtn": {
+        "label": "Tunjukkan caranya",
+        "url": "https://hiddify.com/manager/"
+      }
+    },
+    "unknownDomainsWarning": {
+      "title": "Periksa tautan ini dulu",
+      "cannotVerify": "Tautan ini belum diverifikasi",
+      "avoidIfUnsure": "Jika Anda tidak sepenuhnya yakin, jangan membayar atau membagikan informasi sensitif",
+      "ownResponsibility": "Anda melanjutkan dengan risiko sendiri",
+      "open": "Buka",
+      "openIn": "Buka (${seconds})"
+    },
+    "proxyInfo": {
+      "fullTag": "Tag lengkap",
+      "type": "Tipe",
+      "status": "Status",
+      "testTime": "Waktu uji",
+      "testDelay": "Jeda uji",
+      "isSelected": "Dipilih",
+      "isGroup": "Grup",
+      "isSecure": "Aman",
+      "port": "Port",
+      "host": "Host",
+      "ip": "IP",
+      "countryCode": "Kode negara",
+      "region": "Wilayah",
+      "city": "Kota",
+      "asn": "ASN",
+      "organization": "Organisasi",
+      "location": "Lokasi",
+      "postalCode": "Kode pos",
+      "download": "Unduh",
+      "upload": "Unggah",
+      "ping": "Ping",
+      "speed": "Kecepatan",
+      "server": "Server",
+      "country": "Negara",
+      "tapToTest": "Ketuk untuk menguji",
+      "error": "Penyebab kegagalan",
+      "keepLoaded": "Sematkan proxy",
+      "keepLoadedBody": "Proxy tetap dimuat dan diuji bersama yang tercepat, berapa pun pingnya."
+    },
+    "windowClosing": {
+      "askEachTime": "Tanyakan setiap kali",
+      "alertMessage": "Sembunyikan atau keluar dari aplikasi?",
+      "remember": "Ingat pilihan saya"
+    },
+    "qrCode": {
+      "copyFullLink": "Salin tautan lengkap",
+      "copied": "Disalin",
+      "lanLine": "SOCKS5 · hanya jaringan yang sama",
+      "noLocalNetwork": "Jaringan lokal tidak ditemukan",
+      "ip": "IP",
+      "port": "Port",
+      "username": "Nama pengguna",
+      "password": "Kata sandi",
+      "showPassword": "Tampilkan kata sandi",
+      "hidePassword": "Sembunyikan kata sandi"
+    },
+    "qrScanner": {
+      "notFound": "Tidak ada kode QR di gambar ini"
+    },
+    "crashReport": {
+      "recommended": "Disarankan",
+      "email": "Email",
+      "localOnly": "Hanya lokal",
+      "localOnlyMsg": "Tidak ada yang dikirim: simpan, lihat isinya, atau kirim sendiri nanti.",
+      "scrubSecrets": "Menghapus IP, domain, dan kunci",
+      "encryptingLogs": "Mengenkripsi log",
+      "notEncrypted": "Log tidak terenkripsi",
+      "title": "Vipro VPN mengalami crash terakhir kali",
+      "msg": "Kirim laporan agar kami bisa memperbaikinya. Log ikut terkirim.",
+      "sendHiddify": "Kirim ke Vipro VPN",
+      "sendHiddifyMsg": "Aplikasi mengunggah laporan sendiri",
+      "sent": "Laporan terkirim. Terima kasih!",
+      "sendFailed": "Laporan tidak bisa dikirim. Coba lewat email atau Telegram.",
+      "subject": "Laporan crash Vipro VPN",
+      "problemTitle": "Laporkan masalah",
+      "problemMsg": "Ceritakan apa yang salah. Log ikut terkirim.",
+      "description": "Apa yang terjadi? (opsional)",
+      "descriptionHint": "Apa yang Anda lakukan, apa yang Anda harapkan, dan apa yang malah Anda lihat",
+      "problemSubject": "Laporan masalah Vipro VPN",
+      "back": "Kembali",
+      "chooseHow": "Bagaimana Anda ingin mengirimnya?",
+      "steps": {
+        "preparing": "Mengumpulkan log dan pengaturan…",
+        "prepareFailed": "Laporan tidak bisa disiapkan. Kembali dan coba lagi.",
+        "uploading": "Mengunggah…",
+        "save": "Simpan laporan",
+        "saveDesktopMsg": "Pilih tempat menyimpannya",
+        "saveMobileMsg": "Di menu, pilih Save to Files atau Downloads",
+        "openBot": "Buka bot dukungan dan ketuk Start",
+        "openBotButton": "Buka bot",
+        "openMail": "Buka aplikasi email Anda",
+        "openMailMsg": "Pesan baru ke $address dengan subjek yang sudah terisi",
+        "openMailButton": "Buka email",
+        "attachSend": "Lampirkan laporan ke pesan baru lalu kirim",
+        "openGithub": "Buka issue GitHub baru",
+        "openGithubMsg": "Masuk ke GitHub. Deskripsi, platform, versi, dan sistem Anda sudah terisi.",
+        "openGithubButton": "Buka GitHub",
+        "dropInIssue": "Lampirkan laporan lalu tekan Create",
+        "telegramPrivate": "Privat: hanya tim dukungan Vipro VPN yang melihat laporan.",
+        "emailPrivate": "Privat: hanya tim Vipro VPN yang membaca laporan.",
+        "attachInChat": "Lampirkan laporan di chat bot lalu kirim",
+        "attachHow": "Seret file ke dalam, atau gunakan ikon klip kertas",
+        "dropInIssueHow": "Seret file ke Additional Context, atau ketuk bilah di bawah kotak itu",
+        "ready": "Laporan siap",
+        "saveUnencryptedCopy": "Simpan salinan tanpa enkripsi"
+      },
+      "trace": {
+        "offerTitle": "Tangkap masalahnya saat terjadi",
+        "offerMsg": "Nyalakan log terperinci, buat masalahnya terjadi sekali lagi, lalu kirim. Dengan begini kami menemukan penyebabnya jauh lebih cepat.",
+        "step1": "Log terperinci menyala selama $minutes menit",
+        "step1Msg": "Setelah itu mati sendiri",
+        "step2": "Sambungkan lagi dan buat masalahnya terjadi",
+        "step2Msg": "Lakukan persis yang Anda lakukan saat masalah muncul",
+        "step2Connected": "Vipro VPN menyambung ulang sendiri untuk mulai mencatat. Sekarang ulangi hal yang tadi bermasalah.",
+        "step3": "Kembali ke sini dan kirim laporan Anda",
+        "step3Msg": "Buka lagi “Laporkan masalah”, lalu jelaskan apa yang Anda lihat",
+        "privacy": "IP, domain, dan kunci dihapus sebelum apa pun keluar dari perangkat Anda. Log kembali normal setelah $minutes menit.",
+        "start": "Mulai log terperinci",
+        "skip": "Lewati",
+        "gotIt": "Mengerti",
+        "connect": "Sambungkan",
+        "onTitle": "Log terperinci menyala",
+        "onMsg": "Buat masalahnya terjadi. Kembali ke sini setelah Anda melihatnya.",
+        "bannerTitle": "Log terperinci · sisa $time",
+        "bannerMsg": "Jelaskan apa yang terjadi lalu tekan Lanjutkan",
+        "stop": "Hentikan",
+        "ended": "Log terperinci selesai. Kirim laporan lewat “Laporkan masalah”."
+      },
+      "send": "Kirim laporan"
+    },
+    "keepTop": {
+      "title": "Langganan besar",
+      "subtitle": "$count proxy · menjalankan semuanya menghabiskan baterai, data, dan memori",
+      "hint": "Anda bisa menjalankan semuanya lagi kapan saja dari akhir daftar proxy.",
+      "keeping": "$keep tercepat berjalan, sisanya dijeda",
+      "all": "Semua $count berjalan",
+      "keep": "Pertahankan $keep tercepat",
+      "useAll": "Gunakan semua $count",
+      "howMany": "Berapa yang tetap berjalan",
+      "pickByHand": "Pilih proksi sendiri",
+      "region": "Wilayah",
+      "anyRegion": "Wilayah apa pun",
+      "keepAnswering": "Pertahankan yang merespons",
+      "keepingAnswering": "Hanya yang merespons berjalan",
+      "answering": "Merespons",
+      "everyOne": "Semua",
+      "quick": "Tes cepat",
+      "quickHint": "Berhenti setelah yang tercepat ditemukan",
+      "quickHelp": "Apa fungsinya?",
+      "quickFirst": "Yang tercepat sebelumnya diuji lebih dulu",
+      "quickStop": "Tes berhenti setelah sisanya sebelumnya lebih lambat",
+      "quickNew": "Proxy baru, dan yang belum dites selama sehari, selalu diuji"
+    },
+    "keepTags": {
+      "title": "Pilih proksi",
+      "hint": "Hanya ini yang berjalan, setiap kali tersambung.",
+      "search": "Cari",
+      "all": "Pilih semua",
+      "none": "Hapus",
+      "run": "Gunakan $n ini",
+      "sort": "Urutkan",
+      "sortProfile": "Urutan profil",
+      "sortPing": "Ping",
+      "sortDownload": "Unduh",
+      "sortUpload": "Unggah",
+      "selectFastest": "$n tercepat",
+      "statusChosen": "Dipilih",
+      "statusAnswering": "Merespons",
+      "statusPaused": "Dijeda",
+      "paused": "$n proksi dijeda: tidak ada ping dan tidak bisa dites.",
+      "wake": "Jalankan semua untuk dites",
+      "offline": "Sambungkan untuk melihat ping dan mengetesnya.",
+      "offlineTitle": "Tidak tersambung",
+      "shown": "$n ditampilkan",
+      "noMatch": "Tidak ada proksi yang cocok",
+      "chosenHint": "Ketuk proksi di atas untuk memilihnya",
+      "allShown": "Semuanya ada di daftar di atas",
+      "notShown": "Tidak ditampilkan:",
+      "protocol": "Protokol",
+      "country": "Negara",
+      "anyProtocol": "Protokol apa pun",
+      "anyCountry": "Negara apa pun",
+      "otherCountries": "Lainnya"
+    },
+    "localProxy": {
+      "steps": [
+        "Buka pengaturan proksi aplikasi",
+        "Pilih SOCKS5 atau HTTP",
+        "Masukkan nilai di bawah · ketuk untuk menyalin",
+        "Biarkan Vipro VPN terhubung"
+      ],
+      "hint": "Mode proksi · cara memakai",
+      "setPassword": "Atur kata sandi",
+      "removePassword": "Hapus kata sandi",
+      "manual": "Manual",
+      "dontShowAgain": "Jangan tampilkan lagi",
+      "thisDevice": "Perangkat ini",
+      "otherDevices": "Perangkat lain",
+      "server": "Server",
+      "noPassword": "Belum ada kata sandi",
+      "turnOnSharing": "Aktifkan berbagi",
+      "copyLink": "Salin tautan",
+      "telegramLink": "Tautan Telegram",
+      "fullLink": "Tautan lengkap",
+      "portRange": "Gunakan port 1024 sampai 65535",
+      "passwordTooShort": "Minimal 4 karakter",
+      "edit": "Edit"
+    },
+    "dbNewerThanApp": {
+      "title": "Data tersimpan berasal dari versi yang lebih baru",
+      "msg": "Profil dan pengaturan Anda disimpan oleh versi Vipro VPN yang lebih baru, dan versi lama ini tidak dapat membacanya. Pasang versi terbaru untuk menyimpannya, atau hapus untuk memakai versi ini.",
+      "deleteData": "Hapus data",
+      "deleteConfirm": "Data tersimpan dihapus. Langganan dan profil lokal Anda ditambahkan kembali jika memungkinkan; yang lain yang disimpan oleh versi lebih baru hilang.",
+      "downloadLatest": "Unduh versi terbaru"
+    },
+    "dbBroken": {
+      "title": "Data tersimpan tidak dapat dibuka",
+      "msg": "Vipro VPN tidak dapat membuka profil yang tersimpan. Hapus data tersimpan untuk memulai dari awal: langganan dan profil lokal Anda ditambahkan kembali jika memungkinkan, dan pengaturan Anda tetap disimpan.",
+      "wipeData": "Hapus data",
+      "wipeConfirm": "Data tersimpan dihapus dan Vipro VPN dimulai dari awal. Profil yang masih bisa dibaca ditambahkan kembali; sisanya tidak dapat dipulihkan.",
+      "copyError": "Salin kesalahan"
+    },
+    "telegramChannel": {
+      "title": "Gabung dengan Vipro VPN di Telegram",
+      "msg": "Ikuti kanal resmi Vipro VPN untuk berita, rilis baru, dan tips agar tetap terhubung.",
+      "join": "Gabung kanal"
+    }
+  },
+  "connection": {
+    "tapToConnect": "Ketuk untuk menyambungkan",
+    "connect": "Sambungkan",
+    "connecting": "Menyambungkan…",
+    "waiting": "Mencari kebebasan…",
+    "noAvailableProxies": "Koneksi gagal",
+    "hotReloading": "Menerapkan perubahan…",
+    "connected": "Tersambung",
+    "disconnect": "Putuskan",
+    "disconnecting": "Memutuskan…",
+    "failed": "Tidak dapat tersambung",
+    "slow": "Memakan waktu lebih lama dari biasanya…",
+    "tapToRetry": "Ketuk untuk mencoba lagi",
+    "errorDetails": "Detail kesalahan",
+    "reconnect": "Sambungkan kembali",
+    "reconnectMsg": "Menyambungkan kembali untuk menerapkan perubahan…",
+    "health": {
+      "title": "Pemeriksaan koneksi",
+      "allGood": "Lalu lintas Anda tersambung",
+      "pickDead": "Proxy yang dipilih tidak merespons",
+      "hopPending": "${chain} sedang terhubung…",
+      "hopFailed": "${chain} tidak dapat terhubung",
+      "coreTesting": "Menguji server…",
+      "coreNone": "Tidak ada server yang merespons",
+      "fastest": "Server tercepat",
+      "yourServer": "Proxy terpilih",
+      "notResponding": "Tidak merespons",
+      "testing": "Menguji…",
+      "useFastest": "Beralih ke yang tercepat",
+      "hopReady": "Terhubung",
+      "hopConnecting": "Menghubungkan…",
+      "hopBroken": "Tidak dapat terhubung",
+      "hopNoReply": "Terhubung, tetapi tidak merespons",
+      "hopBlocked": "Menunggu respons proxy terpilih",
+      "retry": "Uji lagi",
+      "change": "Ubah",
+      "turnOff": "Matikan"
+    }
+  },
+  "errors": {
+    "unexpected": "Kesalahan tak terduga",
+    "connection": {
+      "unexpected": "Kesalahan koneksi tak terduga",
+      "timeout": "Waktu koneksi habis",
+      "badResponse": "Respons server tidak valid",
+      "connectionError": "Kesalahan koneksi",
+      "badCertificate": "Sertifikat rusak"
+    },
+    "profiles": {
+      "unexpected": "Kesalahan tak terduga",
+      "notFound": "Profil tidak ditemukan",
+      "invalidConfig": "Konfigurasi tidak valid",
+      "invalidUrl": "URL tidak valid",
+      "canceledByUser": "Dibatalkan oleh pengguna"
+    },
+    "download": {
+      "details": "Detail",
+      "errorCode": "Kode kesalahan",
+      "technicalDetails": "Detail teknis",
+      "whatToTry": "Yang bisa Anda coba",
+      "copyDetails": "Salin detail",
+      "side": {
+        "provider": "Server penyedia VPN",
+        "subscription": "Langganan Anda",
+        "network": "Koneksi Anda",
+        "unknown": "Penyebab tidak diketahui"
+      },
+      "path": {
+        "title": "Berhenti di mana",
+        "device": "Perangkat Anda",
+        "internet": "Internet",
+        "provider": "Penyedia VPN"
+      },
+      "serverError": {
+        "title": "Server penyedia VPN bermasalah",
+        "why": "Server penyedia VPN Anda menjawab dengan kesalahan (kode $code). Perangkat dan aplikasi Anda baik-baik saja.",
+        "tips": [
+          "Coba lagi beberapa menit lagi",
+          "Jika terus terjadi, hubungi penyedia VPN Anda"
+        ]
+      },
+      "notFound": {
+        "title": "Langganan tidak ditemukan",
+        "why": "Tidak ada langganan di tautan ini.",
+        "tips": [
+          "Pastikan Anda menyalin seluruh tautan",
+          "Minta tautan baru ke penyedia VPN Anda: langganan mungkin sudah dihapus"
+        ]
+      },
+      "denied": {
+        "title": "Penyedia VPN menolak tautan ini",
+        "why": "Server penyedia VPN tidak menerima langganan ini.",
+        "tips": [
+          "Langganan Anda mungkin sudah kedaluwarsa, dimatikan, atau kuotanya habis",
+          "Hubungi penyedia VPN Anda untuk memeriksa atau memperpanjangnya"
+        ]
+      },
+      "tooManyRequests": {
+        "title": "Terlalu banyak percobaan",
+        "why": "Server penyedia VPN menerima terlalu banyak permintaan dari Anda.",
+        "tips": [
+          "Tunggu beberapa menit, lalu coba lagi"
+        ]
+      },
+      "badStatus": {
+        "title": "Server menjawab dengan kesalahan",
+        "why": "Server penyedia VPN menjawab dengan kesalahan tak terduga (kode $code).",
+        "tips": [
+          "Periksa tautan",
+          "Hubungi penyedia VPN Anda"
+        ]
+      },
+      "tooLarge": {
+        "title": "Langganan terlalu besar",
+        "why": "Server mengirim data lebih banyak daripada yang bisa dibaca aplikasi.",
+        "tips": [
+          "Pastikan ini adalah tautan langganan",
+          "Hubungi penyedia VPN Anda"
+        ]
+      },
+      "noInternet": {
+        "title": "Tidak ada koneksi internet",
+        "why": "Perangkat Anda tidak terhubung ke internet.",
+        "tips": [
+          "Periksa Wi-Fi atau data seluler Anda",
+          "Pastikan mode pesawat dimatikan"
+        ]
+      },
+      "dns": {
+        "title": "Alamat server tidak ditemukan",
+        "why": "Nama server tidak dapat ditemukan.",
+        "tips": [
+          "Periksa tautan dari kesalahan ketik",
+          "Jaringan Anda mungkin memblokir alamat ini: coba jaringan lain, misalnya data seluler, bukan Wi-Fi",
+          "Minta tautan lain dari penyedia VPN Anda"
+        ]
+      },
+      "certificate": {
+        "title": "Sertifikat server tidak tepercaya",
+        "why": "Sertifikat keamanan server tidak valid, atau ada sesuatu di jaringan Anda yang mencegat koneksi.",
+        "tips": [
+          "Pastikan tanggal dan waktu perangkat Anda benar",
+          "Coba jaringan lain",
+          "Hubungi penyedia VPN Anda"
+        ]
+      },
+      "reset": {
+        "title": "Koneksi terputus, mungkin difilter",
+        "why": "Koneksi ke server terputus saat sedang dibuat. Ini biasanya berarti jaringan atau penyedia internet Anda memfilter server ini.",
+        "tips": [
+          "Jaringan Anda mungkin memblokir alamat ini: coba jaringan lain, misalnya data seluler, bukan Wi-Fi",
+          "Minta tautan lain dari penyedia VPN Anda"
+        ]
+      },
+      "tls": {
+        "title": "Koneksi aman gagal",
+        "why": "Koneksi aman ke server tidak dapat dibuat. Jaringan Anda mungkin memfilternya.",
+        "tips": [
+          "Coba jaringan lain",
+          "Minta tautan lain dari penyedia VPN Anda"
+        ]
+      },
+      "refused": {
+        "title": "Server menolak koneksi",
+        "why": "Server tidak menerima koneksi. Mungkin server sedang mati, atau tautannya salah.",
+        "tips": [
+          "Coba lagi nanti",
+          "Periksa tautannya",
+          "Hubungi penyedia VPN Anda"
+        ]
+      },
+      "timeout": {
+        "title": "Server tidak menjawab",
+        "why": "Server tidak menjawab tepat waktu. Mungkin server sedang mati, atau jaringan Anda memblokirnya.",
+        "tips": [
+          "Coba lagi",
+          "Jaringan Anda mungkin memblokir alamat ini: coba jaringan lain, misalnya data seluler, bukan Wi-Fi",
+          "Hubungi penyedia VPN Anda"
+        ]
+      },
+      "unknown": {
+        "title": "Tidak dapat mengunduh langganan",
+        "why": "Terjadi kesalahan saat mengunduh langganan.",
+        "tips": [
+          "Periksa koneksi internet dan tautannya, lalu coba lagi",
+          "Jika terus gagal, salin detailnya dan kirimkan ke penyedia VPN Anda"
+        ]
+      }
+    },
+    "connectivity": {
+      "unexpected": "Kegagalan tak terduga",
+      "missingVpnPermission": "Izin VPN hilang",
+      "missingNotificationPermission": "Izin notifikasi hilang",
+      "core": "Kesalahan inti"
+    },
+    "singbox": {
+      "serviceNotRunning": "Layanan tidak berjalan",
+      "missingPrivilege": "Izin hilang",
+      "missingPrivilegeMsg": "Mode VPN tidak dapat dimulai. Mulai ulang aplikasi sebagai administrator atau ubah mode layanan.",
+      "tunAddressInUse": "VPN lain sedang aktif",
+      "tunAddressInUseMsg": "Mode VPN tidak dapat dimulai. Matikan VPN lain atau ubah mode layanan.",
+      "invalidConfigOptions": "Opsi konfigurasi tidak valid",
+      "invalidConfig": "Konfigurasi tidak valid",
+      "missingConfig": "Konfigurasi profil ini tidak ditemukan. Perbarui profil, atau tambahkan lagi."
+    },
+    "warp": {
+      "missingLicense": "Lisensi WARP hilang",
+      "missingLicenseMsg": "Profil ini menggunakan WARP. Setujui lisensi WARP untuk melanjutkan."
+    },
+    "psiphon": {
+      "missingLicense": "Lisensi Psiphon diperlukan",
+      "missingLicenseMsg": "Profil ini menggunakan Psiphon. Setujui lisensi Psiphon untuk melanjutkan."
+    }
+  }
+}

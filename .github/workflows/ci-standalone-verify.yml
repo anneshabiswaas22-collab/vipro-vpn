@@ -1,0 +1,56 @@
+name: Standalone verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure-and-go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          lfs: true
+          submodules: false
+          persist-credentials: false
+
+      - name: Verify the standalone tree
+        run: bash tool/verify_standalone.sh
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: hiddify-core/go.mod
+          cache-dependency-path: hiddify-core/go.sum
+
+      - name: Restore exact Go local replacements
+        run: make core-deps
+
+      - name: Vet the core
+        working-directory: hiddify-core
+        run: go vet -mod=readonly ./...
+
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          lfs: true
+          submodules: false
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: common
+          install-deps: false
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Unit smoke tests
+        run: flutter test test/features/app_update test/features/crash_report test/core/logger test/core/model

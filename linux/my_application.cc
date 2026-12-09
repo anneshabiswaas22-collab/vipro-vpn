@@ -1,0 +1,188 @@
+#include "my_application.h"
+
+#include <flutter_linux/flutter_linux.h>
+#ifdef GDK_WINDOWING_X11
+#include <gdk/gdkx.h>
+#endif
+
+#include "flutter/generated_plugin_registrant.h"
+
+struct _MyApplication
+{
+  GtkApplication parent_instance;
+  char **dart_entrypoint_arguments;
+};
+
+G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
+#define ICON_PATH "./hiddify.png"
+
+// True when the session is GNOME, where a client-side header bar is the native
+// style. XDG_CURRENT_DESKTOP is a colon-separated list such as "ubuntu:GNOME".
+static gboolean is_gnome_desktop()
+{
+  const gchar *desktop = g_getenv("XDG_CURRENT_DESKTOP");
+  if (desktop == nullptr)
+    return FALSE;
+  g_auto(GStrv) names = g_strsplit(desktop, ":", -1);
+  for (gchar **name = names; *name != nullptr; name++)
+  {
+    if (g_ascii_strcasecmp(*name, "GNOME") == 0)
+      return TRUE;
+  }
+  return FALSE;
+}
+
+// Chooses Flutter's software renderer when GTK cannot give the window an OpenGL
+// context. Flutter's view makes the same call when it is realized, and when it
+// fails the view has no compositor and stays black: it does not fall back by
+// itself. On Wayland with Mesa 26.3.1, GTK 3 fails with "No available
+// configurations for the given pixel format", for hardware and software GL.
+// The engine reads FLUTTER_LINUX_RENDERER when fl_view_new creates it, so this
+// must run before that, on a realized window. A value the user set is kept.
+static void use_software_renderer_without_opengl(GtkWindow *window)
+{
+  if (g_getenv("FLUTTER_LINUX_RENDERER") != nullptr)
+    return;
+
+  g_autoptr(GError) error = nullptr;
+  g_autoptr(GdkGLContext) context = gdk_window_create_gl_context(
+      gtk_widget_get_window(GTK_WIDGET(window)), &error);
+  if (context != nullptr && gdk_gl_context_realize(context, &error))
+    return;
+
+  g_warning("OpenGL is not available (%s), so Flutter's software renderer is used",
+            error != nullptr ? error->message : "unknown error");
+  g_setenv("FLUTTER_LINUX_RENDERER", "software", TRUE);
+}
+
+// Implements GApplication::activate.
+static void my_application_activate(GApplication *application)
+{
+  MyApplication *self = MY_APPLICATION(application);
+
+  GList *windows = gtk_application_get_windows(GTK_APPLICATION(application));
+  if (windows)
+  {
+    gtk_window_present(GTK_WINDOW(windows->data));
+    return;
+  }
+
+  GtkWindow *window =
+      GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
+  gtk_window_set_icon_from_file(window, ICON_PATH, NULL);
+
+  // Use a header bar only in GNOME, where it is the native style. Everywhere
+  // else use a plain title, so the window manager draws its own frame: on X11
+  // the WM decorates the window, and on Wayland GTK asks the compositor for
+  // server-side decorations (KWin and others draw their native title bar), and
+  // falls back to its own title bar when the compositor has none.
+  // A header bar on KDE Wayland showed an Adwaita bar with no window buttons.
+  gboolean use_header_bar = is_gnome_desktop();
+#ifdef GDK_WINDOWING_X11
+  GdkScreen *screen = gtk_window_get_screen(window);
+  if (GDK_IS_X11_SCREEN(screen))
+  {
+    const gchar *wm_name = gdk_x11_screen_get_window_manager_name(screen);
+    use_header_bar = g_strcmp0(wm_name, "GNOME Shell") == 0;
+  }
+#endif
+  if (use_header_bar)
+  {
+    GtkHeaderBar *header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
+    gtk_widget_show(GTK_WIDGET(header_bar));
+    gtk_header_bar_set_title(header_bar, "Vipro VPN");
+    gtk_header_bar_set_show_close_button(header_bar, TRUE);
+    gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
+  }
+  else
+  {
+    gtk_window_set_title(window, "Vipro VPN");
+  }
+
+  gtk_window_set_default_size(window, 1280, 720);
+  gtk_widget_show(GTK_WIDGET(window));
+  use_software_renderer_without_opengl(window);
+
+  g_autoptr(FlDartProject) project = fl_dart_project_new();
+  fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
+
+  FlView *view = fl_view_new(project);
+  gtk_widget_show(GTK_WIDGET(view));
+  gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
+
+  fl_register_plugins(FL_PLUGIN_REGISTRY(view));
+  // Flutter 3.24 breaks the gtk_widget_realize solution: https://github.com/leanflutter/window_manager/issues/179#issuecomment-2299534856
+  gtk_widget_hide(GTK_WIDGET(window));
+
+  gtk_widget_grab_focus(GTK_WIDGET(view));
+}
+
+// Implements GApplication::local_command_line.
+static gboolean my_application_local_command_line(GApplication *application, gchar ***arguments, int *exit_status)
+{
+  MyApplication *self = MY_APPLICATION(application);
+  // Strip out the first argument as it is the binary name.
+  self->dart_entrypoint_arguments = g_strdupv(*arguments + 1);
+
+  g_autoptr(GError) error = nullptr;
+  if (!g_application_register(application, nullptr, &error))
+  {
+    g_warning("Failed to register: %s", error->message);
+    *exit_status = 1;
+    return TRUE;
+  }
+
+  g_application_activate(application);
+  *exit_status = 0;
+
+  return FALSE;
+}
+
+// Implements GApplication::startup.
+static void my_application_startup(GApplication *application)
+{
+  // MyApplication* self = MY_APPLICATION(object);
+
+  // Perform any actions required at application startup.
+
+  G_APPLICATION_CLASS(my_application_parent_class)->startup(application);
+}
+
+// Implements GApplication::shutdown.
+static void my_application_shutdown(GApplication *application)
+{
+  // MyApplication* self = MY_APPLICATION(object);
+
+  // Perform any actions required at application shutdown.
+
+  G_APPLICATION_CLASS(my_application_parent_class)->shutdown(application);
+}
+
+// Implements GObject::dispose.
+static void my_application_dispose(GObject *object)
+{
+  MyApplication *self = MY_APPLICATION(object);
+  g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
+  G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
+}
+
+static void my_application_class_init(MyApplicationClass *klass)
+{
+  G_APPLICATION_CLASS(klass)->activate = my_application_activate;
+  G_APPLICATION_CLASS(klass)->local_command_line = my_application_local_command_line;
+  G_APPLICATION_CLASS(klass)->startup = my_application_startup;
+  G_APPLICATION_CLASS(klass)->shutdown = my_application_shutdown;
+  G_OBJECT_CLASS(klass)->dispose = my_application_dispose;
+}
+
+static void my_application_init(MyApplication *self) {}
+
+MyApplication *my_application_new()
+{
+  g_set_prgname(APPLICATION_ID);
+
+  return MY_APPLICATION(g_object_new(my_application_get_type(),
+                                     "application-id", APPLICATION_ID,
+                                     "flags", G_APPLICATION_HANDLES_COMMAND_LINE | G_APPLICATION_HANDLES_OPEN,
+                                     nullptr));
+}

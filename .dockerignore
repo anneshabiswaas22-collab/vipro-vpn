@@ -1,0 +1,17 @@
+.git
+**/.git
+.dart_tool
+build
+dist
+dist_docker
+.env
+**/.env
+hiddify-core/hiddify-sing-box
+hiddify-core/ray2sing
+hiddify-core/cronet
+hiddify-core/bin
+hiddify-core/lib
+android/app/libs
+**/*.jks
+**/*.p12
+**/*.pfx

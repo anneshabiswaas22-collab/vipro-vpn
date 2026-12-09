@@ -1,0 +1,380 @@
+import 'package:dio/dio.dart';
+import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:hiddify/core/db/db.dart';
+
+import 'package:hiddify/core/utils/exception_handler.dart';
+import 'package:hiddify/features/profile/data/profile_data_mapper.dart';
+import 'package:hiddify/features/profile/data/profile_data_source.dart';
+import 'package:hiddify/features/profile/data/profile_parser.dart';
+import 'package:hiddify/features/profile/data/profile_path_resolver.dart';
+import 'package:hiddify/features/profile/model/profile_entity.dart';
+import 'package:hiddify/features/profile/model/profile_failure.dart';
+import 'package:hiddify/features/profile/model/profile_sort_enum.dart';
+import 'package:hiddify/features/profile/model/received_subscription.dart';
+import 'package:hiddify/features/settings/data/config_option_repository.dart';
+import 'package:hiddify/hiddifycore/hiddify_core_service.dart';
+import 'package:hiddify/utils/custom_loggers.dart';
+import 'package:hiddify/utils/idna.dart';
+import 'package:uuid/uuid.dart';
+
+abstract interface class ProfileRepository {
+  TaskEither<ProfileFailure, Unit> init();
+  TaskEither<ProfileFailure, ProfileEntity?> getById(String id);
+  TaskEither<ProfileFailure, Unit> setAsActive(String id);
+  TaskEither<ProfileFailure, Unit> setPinned(String id, bool pinned);
+
+  /// Saves the user's choices for the profile, without reading its configs again.
+  TaskEither<ProfileFailure, Unit> setUserOverride(String id, UserOverride userOverride);
+  TaskEither<ProfileFailure, Unit> deleteById(String id, bool isActive);
+  Stream<Either<ProfileFailure, ProfileEntity?>> watchActiveProfile();
+  Stream<Either<ProfileFailure, bool>> watchHasAnyProfile();
+  Stream<Either<ProfileFailure, List<ProfileEntity>>> watchAll({
+    ProfilesSort sort = ProfilesSort.lastUpdate,
+    SortMode sortMode = SortMode.ascending,
+  });
+
+  /// Adds the profile at [url], or updates it when one with that URL exists. With [activate] (the user adding a
+  /// profile, not an update), an existing one becomes the active profile, as a new one does. [onRetry] is told when
+  /// a failed download is tried again.
+  TaskEither<ProfileFailure, Unit> upsertRemote(
+    String url, {
+    UserOverride? userOverride,
+    CancelToken? cancelToken,
+    bool activate = false,
+    DownloadRetryCallback? onRetry,
+  });
+
+  /// Adds [content] as a local profile; returns its id.
+  TaskEither<ProfileFailure, String> addLocal(String content, {UserOverride? userOverride});
+  TaskEither<ProfileFailure, Unit> offlineUpdate(ProfileEntity nProfile, String nContent);
+  TaskEither<ProfileFailure, Unit> validateConfig(String path, String tempPath, String? profileOverride, bool debug);
+  TaskEither<ProfileFailure, String> generateConfig(String id);
+  TaskEither<ProfileFailure, String> getRawConfig(String id);
+}
+
+class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements ProfileRepository {
+  ProfileRepositoryImpl({
+    required ProfileDataSource profileDataSource,
+    required ProfilePathResolver profilePathResolver,
+    required HiddifyCoreService singbox,
+    required ConfigOptionRepository configOptionRepository,
+    required ProfileParser profileParser,
+    String Function()? hwid,
+  }) : _hwid = hwid,
+       _profileParser = profileParser,
+       _configOptionRepo = configOptionRepository,
+       _singbox = singbox,
+       _profilePathResolver = profilePathResolver,
+       _profileDataSource = profileDataSource;
+
+  final ProfileDataSource _profileDataSource;
+  final ProfilePathResolver _profilePathResolver;
+  final HiddifyCoreService _singbox;
+  final ConfigOptionRepository _configOptionRepo;
+  final ProfileParser _profileParser;
+
+  /// This device's HWID, which opens an encodify text locked for it.
+  final String Function()? _hwid;
+
+  @override
+  TaskEither<ProfileFailure, Unit> init() {
+    return exceptionHandler(() async {
+      if (!kIsWeb) {
+        if (!await _profilePathResolver.directory.exists()) {
+          await _profilePathResolver.directory.create(recursive: true);
+        }
+      }
+
+      return right(unit);
+    }, ProfileUnexpectedFailure.new);
+  }
+
+  @override
+  TaskEither<ProfileFailure, ProfileEntity?> getById(String id) {
+    return TaskEither.tryCatch(
+      () => _profileDataSource.getById(id).then((value) => value?.toEntity()),
+      ProfileUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProfileFailure, Unit> setAsActive(String id) {
+    return TaskEither.tryCatch(() async {
+      await _profileDataSource.edit(id, const ProfileEntriesCompanion(active: Value(true)));
+      return unit;
+    }, ProfileUnexpectedFailure.new);
+  }
+
+  @override
+  TaskEither<ProfileFailure, Unit> setPinned(String id, bool pinned) {
+    return TaskEither.tryCatch(() async {
+      await _profileDataSource.edit(id, ProfileEntriesCompanion(pinned: Value(pinned)));
+      return unit;
+    }, ProfileUnexpectedFailure.new);
+  }
+
+  @override
+  TaskEither<ProfileFailure, Unit> setUserOverride(String id, UserOverride userOverride) {
+    return TaskEither.tryCatch(() async {
+      await _profileDataSource.edit(id, ProfileEntriesCompanion(userOverride: Value(userOverride.toStr())));
+      return unit;
+    }, ProfileUnexpectedFailure.new);
+  }
+
+  @override
+  TaskEither<ProfileFailure, Unit> deleteById(String id, bool isActive) {
+    return TaskEither.tryCatch(() async {
+      await _profileDataSource.deleteById(id, isActive);
+      await _profilePathResolver.file(id).delete();
+      return unit;
+    }, ProfileUnexpectedFailure.new);
+  }
+
+  @override
+  Stream<Either<ProfileFailure, ProfileEntity?>> watchActiveProfile() {
+    return _profileDataSource.watchActiveProfile().map((event) => event?.toEntity()).handleExceptions((
+      error,
+      stackTrace,
+    ) {
+      loggy.error("error watching active profile", error, stackTrace);
+      return ProfileUnexpectedFailure(error, stackTrace);
+    });
+  }
+
+  @override
+  Stream<Either<ProfileFailure, bool>> watchHasAnyProfile() {
+    return _profileDataSource
+        .watchProfilesCount()
+        .map((event) => event != 0)
+        .handleExceptions(ProfileUnexpectedFailure.new);
+  }
+
+  /// [entry] as a profile, or null when it can not be read, logged.
+  ProfileEntity? _readable(ProfileEntry entry) {
+    try {
+      return entry.toEntity();
+    } catch (error, stackTrace) {
+      loggy.warning("profile [${entry.id}] (${entry.name}) can not be read, left out of the list", error, stackTrace);
+      return null;
+    }
+  }
+
+  @override
+  Stream<Either<ProfileFailure, List<ProfileEntity>>> watchAll({
+    ProfilesSort sort = ProfilesSort.lastUpdate,
+    SortMode sortMode = SortMode.ascending,
+  }) {
+    return _profileDataSource
+        .watchAll(sort: sort, sortMode: sortMode)
+        // each profile on its own: one that can not be read is left out, not every profile with it
+        .map((event) => [for (final entry in event) ?_readable(entry)])
+        .handleExceptions(ProfileUnexpectedFailure.new);
+  }
+
+  @override
+  TaskEither<ProfileFailure, Unit> upsertRemote(
+    String url, {
+    UserOverride? userOverride,
+    CancelToken? cancelToken,
+    bool activate = false,
+    DownloadRetryCallback? onRetry,
+  }) =>
+      TaskEither.tryCatch(() async {
+        // every way in (typed, pasted, a deep link) stores and fetches the host in ASCII (#2720)
+        final profEntity = await _profileDataSource.getByUrl(normalizeUrlHost(url)).then((profEntry) => profEntry?.toEntity());
+        // adding a profile that is already there selects it, before the update, which may fail on a server that
+        // is down: the profile is there either way
+        if (activate && profEntity != null && !profEntity.active) {
+          await _profileDataSource.edit(profEntity.id, const ProfileEntriesCompanion(active: Value(true)));
+        }
+        return profEntity;
+      }, ProfileFailure.unexpected).flatMap((profEntity) {
+        // if profile is null, generate id
+        final id = profEntity?.id ?? const Uuid().v4();
+        final file = _profilePathResolver.file(id);
+        final tempFile = _profilePathResolver.tempFile(id);
+        // what the server sent, for the details of a profile that can not be read
+        ReceivedSubscription? received;
+        final TaskEither<ProfileFailure, Unit> task;
+        if (profEntity != null && profEntity is RemoteProfileEntity) {
+          // Update
+          final remote = userOverride != null ? profEntity.copyWith(userOverride: userOverride) : profEntity;
+          task = _profileParser
+              .updateRemote(
+                rp: remote,
+                tempFilePath: tempFile.path,
+                cancelToken: cancelToken,
+                onRetry: onRetry,
+                onReceived: (r) => received = r,
+              )
+              .flatMap(
+                (profEntity) =>
+                    validateConfig(
+                          file.path,
+                          tempFile.path,
+                          ProfileParser.profileOverrideHelper(profile: profEntity),
+                          false,
+                        )
+                        .mapLeft((failure) => _withReceived(failure, received))
+                        .flatMap(
+                          (unit) => TaskEither.tryCatch(() async {
+                            await _profileDataSource.edit(id, profEntity);
+                            return unit;
+                          }, ProfileFailure.unexpected),
+                        ),
+              );
+        } else {
+          // Add
+          task = _profileParser
+              .addRemote(
+                id: id,
+                url: normalizeUrlHost(url),
+                tempFilePath: tempFile.path,
+                userOverride: userOverride,
+                cancelToken: cancelToken,
+                onRetry: onRetry,
+                onReceived: (r) => received = r,
+              )
+              .flatMap(
+                (profEntity) =>
+                    validateConfig(
+                          file.path,
+                          tempFile.path,
+                          ProfileParser.profileOverrideHelper(profile: profEntity),
+                          false,
+                        )
+                        .mapLeft((failure) => _withReceived(failure, received))
+                        .flatMap(
+                          (unit) => TaskEither.tryCatch(() async {
+                            await _profileDataSource.insert(profEntity);
+                            return unit;
+                          }, ProfileFailure.unexpected),
+                        ),
+              );
+        }
+        // The task is lazy: run it inside the try, so finally runs after it, not before.
+        return TaskEither(() async {
+          try {
+            return await task.run();
+          } finally {
+            if (tempFile.existsSync()) tempFile.deleteSync();
+          }
+        });
+      });
+
+  @override
+  TaskEither<ProfileFailure, String> addLocal(String content, {UserOverride? userOverride}) =>
+      TaskEither.tryCatch(() async {
+        final id = const Uuid().v4();
+        final file = _profilePathResolver.file(id);
+        final tempFile = _profilePathResolver.tempFile(id);
+        try {
+          await tempFile.writeAsString(content);
+          final task = _profileParser
+              .addLocal(id: id, content: content, tempFilePath: tempFile.path, userOverride: userOverride)
+              .flatMap(
+                (profEntity) =>
+                    validateConfig(
+                          file.path,
+                          tempFile.path,
+                          ProfileParser.profileOverrideHelper(profile: profEntity),
+                          false,
+                        )
+                        .mapLeft((failure) => _withReceived(failure, ReceivedSubscription.text(content)))
+                        .flatMap(
+                          (_) => TaskEither.tryCatch(() async {
+                            await _profileDataSource.insert(profEntity);
+                            return id;
+                          }, ProfileFailure.unexpected),
+                        ),
+              );
+          return (await task.run()).getOrElse((l) => throw l);
+        } finally {
+          if (tempFile.existsSync()) tempFile.deleteSync();
+        }
+        // the failure of the task is the failure, not wrapped in an unexpected one
+      }, (err, st) => err is ProfileFailure ? err : ProfileFailure.unexpected(err, st));
+
+  @override
+  TaskEither<ProfileFailure, Unit> offlineUpdate(ProfileEntity profile, String nContent) =>
+      TaskEither.tryCatch(
+        () async => await _profileDataSource.getById(profile.id).then((profEntry) => profEntry?.toEntity()),
+        ProfileFailure.unexpected,
+      ).flatMap((oProfile) {
+        if (oProfile == null || oProfile.runtimeType != profile.runtimeType) throw const ProfileFailure.notFound();
+        if (profile.userOverride == null) loggy.warning('Updaing profile content with "userOverride" == null');
+        final id = oProfile.id;
+        final file = _profilePathResolver.file(id);
+        final tempFile = _profilePathResolver.tempFile(id);
+        final task = TaskEither.tryCatch(() async => await tempFile.writeAsString(nContent), ProfileFailure.unexpected)
+            .flatMap(
+              (_) =>
+                  TaskEither.fromEither(
+                    _profileParser.offlineUpdate(
+                      profile: oProfile.copyWith(userOverride: profile.userOverride),
+                      tempFilePath: tempFile.path,
+                    ),
+                  ).flatMap(
+                    (profEntity) =>
+                        validateConfig(
+                              file.path,
+                              tempFile.path,
+                              ProfileParser.profileOverrideHelper(profile: profEntity),
+                              false,
+                            )
+                            .mapLeft((failure) => _withReceived(failure, ReceivedSubscription.text(nContent)))
+                            .flatMap(
+                              (unit) => TaskEither.tryCatch(() async {
+                                await _profileDataSource.edit(id, profEntity);
+                                return unit;
+                              }, ProfileFailure.unexpected),
+                            ),
+                  ),
+            );
+        // The task is lazy: run it inside the try, so finally runs after it, not before.
+        return TaskEither(() async {
+          try {
+            return await task.run();
+          } finally {
+            if (tempFile.existsSync()) tempFile.deleteSync();
+          }
+        });
+      });
+
+  /// A profile the core can not read carries what was read, for the user to see in the details.
+  static ProfileFailure _withReceived(ProfileFailure failure, ReceivedSubscription? received) => switch (failure) {
+    ProfileInvalidConfigFailure(configOptionFailure: null, received: null) when received != null => failure.copyWith(
+      received: received,
+    ),
+    _ => failure,
+  };
+
+  @override
+  TaskEither<ProfileFailure, Unit> validateConfig(String path, String tempPath, String? profileOverride, bool debug) =>
+      TaskEither.fromEither(_configOptionRepo.fullOptionsOverrided(profileOverride))
+          .mapLeft((configOptionFailure) => ProfileFailure.invalidConfig(null, configOptionFailure))
+          .flatMap(
+            (overridedOptions) => _singbox
+                .changeOptions(overridedOptions)
+                .mapLeft(ProfileFailure.invalidConfig)
+                .flatMap(
+                  (_) => _singbox
+                      .validateConfigByPath(path, tempPath, debug, hwid: _hwid?.call() ?? '')
+                      .mapLeft(ProfileFailure.invalidConfig),
+                ),
+          );
+
+  @override
+  TaskEither<ProfileFailure, String> generateConfig(String id) => TaskEither.fromEither(
+    Either.tryCatch(() => _profilePathResolver.file(id), ProfileFailure.unexpected),
+  ).flatMap((configFile) => _singbox.generateFullConfigByPath(configFile.path).mapLeft(ProfileFailure.unexpected));
+
+  @override
+  TaskEither<ProfileFailure, String> getRawConfig(String id) {
+    return TaskEither.fromEither(
+      Either.tryCatch(() => _profilePathResolver.file(id), ProfileFailure.unexpected),
+    ).flatMap((configFile) => TaskEither.tryCatch(() => configFile.readAsString(), ProfileFailure.unexpected));
+  }
+}

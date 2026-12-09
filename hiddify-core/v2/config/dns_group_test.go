@@ -1,0 +1,207 @@
+package config
+
+import (
+	"net/netip"
+	"slices"
+	"testing"
+
+	C "github.com/sagernet/sing-box/constant"
+	"github.com/sagernet/sing-box/experimental/libbox"
+	"github.com/sagernet/sing-box/option"
+	"github.com/sagernet/sing/common/json/badoption"
+)
+
+func TestDNSGroupAddresses(t *testing.T) {
+	cases := map[string][]string{
+		"udp://1.1.1.1": {"udp://1.1.1.1", "tcp://1.1.1.1", "tls://1.1.1.1", "udp://8.8.8.8", "tcp://8.8.8.8", "tls://8.8.8.8"},
+		// selected is already 8.8.8.8: fall back to 1.1.1.1
+		"8.8.8.8":                      {"udp://8.8.8.8", "tcp://8.8.8.8", "tls://8.8.8.8", "udp://1.1.1.1", "tcp://1.1.1.1", "tls://1.1.1.1"},
+		"https://dns.google/dns-query": {"https://dns.google/dns-query", "udp://dns.google", "tcp://dns.google", "tls://dns.google", "udp://8.8.8.8", "tcp://8.8.8.8", "tls://8.8.8.8"},
+		// the selected address is not repeated, but its other transports all stay
+		"tcp://9.9.9.9": {"tcp://9.9.9.9", "udp://9.9.9.9", "tls://9.9.9.9", "udp://8.8.8.8", "tcp://8.8.8.8", "tls://8.8.8.8"},
+		// no host to derive variants from
+		"local":                        {"local", "udp://8.8.8.8", "tcp://8.8.8.8", "tls://8.8.8.8"},
+		"udp://[2606:4700:4700::1111]": {"udp://[2606:4700:4700::1111]", "tcp://[2606:4700:4700::1111]", "tls://[2606:4700:4700::1111]", "udp://8.8.8.8", "tcp://8.8.8.8", "tls://8.8.8.8"},
+	}
+	for selected, want := range cases {
+		if got := dnsGroupAddresses(selected); !slices.Equal(got, want) {
+			t.Errorf("%s:\n got %v\nwant %v", selected, got, want)
+		}
+	}
+}
+
+func TestTCPFirstOrder(t *testing.T) {
+	cases := map[string][]string{
+		// every TCP server first, the selected host's before the fallback's, then UDP, then TLS
+		"udp://1.1.1.1": {"tcp://1.1.1.1", "tcp://8.8.8.8", "udp://1.1.1.1", "udp://8.8.8.8", "tls://1.1.1.1", "tls://8.8.8.8"},
+		"tcp://8.8.8.8": {"tcp://8.8.8.8", "tcp://1.1.1.1", "udp://8.8.8.8", "udp://1.1.1.1", "tls://8.8.8.8", "tls://1.1.1.1"},
+		// DoH is a TCP server too, and the selected one stays at the front
+		"https://dns.google/dns-query": {
+			"https://dns.google/dns-query", "tcp://dns.google", "tcp://8.8.8.8", "udp://dns.google", "udp://8.8.8.8", "tls://dns.google", "tls://8.8.8.8",
+		},
+		"local": {"local", "tcp://8.8.8.8", "udp://8.8.8.8", "tls://8.8.8.8"},
+	}
+	for selected, want := range cases {
+		if got := tcpFirstOrder(dnsGroupAddresses(selected)); !slices.Equal(got, want) {
+			t.Errorf("%s:\n got %v\nwant %v", selected, got, want)
+		}
+	}
+}
+
+func TestBuildConfigDNSGroups(t *testing.T) {
+	opts := DefaultHiddifyOptions()
+	opts.RemoteDnsAddress = "udp://1.1.1.1"
+	opts.DirectDnsAddress = "udp://9.9.9.9"
+	options, err := BuildConfig(libbox.BaseContext(nil), opts, &ReadOptions{Content: chainTestProfile})
+	if err != nil {
+		t.Fatalf("BuildConfig: %v", err)
+	}
+	if err := libbox.CheckConfigOptions(options); err != nil {
+		t.Fatalf("sing-box rejected the config: %v", err)
+	}
+	servers := map[string]option.DNSServerOptions{}
+	for _, server := range options.DNS.Servers {
+		servers[server.Tag] = server
+	}
+	if options.DNS.Final != DNSMultiRemoteTag {
+		t.Fatalf("DNS final = %q, want the remote group", options.DNS.Final)
+	}
+	// the remote group (through the proxy) asks every TCP server first, then UDP, then TLS; the
+	// direct one keeps the selected UDP server first
+	groups := map[string]struct {
+		selected int
+		types    []string
+	}{
+		// and ends with DoH on 443, all a proxy that carries only ports 80 and 443 can reach
+		DNSMultiRemoteTag: {2, []string{C.DNSTypeTCP, C.DNSTypeTCP, C.DNSTypeUDP, C.DNSTypeUDP, C.DNSTypeTLS, C.DNSTypeTLS, C.DNSTypeHTTPS, C.DNSTypeHTTPS, C.DNSTypeHTTPS}},
+		DNSMultiDirectTag: {0, []string{C.DNSTypeUDP, C.DNSTypeTCP, C.DNSTypeTLS, C.DNSTypeUDP, C.DNSTypeTCP, C.DNSTypeTLS}},
+	}
+	selectedTags := map[string]string{DNSMultiRemoteTag: DNSRemoteTag, DNSMultiDirectTag: DNSDirectTag}
+	for tag, want := range groups {
+		group, ok := servers[tag]
+		if !ok || group.Type != C.DNSTypeGroup {
+			t.Fatalf("%s: group not found", tag)
+		}
+		g := group.Options.(*option.GroupDNSServerOptions)
+		if g.Mode != C.DNSGroupModeSequential {
+			t.Fatalf("%s: mode %q, want sequential", tag, g.Mode)
+		}
+		// the injected answers, A and AAAA
+		for _, injected := range []string{"10.10.34.35", "2001:4188:2:600:10:10:34:35"} {
+			if !slices.ContainsFunc(g.IgnoreRanges, func(p badoption.Prefix) bool {
+				return netip.Prefix(p).Contains(netip.MustParseAddr(injected))
+			}) {
+				t.Fatalf("%s: ignore ranges %v do not have %s", tag, g.IgnoreRanges, injected)
+			}
+		}
+		if len(g.Servers) != len(want.types) || g.Servers[want.selected] != selectedTags[tag] {
+			t.Fatalf("%s: members %v, want %d with %s at %d", tag, g.Servers, len(want.types), selectedTags[tag], want.selected)
+		}
+		for i, member := range g.Servers {
+			if servers[member].Type != want.types[i] {
+				t.Fatalf("%s: member %d (%s) type %q, want %q", tag, i, member, servers[member].Type, want.types[i])
+			}
+		}
+	}
+	// remote members dial through the main selector, the DoH on 443 too (hiddify-app#2634)
+	if d := servers[DNSMultiRemoteTag+"-1"].Options.(*option.RemoteDNSServerOptions).Detour; d != OutboundSelectTag {
+		t.Fatalf("remote tcp member detour = %q, want %q", d, OutboundSelectTag)
+	}
+	// the DoH members too, on 443, with extra security off (hiddify-app#2634)
+	for _, name := range []string{"google", "rethinkdns", "cloudflare"} {
+		doh := servers[DNSRemoteViaProfileTag+"-"+name].Options.(*option.RemoteHTTPSDNSServerOptions)
+		if doh.Detour != OutboundSelectTag {
+			t.Fatalf("remote DoH member %s detour = %q, want %q", name, doh.Detour, OutboundSelectTag)
+		}
+		if doh.ServerPort != 0 && doh.ServerPort != 443 {
+			t.Fatalf("remote DoH member %s port %d, want 443", name, doh.ServerPort)
+		}
+	}
+}
+
+// Remote DNS "local" became udp://local, a UDP server whose host is the name "local": it never
+// answered, and every remote lookup fell through to the fallbacks, which a network that blocks
+// public resolvers refuses. It is the system resolver, as Direct DNS "local" is (hiddify-app#2454).
+func TestBuildConfigRemoteDNSLocal(t *testing.T) {
+	opts := DefaultHiddifyOptions()
+	opts.RemoteDnsAddress = "local"
+	opts.DirectDnsAddress = "local"
+	options, err := BuildConfig(libbox.BaseContext(nil), opts, &ReadOptions{Content: chainTestProfile})
+	if err != nil {
+		t.Fatalf("BuildConfig: %v", err)
+	}
+	if err := libbox.CheckConfigOptions(options); err != nil {
+		t.Fatalf("sing-box rejected the config: %v", err)
+	}
+	servers := map[string]option.DNSServerOptions{}
+	for _, server := range options.DNS.Servers {
+		servers[server.Tag] = server
+	}
+	if remote := servers[DNSRemoteTag]; remote.Type != C.DNSTypeLocal {
+		t.Fatalf("remote server type %q, want the system resolver", remote.Type)
+	}
+	group := servers[DNSMultiRemoteTag].Options.(*option.GroupDNSServerOptions)
+	if len(group.Servers) != 7 || group.Servers[0] != DNSRemoteTag || group.Servers[6] != DNSRemoteViaProfileTag+"-cloudflare" {
+		t.Fatalf("remote group %v, want the system resolver, the three fallbacks and the three DoH", group.Servers)
+	}
+	if got := getDnsAddress("local"); got != "local" {
+		t.Fatalf("getDnsAddress(local) = %q", got)
+	}
+}
+
+// dnsDialer is the dialer of a DNS server that dials one.
+func dnsDialer(server option.DNSServerOptions) *option.DialerOptions {
+	switch o := server.Options.(type) {
+	case *option.RemoteDNSServerOptions:
+		return &o.DialerOptions
+	case *option.RemoteTLSDNSServerOptions:
+		return &o.DialerOptions
+	case *option.RemoteHTTPSDNSServerOptions:
+		return &o.DialerOptions
+	}
+	return nil
+}
+
+// A remote DNS server given by name was looked up with the direct DNS: plain UDP outside the
+// tunnel, so the ISP saw which DoH server the user hides behind (hiddify-app#2682). Every server
+// that dials through the proxy looks its name up through the proxy too.
+func TestBuildConfigRemoteDNSNameResolvedThroughProxy(t *testing.T) {
+	for _, remote := range []string{"https://dns.example.com/dns-query", "tls://dns.example.com", "https://8.8.8.8/dns-query", "tcp://1.1.1.1"} {
+		opts := DefaultHiddifyOptions()
+		opts.RemoteDnsAddress = remote
+		options, err := BuildConfig(libbox.BaseContext(nil), opts, &ReadOptions{Content: chainTestProfile})
+		if err != nil {
+			t.Fatalf("%s: BuildConfig: %v", remote, err)
+		}
+		if err := libbox.CheckConfigOptions(options); err != nil {
+			t.Fatalf("%s: sing-box rejected the config: %v", remote, err)
+		}
+		servers := map[string]option.DNSServerOptions{}
+		for _, server := range options.DNS.Servers {
+			servers[server.Tag] = server
+		}
+		for _, server := range options.DNS.Servers {
+			dialer := dnsDialer(server)
+			// the WARP config's own lookup goes its own way, before any proxy is up
+			if dialer == nil || dialer.Detour == "" || server.Tag == DNSRemoteNoWarpTag {
+				continue
+			}
+			if dialer.DomainResolver == nil || dialer.DomainResolver.Server == "" {
+				continue
+			}
+			resolver, ok := servers[dialer.DomainResolver.Server]
+			if !ok {
+				t.Fatalf("%s: %s resolves its name with %q, which is not a server", remote, server.Tag, dialer.DomainResolver.Server)
+			}
+			if d := dnsDialer(resolver); d == nil || d.Detour == "" {
+				t.Fatalf("%s: %s dials through %q but resolves its name with %s, outside the tunnel", remote, server.Tag, dialer.Detour, resolver.Tag)
+			}
+		}
+		if name := remote == "https://dns.example.com/dns-query"; name {
+			d := dnsDialer(servers[DNSRemoteTag])
+			if d.DomainResolver == nil || d.DomainResolver.Server != DNSRemoteTagFallback {
+				t.Fatalf("%s: remote resolves its name with %+v, want %s", remote, d.DomainResolver, DNSRemoteTagFallback)
+			}
+		}
+	}
+}

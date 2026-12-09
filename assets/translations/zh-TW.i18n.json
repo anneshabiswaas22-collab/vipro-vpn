@@ -1,0 +1,1520 @@
+{
+  "common": {
+    "appTitle": "Vipro VPN",
+    "start": "開始",
+    "version": "版本",
+    "ok": "確定",
+    "cancel": "取消",
+    "kContinue": "繼續",
+    "undo": "復原",
+    "showMore": "顯示更多",
+    "showLess": "顯示較少",
+    "filter": "篩選",
+    "all": "全部",
+    "pause": "暫停",
+    "resume": "恢復",
+    "clear": "清除",
+    "close": "關閉",
+    "auto": "自動",
+    "manually": "手動",
+    "name": "名稱",
+    "url": "URL",
+    "add": "新增",
+    "clipboard": "剪貼簿",
+    "addToClipboard": "複製到剪貼簿",
+    "qrCode": "QR Code",
+    "free": "免費",
+    "warp": "WARP",
+    "fragment": "Fragment",
+    "help": "說明",
+    "save": "儲存",
+    "update": "更新",
+    "pin": "置頂",
+    "unpin": "取消置頂",
+    "share": "分享",
+    "edit": "編輯",
+    "delete": "刪除",
+    "discard": "捨棄",
+    "import": "匯入",
+    "export": "匯出",
+    "later": "稍後",
+    "ignore": "忽略",
+    "quit": "退出",
+    "notSet": "未設定",
+    "hide": "隱藏",
+    "exit": "退出",
+    "reset": "重設",
+    "done": "完成",
+    "decline": "拒絕",
+    "agree": "同意",
+    "empty": "空",
+    "unknown": "未知",
+    "hidden": "隱藏",
+    "timeout": "超時",
+    "sort": "排序",
+    "dashboard": "儀表板",
+    "disable": "關閉",
+    "psiphon": "Psiphon",
+    "profile": "設定檔",
+    "configuration": "設定檔",
+    "file": "檔案",
+    "interval": {
+      "day": {
+        "zero": "",
+        "one": "$n 天",
+        "other": "$n 天"
+      },
+      "hour": {
+        "zero": "",
+        "one": "$n 小時",
+        "other": "$n 小時"
+      }
+    },
+    "msg": {
+      "permission": {
+        "denied": "權限被拒絕"
+      },
+      "export": {
+        "clipboard": {
+          "success": "已複製到剪貼簿",
+          "failure": "複製到剪貼簿失敗",
+          "contentTooLarge": "內容過大。請改為匯出到檔案。"
+        },
+        "file": {
+          "success": "已建立 JSON 檔案",
+          "failure": "建立檔案失敗"
+        }
+      },
+      "import": {
+        "confirm": "確認匯入",
+        "success": "已匯入",
+        "failure": "匯入失敗"
+      },
+      "autoSave": {
+        "success": "更改已自動儲存"
+      }
+    }
+  },
+  "intro": {
+    "banner": "暢享無限制網路的所需一切",
+    "termsAndPolicyCaution(rich)": "繼續即表示您同意 ${tap(@:pages.about.termsAndConditions)}",
+    "info(rich)": "由 Vipro VPN 以 ❤️ 製作。${tap_source(開源)} 和 ${tap_license(授權)}"
+  },
+  "pages": {
+    "home": {
+      "title": "首頁",
+      "quickSettings": "快速設定"
+    },
+    "proxies": {
+      "title": "代理",
+      "sort": "排序代理",
+      "testDelay": "測試延遲",
+      "empty": "無可用代理",
+      "connectToSeeProxies": "連線後可查看代理",
+      "loadFailed": "無法載入代理。點一下重試。",
+      "activeProxy": "當前代理",
+      "unknownIp": "未知 IP",
+      "checkingIp": "正在檢查 IP…",
+      "switchFailed": "無法切換到此代理。請重試。",
+      "notResponding": "無回應",
+      "noneResponding": "所有代理均無回應",
+      "sortOptions": {
+        "unsorted": "預設",
+        "name": "按名稱",
+        "delay": "按延遲",
+        "usage": "按用量",
+        "upload": "依上傳速度",
+        "download": "依下載速度"
+      },
+      "ipInfo": {
+        "address": "IP 位址",
+        "country": "國家",
+        "organization": "組織"
+      },
+      "delay": {
+        "result": "延遲：${delay}毫秒",
+        "timeout": "延遲測試超時",
+        "unavailable": "無法使用",
+        "testing": "延遲：測試中…"
+      },
+      "status": {
+        "connecting": "正在連線",
+        "registering": "正在註冊",
+        "failed": "失敗",
+        "ready": "就緒",
+        "searching": "正在搜尋",
+        "reconnecting": "正在重新連線",
+        "resting": "休眠中"
+      },
+      "signalStyle": "訊號樣式",
+      "keepTop": {
+        "picking": "正在從 $count 個中尋找最快的 $keep 個…",
+        "pickingBody": "所有代理測試一次後,只有最快的繼續執行。",
+        "thenFastest": "測試後，只有最快的 $keep 個$where繼續執行。",
+        "thenWorking": "測試後，只有有回應的代理$where繼續執行。",
+        "thenAll": "測試後，所有代理$where繼續執行。",
+        "inRegions": "（$flags）",
+        "pickingAnswering": "正在測試全部 $count 個…",
+        "keptAnswering": "$n 個有回應的代理$where正在執行",
+        "kept": "最快的 $n 個正在執行",
+        "keptFastest": "最快的 $n 個$where正在執行",
+        "keptBody": "其餘 $paused 個代理已暫停,以節省電量和流量。",
+        "showAll": "顯示全部 $count 個",
+        "big": "$count 個代理正在執行",
+        "bigBody": "只保留最快的 $keep 個執行,以節省電量和流量。",
+        "keep": "保留最快的 $keep 個",
+        "change": "變更數量",
+        "chosen": "你選擇的 $n 個代理正在執行",
+        "choose": "選擇",
+        "restingShow": "顯示 $n 個休眠代理",
+        "restingHide": "隱藏休眠代理",
+        "restingHint": "休眠的代理不會被載入。點一下即可喚醒：它會被載入並測試。長按可將其固定。",
+        "restingTitle": "$n 個代理正在小憩",
+        "restingWhy": "只有最快的代理保持喚醒，這樣您的裝置更流暢，也更省電省流量。點一下任一個即可喚醒。",
+        "retest": "重新測試",
+        "retesting": "測試中… 剩餘 $n 個",
+        "fasterElsewhere": "其他地區有 $n 個代理更快",
+        "anyRegion": "顯示所有地區",
+        "running": "執行中",
+        "testing": "測試中…",
+        "untested": "待測試…",
+        "modeTop": "最快的 $keep 個",
+        "modeWorking": "僅可用的",
+        "modeChosen": "您的選擇",
+        "onlyAnswer": "最快的 $keep 個 · 僅 $n 個有回應",
+        "working": "可用",
+        "failing": "不可用"
+      },
+      "upload": {
+        "test": "測試上傳速度",
+        "failed": "無法開始測速",
+        "hint": "點按：上傳速度 · 長按：下載速度",
+        "hintBoth": "點按：兩個速度 · 長按：下載速度"
+      },
+      "speedTest": {
+        "title": "測速",
+        "what": "測試項目",
+        "download": "下載",
+        "upload": "上傳",
+        "amount": "每個代理的資料量",
+        "proxies": "測試哪些代理",
+        "proxiesHint": "依延遲最快的",
+        "all": "全部",
+        "fastest": "最快的 $n 個",
+        "through": "最快的 $count 個代理各 $n MB",
+        "throughAll": "$count 個代理各 $n MB",
+        "throughEach": "每個代理 $n MB",
+        "start": "開始測試",
+        "save": "儲存",
+        "testDownload": "測試下載速度",
+        "both": "兩者",
+        "bothWays": "下載和上傳",
+        "amountHint": "越多越準確",
+        "clear": "清除已儲存的結果",
+        "cleared": "已清除",
+        "which": "哪些代理",
+        "shown": "顯示的 ($n)",
+        "chosen": "已選 ($n)"
+      },
+      "single": {
+        "share": "分享",
+        "edit": "編輯",
+        "shareTitle": "分享代理",
+        "configHint": "僅包含這個代理，以及它所連線經過的代理。Vipro VPN 可像匯入其他設定一樣匯入它。",
+        "editTitle": "以新設定檔編輯",
+        "editMsg": "「${name}」會複製到一個可編輯的新設定檔。原本的內容保持不變，因為訂閱每次更新都會取代其中的代理。",
+        "editConfirm": "複製並編輯",
+        "savedAsProfile": "已複製到新設定檔「${name}」",
+        "failed": "無法讀取此代理的設定"
+      },
+      "deepSearch": {
+        "title": "繼續搜尋？",
+        "message": "${name} 花了一分鐘尋找可用的通道（WARP 端點或 Psiphon 路線），但沒有找到。深度搜尋會不限時間地繼續尋找，可能需要數小時，並消耗大量電量和 CPU。",
+        "start": "深度搜尋",
+        "notNow": "稍後再說",
+        "failed": "無法開始深度搜尋。"
+      },
+      "insecure": {
+        "badge": "不安全",
+        "title": "此代理不安全",
+        "plaintext": "此裝置與代理伺服器之間的流量沒有任何加密：它不使用 TLS，本身也沒有加密。您的網路、ISP 或任何過濾它的人都可以讀取和竄改您傳送和接收的內容。",
+        "noCipher": "此代理的加密已關閉（方法為 \"none\"），也沒有 TLS 取代。您的網路、ISP 或任何過濾它的人都可以讀取和竄改您傳送和接收的內容。",
+        "weakCipher": "此代理只用一種弱方法（如 table、rc4 或 xor）打亂流量，途中任何人都能還原，因此流量可以被讀取和竄改。",
+        "tlsInsecure": "此代理以不安全模式使用 TLS，且沒有固定憑證：它接受任何憑證，因此途中任何人都可以冒充伺服器，讀取或竄改您的流量。",
+        "unknown": "核心將此代理標記為不安全（$reason）。",
+        "advice": "使用 HTTPS 的網站仍受保護，但其他一切，包括 DNS 和您造訪的網站，都可能被看到。請優先使用帶 TLS、REALITY 或本身加密的代理，或向您的服務商索取安全的設定。"
+      }
+    },
+    "profiles": {
+      "title": "設定檔",
+      "add": "新增設定檔",
+      "fromPhone": {
+        "title": "從手機新增",
+        "scan": "用手機相機掃描此 QR 碼，貼上訂閱連結並傳送。",
+        "sameNetwork": "手機和這台電視必須連線到同一個 Wi-Fi 網路。",
+        "noNetwork": "這台電視未連線到區域網路。請連線 Wi-Fi 後再從手機新增連結。",
+        "locked": "嘗試了太多錯誤的代碼，已鎖定。關閉後重新開啟即可取得新代碼。",
+        "received": "已收到來自手機的內容",
+        "from": "來自 $address",
+        "page": {
+          "title": "傳送到電視上的 Vipro VPN",
+          "intro": "只要四個步驟就能把訂閱加入電視，不必用遙控器輸入。",
+          "steps": {
+            "network": {
+              "title": "連線同一個 Wi-Fi",
+              "body": "手機和電視必須連線到同一個 Wi-Fi 網路，否則此頁面無法連到電視。"
+            },
+            "copy": {
+              "title": "複製連結",
+              "body": "從服務商複製訂閱連結，或任何代理連結或設定。"
+            },
+            "paste": {
+              "title": "貼到這裡",
+              "body": "點一下下方輸入框，貼上連結，然後點「傳送到電視」。"
+            },
+            "confirm": {
+              "title": "在電視上確認",
+              "body": "連結會顯示在電視上。用遙控器按「匯入」。在你確認之前不會加入任何內容。"
+            }
+          },
+          "label": "訂閱連結",
+          "hint": "貼上訂閱連結或設定",
+          "send": "傳送到電視",
+          "sentTitle": "已傳送到電視",
+          "sent": "現在在電視上按「匯入」即可加入。你也可以在下方再傳送一個連結。",
+          "empty": "請先貼上連結。",
+          "footer": "此頁面只在電視上開啟「新增設定檔」時可用，且僅限你的區域網路。"
+        }
+      },
+      "update": "更新設定檔",
+      "viewAllProfiles": "檢視所有設定檔",
+      "activeProfileName": "目前設定檔：「${name}」",
+      "nonActiveProfileName": "選擇「${name}」作為目前設定檔",
+      "freeSubNotFound": "未找到免費訂閱",
+      "freeSubNotFoundForRegion": "未找到「${region}」地區的免費訂閱",
+      "failedToLoad": "載入失敗",
+      "updateSubscriptions": "更新訂閱",
+      "share": {
+        "title": "分享設定檔",
+        "scanHint": "在另一台裝置上用 Vipro VPN 掃描，即可新增此設定檔",
+        "link": "訂閱連結",
+        "config": "設定",
+        "configHint": "此設定檔執行時使用的完整 JSON，包含您的設定",
+        "configFailed": "無法產生設定",
+        "copy": "複製",
+        "shareFile": "分享",
+        "saveFile": "儲存",
+        "tooLargeToCopy": "內容過大，無法放入剪貼簿：請以檔案分享或儲存",
+        "toTv": {
+          "button": "傳送到電視",
+          "scanHint": "在電視上開啟 Vipro VPN，點一下 + 新增設定檔，然後掃描顯示的代碼。兩台裝置必須連線到同一個 Wi-Fi。",
+          "sent": "已傳送。請在電視上按「匯入」來新增。",
+          "notTvCode": "這不是 Vipro VPN 電視代碼。請在電視上點一下 + 新增設定檔，即可顯示代碼。",
+          "expired": "電視已不再接受此代碼的連結。請在電視上重新開啟新增設定檔畫面，並掃描新的代碼。",
+          "busy": "電視上等待中的連結太多。請先在電視上匯入或捨棄，然後再試一次。",
+          "unreachable": "無法連到電視。請確認手機和電視連線到同一個 Wi-Fi 網路。"
+        }
+      },
+      "msg": {
+        "save": {
+          "success": "設定檔已儲存"
+        },
+        "invalidUrl": "無效的 URL",
+        "add": {
+          "failure": "新增設定檔失敗"
+        },
+        "update": {
+          "success": "設定檔已更新",
+          "failure": "更新設定檔失敗",
+          "failureNamed": "更新「${name}」失敗",
+          "bulkSuccess(plural, param=count)": {
+            "one": "已更新 $count 個設定檔",
+            "other": "已更新 $count 個設定檔"
+          },
+          "bulkPartial": "${success} 個已更新\n${failed} 個失敗：${names}"
+        },
+        "delete": {
+          "success": "設定檔已刪除",
+          "bulkSuccess(plural, param=count)": {
+            "one": "已刪除 $count 個設定檔",
+            "other": "已刪除 $count 個設定檔"
+          },
+          "bulkPartial": "已刪除 ${total} 個設定檔中的 ${deleted} 個"
+        }
+      },
+      "removeInactive": {
+        "action": "移除失效的訂閱",
+        "title": "移除失效的訂閱",
+        "hint": "這些訂閱已無法使用。已勾選的會被刪除；取消勾選即可保留。",
+        "none": "沒有失效的訂閱",
+        "remove(plural, param=count)": {
+          "one": "刪除 $count 個",
+          "other": "刪除 $count 個"
+        },
+        "reason": {
+          "expired": "已到期",
+          "expiredOn": "已於 ${date} 到期",
+          "noTraffic": "流量已用盡",
+          "updateFailing": "更新持續失敗",
+          "updateFailingSince": "自 ${date} 起更新失敗"
+        }
+      }
+    },
+    "profileDetails": {
+      "title": "設定檔",
+      "lastUpdate": "最後更新",
+      "form": {
+        "nameHint": "設定檔名稱",
+        "emptyName": "名稱為必填項",
+        "invalidUrl": "無效的 URL",
+        "urlHint": "完整的設定 URL",
+        "disableAutoUpdate": "關閉自動更新",
+        "autoUpdateInterval": "自動更新間隔",
+        "loading": "正在新增設定檔…",
+        "retrying": "第 ${failed} 次嘗試失敗：${reason}",
+        "retryingNext": "正在重試（第 ${next} 次，共 ${of} 次）…",
+        "adminPreference": "管理員權限",
+        "adminPreferenceAskEachTime": "每次詢問",
+        "adminPreferencePreferAdmin": "一律使用管理員權限",
+        "adminPreferencePreferNoAdmin": "一律不使用管理員權限繼續",
+        "adminPreferenceReset": "每次詢問是否使用管理員權限"
+      }
+    },
+    "logs": {
+      "title": "日誌",
+      "category": "類別",
+      "level": "級別",
+      "recentLogs": "最近日誌",
+      "recentLogsMsg": "本頁顯示的內容",
+      "errorLog": "應用程式和核心日誌",
+      "errorLogMsg": "兩者的錯誤，跨所有執行",
+      "coreLog": "核心日誌",
+      "coreLogMsg": "核心記錄的全部內容",
+      "coreCrash": "核心當機",
+      "coreCrashMsg": "核心上次當機時正在做的事",
+      "exportToFile": "匯出到檔案",
+      "linesMatch": "$count 行符合",
+      "fileSaved": "檔案已儲存",
+      "fileSaveFailed": "無法儲存檔案",
+      "coreLogLevel": "核心級別",
+      "coreLogLevelMsg": "重新連線後生效",
+      "buffer": "緩衝區",
+      "diagnostics": "診斷報告",
+      "diagnosticsMsg": "當機報告、日誌和您的設定（不含伺服器和密碼），打包為一個 zip",
+      "fullReport": "完整報告",
+      "toPhone": {
+        "title": "在手機上下載",
+        "scan": "用手機相機掃描此 QR 碼以下載 $name。",
+        "sameNetwork": "您的手機和這台電視必須連線到同一個 Wi-Fi 網路。",
+        "noNetwork": "這台電視未連線到區域網路。請將它連線到 Wi-Fi，以便在手機上下載檔案。",
+        "downloaded": "已下載到您的手機"
+      }
+    },
+    "about": {
+      "title": "關於",
+      "notAvailableMsg": "您正在使用最新版本",
+      "checkForUpdate": "檢查更新",
+      "betaUpdates": "測試版更新",
+      "betaUpdatesMsg": "在新版本向所有人發布之前搶先取得",
+      "openWorkingDir": "開啟工作目錄",
+      "sourceCode": "原始碼",
+      "telegramChannel": "Telegram 頻道",
+      "termsAndConditions": "條款與條件",
+      "privacyPolicy": "隱私權政策",
+      "reportProblem": "回報問題",
+      "reportProblemMsg": "將日誌和應用程式狀態傳送給開發者"
+    },
+    "settings": {
+      "title": "設定",
+      "resetTunnel": "重設 VPN 設定檔",
+      "options": {
+        "import": {
+          "clipboard": "從剪貼簿匯入選項",
+          "file": "從檔案匯入選項"
+        },
+        "export": {
+          "anonymousToClipboard": "複製匿名選項到剪貼簿",
+          "anonymousToFile": "匯出匿名選項到檔案",
+          "allToClipboard": "複製所有選項到剪貼簿",
+          "allToFile": "匯出所有選項到檔案"
+        },
+        "reset": "重設選項"
+      },
+      "general": {
+        "title": "一般",
+        "locale": "語言",
+        "themeMode": "主題模式",
+        "themeModes": {
+          "system": "跟隨系統",
+          "dark": "深色模式",
+          "light": "淺色模式",
+          "black": "純黑模式"
+        },
+        "enableAnalytics": "開啟分析",
+        "enableAnalyticsMsg": "從您的裝置傳送分析資料和崩潰報告，協助改進應用程式",
+        "reduceAnimations": "減少動畫",
+        "reduceAnimationsMsg": "已連線時，連線按鈕周圍的光效保持靜止，以節省電量",
+        "dynamicNotification": "在通知中顯示速度",
+        "hapticFeedback": "觸覺回饋",
+        "alwaysOnVpn": "永遠開啟 VPN",
+        "actionAtClosing": "關閉視窗時",
+        "autoStart": "開機自啟",
+        "silentStart": "靜默啟動",
+        "ignoreBatteryOptimizations": "關閉電池最佳化",
+        "ignoreBatteryOptimizationsMsg": "移除限制以獲得最佳 VPN 效能",
+        "memoryLimit": "記憶體限制",
+        "memoryLimitMsg": "如果您遇到記憶體不足錯誤或應用程式頻繁崩潰，請開啟此選項",
+        "connectionTestUrl": "連線測試 URL",
+        "clashApiPort": "Clash API 連接埠",
+        "useSystemTlsEngine": "可用時使用系統 TLS",
+        "useSystemTlsEngineMsg": "沒有 TLS 指紋的連線，會在系統 TLS 通過此裝置上的檢查後，使用 macOS、iOS 或 Windows 的 TLS；否則看起來會像 Chrome。",
+        "uploadTestSize": "上傳測試大小",
+        "megabytes": "$n MB",
+        "speedTest": "測速"
+      },
+      "routing": {
+        "title": "路由",
+        "routeRule": {
+          "add": "新增規則",
+          "delete": "刪除規則",
+          "duplicate": "複製規則",
+          "duplicated": "已複製為新規則：可隨意編輯",
+          "copyAll": "全部複製",
+          "options": {
+            "import": {
+              "clipboard": "從剪貼簿匯入規則",
+              "file": "從檔案匯入規則"
+            },
+            "export": {
+              "clipboard": "複製規則到剪貼簿",
+              "file": "儲存規則到檔案"
+            },
+            "reset": "重設為預設規則"
+          },
+          "rule": {
+            "title": "規則",
+            "onlyTunMode": "僅在 TUN 模式下可用",
+            "notAvailableInThisPlatform": "在此平台上不可用",
+            "canNotBeEmpty": "不能為空",
+            "validUrlEx": "https://example.com",
+            "validUrl": "有效的「URL」，例如\n@:pages.settings.routing.routeRule.rule.validUrlEx",
+            "validProcessNameEx": "Chrome.exe 或 google chrome 或 chrome",
+            "validProcessName": "有效的「處理程序名稱」，例如\n@:pages.settings.routing.routeRule.rule.validProcessNameEx",
+            "validProcessPathEx": "C:\\Pro...\\chrome.exe\n/App.../Google Chrome\n/usr/lib.../chrome",
+            "validProcessPath": "有效的「處理程序路徑」，例如\n@:pages.settings.routing.routeRule.rule.validProcessPathEx",
+            "validPortRangeEx": "80 或 1:65000",
+            "validPortRange": "有效的「連接埠」或「連接埠範圍」，例如\n@:pages.settings.routing.routeRule.rule.validPortRangeEx",
+            "validIpCidrEx": "8.8.8.8、10.0.0.0/24 或 fd00::/8",
+            "validIpCidr": "有效的 IP CIDR，例如\n@:pages.settings.routing.routeRule.rule.validIpCidrEx",
+            "validDomainEx": "Google.com 或 dl.google.com",
+            "validDomain": "有效的「網域」，例如\n@:pages.settings.routing.routeRule.rule.validDomainEx",
+            "validDomainSuffixEx": ".com 或 .tw",
+            "validDomainSuffix": "有效的「網域後綴」，例如\n@:pages.settings.routing.routeRule.rule.validDomainSuffixEx",
+            "builtinReadOnly": "內建規則無法變更。請複製後編輯副本。",
+            "tileTitle(map)": {
+              "name": "名稱",
+              "outbound": "符合時出站",
+              "rule_set": "規則集 URL",
+              "package_name": "套件名稱",
+              "process_name": "處理程序名稱",
+              "process_path": "處理程序路徑",
+              "network": "網路",
+              "port_range": "目標連接埠",
+              "source_port_range": "來源連接埠",
+              "protocol": "協定",
+              "ip_cidr": "目標 IP CIDR",
+              "source_ip_cidr": "來源 IP CIDR",
+              "domain": "網域",
+              "domain_suffixe": "網域後綴",
+              "domain_keyword": "網域關鍵字",
+              "domain_regex": "網域正規表示式"
+            },
+            "outbound(map)": {
+              "proxy": "代理",
+              "direct": "直連",
+              "direct_with_fragment": "直連並分片",
+              "block": "攔截"
+            },
+            "network(map)": {
+              "all": "全部",
+              "tcp": "TCP",
+              "udp": "UDP"
+            },
+            "protocol(map)": {
+              "": "全部",
+              "tls": "TLS",
+              "http": "HTTP",
+              "quic": "QUIC",
+              "stun": "STUN",
+              "dns": "DNS",
+              "bittorrent": "BitTorrent"
+            }
+          },
+          "genericList": {
+            "addNew": "新增值",
+            "update": "更新值",
+            "clearList": "清除清單",
+            "clearListMsg": "所有項目將被刪除"
+          }
+        },
+        "builtinRules": {
+          "tag": "內建",
+          "bypassLan": "繞過區域網路",
+          "systemDirect": {
+            "apple": "Apple 服務",
+            "microsoft": "Microsoft 服務",
+            "android": "Android 服務",
+            "linux": "Linux 更新"
+          },
+          "blockAds": "攔截廣告和惡意軟體",
+          "bypassRegion": "繞過${region}的網站"
+        },
+        "appBasedRouting": {
+          "title": "依應用程式路由",
+          "hideSysApps": "隱藏系統應用程式",
+          "listTitle": {
+            "bypass": "繞過的應用程式",
+            "proxy": "代理的應用程式"
+          },
+          "chooseApps": "選擇應用程式",
+          "apps": {
+            "one": "應用程式",
+            "other": "應用程式"
+          },
+          "moreApps": {
+            "one": "+$n 個應用程式",
+            "other": "+$n 個應用程式"
+          },
+          "autoTag": "自動",
+          "outsideVpn": "不經過 VPN",
+          "ruleWontApply": "不經過 VPN · 規則不會生效",
+          "notInstalled": "未安裝",
+          "share": {
+            "invite": "協助改善自動選擇",
+            "removed": {
+              "one": "已移除 $n 個",
+              "other": "已移除 $n 個"
+            },
+            "added": {
+              "one": "已新增 $n 個",
+              "other": "已新增 $n 個"
+            },
+            "title": "分享您的變更",
+            "action": "在 GitHub 繼續"
+          },
+          "options": {
+            "import": {
+              "clipboard": "從剪貼簿匯入選擇",
+              "file": "從檔案匯入選擇",
+              "msg": "匯入會取代您目前的選擇。要繼續嗎？"
+            },
+            "export": {
+              "clipboard": "複製選擇到剪貼簿",
+              "file": "匯出選擇到檔案"
+            },
+            "clearAllSelections": "清除所有選擇"
+          },
+          "modes": {
+            "proxy": "僅代理",
+            "bypass": "繞過"
+          },
+          "autoSelection": {
+            "title": "依據${region}自動選擇",
+            "performNow": "立即更新",
+            "updated": {
+              "zero": "今天已更新",
+              "one": "$n 天前更新",
+              "other": "$n 天前更新"
+            },
+            "noList": "此地區沒有清單",
+            "loadFailed": "無法載入清單",
+            "restore": {
+              "one": "還原 $n 個自動選擇項目",
+              "other": "還原 $n 個自動選擇項目"
+            },
+            "restored": {
+              "one": "已還原 $n 個自動選擇項目",
+              "other": "已還原 $n 個自動選擇項目"
+            }
+          }
+        },
+        "region": "地區",
+        "regions": {
+          "ir": "伊朗 (ir)",
+          "cn": "中國 (cn)",
+          "ru": "俄羅斯 (ru)",
+          "af": "阿富汗 (af)",
+          "id": "印尼 (id)",
+          "tr": "土耳其 (tr)",
+          "br": "巴西 (br)",
+          "other": "其他"
+        },
+        "resolveDestination": "解析目的地",
+        "ipv6Route": "IPv6",
+        "ipv6RouteHelpTitle": "為什麼 IPv6 是關閉的？",
+        "ipv6RouteTurnOnTitle": "開啟 IPv6？",
+        "ipv6RouteTurnOn": "開啟",
+        "ipv6RouteHelp": "大多數代理的出口沒有 IPv6。\n\n代理無法承載的連線在開啟後就會中斷，而瀏覽器不會改用 IPv4 重試，因此 Google 和 YouTube 會載入失敗。\n\n開啟後，每個代理會在連線測試時檢查一次。只有支援 IPv6 的代理才會使用 IPv6，其餘一律在不知不覺中走 IPv4。\n\nIPv6 一律在 VPN 內傳送，絕不繞過 VPN。",
+        "ipv6Modes": {
+          "ipv4Only": "關閉（僅 IPv4）",
+          "preferIpv4": "IPv4 優先",
+          "preferIpv6": "IPv6 優先",
+          "ipv4OnlyDescription": "應用程式只使用 IPv4。IPv6 會立即被拒絕。",
+          "preferIpv4Description": "IPv4 優先。僅在確認支援 IPv6 的代理上使用 IPv6。",
+          "preferIpv6Description": "IPv6 優先，僅在確認支援 IPv6 的代理上使用。"
+        }
+      },
+      "dns": {
+        "title": "DNS",
+        "remoteDns": "遠端 DNS",
+        "remoteDnsDomainStrategy": "遠端 DNS 網域策略",
+        "directDns": "出站伺服器解析器（直連）",
+        "directDnsDomainStrategy": "出站網域策略",
+        "enableFakeDns": "開啟偽造 DNS",
+        "domainStrategy": {
+          "auto": "自動",
+          "preferIpv6": "偏好 IPv6",
+          "preferIpv4": "偏好 IPv4",
+          "ipv4Only": "僅 IPv4",
+          "ipv6Only": "僅 IPv6"
+        }
+      },
+      "inbound": {
+        "title": "入站",
+        "serviceMode": "服務模式",
+        "serviceModes": {
+          "proxy": "僅代理服務",
+          "systemProxy": "設定系統代理",
+          "tun": "VPN",
+          "router": "路由器（整個網路）"
+        },
+        "shortServiceModes": {
+          "proxy": "代理",
+          "systemProxy": "系統代理",
+          "tun": "VPN",
+          "router": "路由器"
+        },
+        "strictRoute": "嚴格路由",
+        "tunImplementation": "TUN 實現",
+        "tunImplementations": {
+          "sing15": "Sing 15",
+          "mixed": "混合",
+          "system": "系統",
+          "gvisor": "gVisor"
+        },
+        "mixedPort": "代理連接埠(SOCKS5/4、HTTP)",
+        "tproxyPort": "透明代理連接埠",
+        "directPort": "本機直連連接埠",
+        "redirectPort": "重新導向連接埠",
+        "lanSharing": "安全 VPN 共享",
+        "connectionSharing": "連線分享",
+        "qrCode": "QR Code",
+        "closedInVpn": "VPN 模式下關閉,除非共享",
+        "proxySecret": "代理密鑰",
+        "noSecret": "無密鑰:任何能連到該連接埠的應用程式或裝置都可使用",
+        "generateSecret": "產生新的",
+        "removeSecret": "移除密鑰?",
+        "removeSecretMsg": "沒有密鑰時,此裝置上的任何應用程式,以及共享時網路上的任何裝置,都能無需使用者名稱和密碼使用該代理。風險自負。",
+        "localProxy": "本機代理",
+        "localProxyInVpn": "在 VPN 模式下保持開啟",
+        "localProxyInVpnHint": "應用程式已經走 VPN；僅供設定了此代理的應用程式使用",
+        "localProxyAuth": "需要密碼",
+        "localProxyAuthHint": "部分應用程式（如瀏覽器）無法傳送 SOCKS 密碼",
+        "notAsSystemProxy": "作為系統代理時不要求密碼，因為系統代理無法傳送",
+        "lanGroup": "區域網路分享",
+        "lanSharingPort": "分享連接埠",
+        "otherPorts": "其他連接埠",
+        "closedInVpnLocal": "VPN 模式下關閉"
+      },
+      "tlsTricks": {
+        "title": "TLS 技巧",
+        "enable": "開啟分片",
+        "packets": "分片封包",
+        "packetsTlsHello": "TLS Hello",
+        "packets1_1": "1-1",
+        "packets1_2": "1-2",
+        "packets1_3": "1-3",
+        "packets1_4": "1-4",
+        "packets1_5": "1-5",
+        "size": "分片大小",
+        "sleep": "分片延遲",
+        "mixedSniCase": {
+          "enable": "開啟混合大小寫 SNI"
+        },
+        "padding": {
+          "enable": "開啟填充",
+          "size": "填充大小"
+        }
+      },
+      "chain": {
+        "quick": {
+          "off": "關閉",
+          "extraSecurity": {
+            "title": "額外安全",
+            "subtitle": "當您不信任代理時",
+            "ipBy": "您的 IP 由 $mode 決定",
+            "notTracked": "您的 VPN 供應商無法看到您的流量",
+            "forPublic": "適合公共和匿名代理",
+            "slower": "可能降低速度"
+          },
+          "unblocker": {
+            "title": "代理解鎖器",
+            "subtitle": "讓代理繞過過濾",
+            "mayConnect": "被過濾的代理可能可以連線",
+            "personalOnly": "僅對個人代理有用",
+            "notForPublic": "不適合公共代理",
+            "slower": "代理會稍微變慢"
+          }
+        },
+        "title": "鏈",
+        "subtitle": "額外安全與解鎖器",
+        "needProfile": "請先新增設定檔以使用鏈式代理",
+        "finalIp": "最終 IP",
+        "levels": {
+          "app": {
+            "title": "應用",
+            "msg": "起始點：您的應用程式流量在此進入鏈條，並經過後續層級以為最終繞過做準備"
+          },
+          "extraSecurity": {
+            "title": "額外安全",
+            "msg": "增加一個額外的防護層以保護您的數據隱私，即使您的主設定檔不可信"
+          },
+          "mainProfile": {
+            "title": "主設定檔"
+          },
+          "unblocker": {
+            "title": "解鎖器",
+            "msg": "幫助繞過網路限制。如果輔助程序連接成功，即使您的主設定檔當前被封鎖，它仍可繼續工作。"
+          },
+          "filtering": {
+            "title": "過濾",
+            "msg": "最終出口：您的流量會通過活動層，即額外安全、主設定檔或解鎖器。套用其效果後，流量將被路由以繞過本地網路過濾。"
+          }
+        },
+        "warp": {
+          "missingConfig": "WARP 設定缺失",
+          "licenseKey": "授權金鑰",
+          "tunnel": "隧道",
+          "cleanIp": "優選 IP",
+          "port": "連接埠",
+          "noise": {
+            "count": "噪音數量",
+            "mode": "噪音模式",
+            "size": "噪音大小",
+            "delay": "噪音延遲",
+            "modes": {
+              "standard": "標準",
+              "random": "隨機",
+              "quic": "QUIC (HTTPS)",
+              "quicMimic": "QUIC 交握",
+              "dns": "DNS (google.com)",
+              "dnsCloudflare": "DNS (cloudflare.com)",
+              "sip": "SIP (VoIP 通話)",
+              "stun": "STUN (視訊通話)"
+            },
+            "title": "WireGuard 雜訊"
+          },
+          "endpoint": "端點",
+          "endpointSources": {
+            "profile": "Cloudflare 指派",
+            "scan": "掃描",
+            "custom": "自訂"
+          },
+          "customServer": "位址",
+          "mtu": "MTU",
+          "customized": "已自訂",
+          "scanner": {
+            "title": "掃描器",
+            "searchNoise": "搜尋雜訊",
+            "maxRtt": "最大 RTT (ms)",
+            "timeout": "探測逾時 (ms)",
+            "count": "探測的位址數量",
+            "concurrency": "平行探測數",
+            "ports": "連接埠",
+            "cidrs": "範圍"
+          },
+          "masque": {
+            "title": "MASQUE",
+            "vhttp": "HTTP 版本",
+            "serverName": "伺服器名稱",
+            "useIpv6": "偏好 IPv6",
+            "udpTimeout": "UDP 逾時 (s)",
+            "keepalive": "UDP 保持連線 (s)",
+            "packetSize": "初始封包大小",
+            "reconnectDelay": "重新連線延遲 (s)",
+            "tlsInsecure": "略過 TLS 驗證",
+            "fragment": "分片 TLS",
+            "fragmentDelay": "分片備援延遲 (ms)",
+            "recordFragment": "分片 TLS 記錄",
+            "ech": "Encrypted Client Hello",
+            "echConfig": "ECH 設定",
+            "echQueryServerName": "ECH 查詢名稱"
+          },
+          "awg": {
+            "title": "AmneziaWG",
+            "jc": "垃圾封包",
+            "jmin": "垃圾封包最小大小",
+            "jmax": "垃圾封包最大大小"
+          }
+        },
+        "psiphon": {
+          "selectServerRegion": "選擇伺服器地區",
+          "regions": {
+            "auto": "@:common.auto",
+            "at": "奧地利 (at)",
+            "au": "澳大利亞 (au)",
+            "be": "比利時 (be)",
+            "bg": "保加利亞 (bg)",
+            "ca": "加拿大 (ca)",
+            "ch": "瑞士 (ch)",
+            "cz": "捷克共和國 (cz)",
+            "de": "德國 (de)",
+            "dk": "丹麥 (dk)",
+            "ee": "愛沙尼亞 (ee)",
+            "es": "西班牙 (es)",
+            "fi": "芬蘭 (fi)",
+            "fr": "法國 (fr)",
+            "gb": "英國 (gb)",
+            "hr": "克羅地亞 (hr)",
+            "hu": "匈牙利 (hu)",
+            "ie": "愛爾蘭 (ie)",
+            "in": "印度 (in)",
+            "it": "義大利 (it)",
+            "jp": "日本 (jp)",
+            "lv": "拉脫維亞 (lv)",
+            "nl": "荷蘭 (nl)",
+            "no": "挪威 (no)",
+            "pl": "波蘭 (pl)",
+            "pt": "葡萄牙 (pt)",
+            "ro": "羅馬尼亞 (ro)",
+            "rs": "塞爾維亞 (rs)",
+            "se": "瑞典 (se)",
+            "sg": "新加坡 (sg)",
+            "sk": "斯洛伐克 (sk)",
+            "us": "美國 (us)"
+          }
+        },
+        "profile": {
+          "selectProfile": "選擇設定檔",
+          "conduitPairingId": "Conduit 配對 ID"
+        }
+      }
+    }
+  },
+  "components": {
+    "stats": {
+      "connection": "連線",
+      "traffic": "流量",
+      "trafficLive": "即時流量",
+      "trafficTotal": "總流量",
+      "uplink": "上傳",
+      "downlink": "下載",
+      "speed": "速度",
+      "totalTransferred": "總傳輸量"
+    },
+    "subscriptionInfo": {
+      "upload": "上傳",
+      "download": "下載",
+      "total": "總流量",
+      "expireDate": "到期日期",
+      "expired": "已到期",
+      "noTraffic": "流量已用盡",
+      "remainingDuration(plural, param=days)": {
+        "one": "剩餘 $days 天",
+        "other": "剩餘 $days 天"
+      },
+      "remainingUnlimited": "無限制",
+      "remainingTrafficSemanticLabel": "已使用 ${consumed} / ${total} 流量",
+      "remainingTraffic": "剩餘流量",
+      "openWebPage": "開啟網頁",
+      "support": "支援",
+      "openLinkTitle": "開啟此連結？",
+      "openLinkAction": "開啟"
+    }
+  },
+  "dialogs": {
+    "sortProfiles": {
+      "title": "排序方式",
+      "sort": {
+        "name": "按字母順序",
+        "lastUpdate": "最近更新"
+      },
+      "direction": {
+        "newestFirst": "最新優先",
+        "oldestFirst": "最舊優先"
+      }
+    },
+    "warpLicense": {
+      "title": "Cloudflare WARP 同意書",
+      "description(rich)": "Cloudflare WARP 是一個免費的 WireGuard VPN 提供商。啟用此選項即表示您同意 Cloudflare WARP 的 ${tos(服務條款)} 和 ${privacy(隱私權政策)}。"
+    },
+    "psiphonLicense": {
+      "title": "Psiphon 授權協議",
+      "description(rich)": "使用 Psiphon 即表示您同意 ${tos(服務條款)} 並確認 ${privacy(隱私權政策)}。繼續前仔細閱讀。"
+    },
+    "newVersion": {
+      "title": "有可用更新",
+      "msg": "@:common.appTitle 的新版本已發布。立即更新嗎？",
+      "currentVersion": "目前版本",
+      "newVersion": "新版本",
+      "changelog": "更新內容",
+      "updateNow": "立即更新",
+      "downloading": "正在下載…",
+      "installing": "正在啟動安裝程式…",
+      "allowInstall": "請在開啟的設定中允許 Vipro VPN 安裝應用程式,然後重試。",
+      "failed": "無法安裝更新。",
+      "openPage": "開啟發布頁面",
+      "tryAgain": "重試"
+    },
+    "confirmation": {
+      "settings": {
+        "import": {
+          "msg": "這會使用匯入的值覆蓋所有設定選項。要繼續嗎？"
+        }
+      },
+      "profile": {
+        "delete": {
+          "title": "刪除設定檔",
+          "msg": "刪除此設定檔嗎？此操作無法復原。"
+        }
+      },
+      "appList": {
+        "import": {
+          "msg": "這會取代您「繞過」和「僅代理」中的應用程式。要繼續嗎？"
+        }
+      },
+      "routeRule": {
+        "delete": {
+          "title": "刪除規則",
+          "msg": "刪除規則「$rulename」嗎？此操作無法復原。"
+        }
+      },
+      "addProfileByDeepLinkWarning": {
+        "title": "新增設定檔？",
+        "message": "來自「${host}」的外部連結想要新增設定檔。要匯入嗎？"
+      },
+      "importRouteRuleByDeepLinkWarning": {
+        "title": "匯入路由規則？",
+        "message": "路由規則決定您的流量走向。\n請僅從您信任的來源匯入。"
+      }
+    },
+    "adminBgService": {
+      "vpnNeedsAdmin": {
+        "title": "需要管理員權限",
+        "vpnMode": "VPN 模式",
+        "allApps": "所有應用程式",
+        "recommended": "推薦",
+        "systemProxyMode": "系統代理",
+        "someApps": "瀏覽器和大多數應用程式",
+        "switched": "已切換為系統代理模式。您可以在設定中變更。",
+        "waitingTitle": "正在等待管理員權限",
+        "waitingMsg": "Vipro VPN 正在等待你允許 VPN 模式。",
+        "waitingWhere": "在開啟的視窗中：",
+        "waitingWindows": "點一下「是」。",
+        "waitingMac": "輸入您的 Mac 密碼並確認。",
+        "waitingLinux": "輸入您的密碼並確認。",
+        "back": "返回",
+        "needsAdmin": "需要管理員權限，僅一次",
+        "needsAdminAppImage": "每次啟動都需要管理員權限",
+        "noAdmin": "不需要管理員權限",
+        "someAppsExcept": "Telegram 和少數應用程式除外",
+        "useVpn": "使用 VPN 模式",
+        "useSystemProxy": "使用系統代理",
+        "helpTooltip": "這是什麼？",
+        "helpWhatTitle": "運作方式",
+        "helpProsTitle": "優點",
+        "helpConsTitle": "注意事項",
+        "helpVpn": {
+          "what": "Vipro VPN 會在您的電腦上新增一個虛擬網路，所有應用程式的網路流量都會自動經過它：瀏覽器、Telegram、遊戲、更新等等。不需要在每個應用程式中另外設定。",
+          "pros": [
+            "所有應用程式都經過 Vipro VPN，不必在每個應用程式中設定。",
+            "會忽略代理設定的應用程式，例如 Telegram 和遊戲，也能正常運作。",
+            "網域名稱查詢 (DNS) 也經過 Vipro VPN，因此以此方式封鎖的網站也能開啟。"
+          ],
+          "cons": [
+            "第一次使用時，電腦會要求管理員權限，以安裝 Vipro VPN 的背景服務。之後連線就不會再詢問。",
+            "使用時請關閉其他 VPN 應用程式：兩個同時執行會互相干擾。"
+          ]
+        },
+        "helpSystemProxy": {
+          "what": "Vipro VPN 會變更電腦的代理設定。遵循該設定的應用程式（例如網頁瀏覽器）會透過 Vipro VPN 傳送流量；其餘應用程式則直接連線，就像 Vipro VPN 沒有開啟一樣。",
+          "pros": [
+            "不需要管理員權限。",
+            "開關都很快，中斷連線時 Vipro VPN 會還原該設定。",
+            "可與電腦上的其他網路工具並存。"
+          ],
+          "cons": [
+            "會忽略系統代理的應用程式，例如 Telegram、許多遊戲和部分更新工具，不會受到保護。",
+            "如果它們無法運作，請改用 VPN 模式。"
+          ]
+        }
+      },
+      "proxyNeedsAdmin": {
+        "title": "建議使用管理員權限",
+        "msg": "此設定檔中的部分設定在管理員權限下效果更好。你可以使用管理員權限執行，或不使用管理員權限繼續，並在本次連線中關閉這些設定。",
+        "seeConfigs": "顯示設定",
+        "hideConfigs": "隱藏設定",
+        "neverAskAgain": "不再為此設定檔詢問",
+        "runAsAdmin": "以管理員身份執行",
+        "continueWithoutAdmin": "不使用管理員權限繼續",
+        "elevationFailedTitle": "無法取得管理員權限",
+        "elevationFailedMsg": "管理員權限要求被拒絕或失敗。請重試，或在本次連線中不使用管理員權限繼續。",
+        "tryAgain": "重試"
+      }
+    },
+    "experimentalNotice": {
+      "title": "正在使用實驗性功能",
+      "msg": "您已開啟了一些實驗性功能，這可能會影響連線品質並導致意外錯誤。您可以隨時在設定中變更或重設這些選項。",
+      "disable": "不再顯示"
+    },
+    "noActiveProfile": {
+      "title": "選擇一個設定檔",
+      "msg": "讓我們開始吧。新增一個包含您 VPN 伺服器資訊的連線設定檔。\n\n還沒有伺服器？沒關係。下面的指南會告訴您如何免費建立一個。",
+      "helpBtn": {
+        "label": "告訴我如何操作",
+        "url": "https://hiddify.com/manager/"
+      }
+    },
+    "unknownDomainsWarning": {
+      "title": "請先檢查此連結",
+      "cannotVerify": "此連結未經驗證",
+      "avoidIfUnsure": "如果您無法完全確定，請勿付款或分享敏感資訊",
+      "ownResponsibility": "繼續操作的風險由您自行承擔",
+      "open": "開啟",
+      "openIn": "開啟 (${seconds})"
+    },
+    "proxyInfo": {
+      "fullTag": "完整標籤",
+      "type": "類型",
+      "status": "狀態",
+      "testTime": "測試時間",
+      "testDelay": "測試延遲",
+      "isSelected": "已選擇",
+      "isGroup": "群組",
+      "isSecure": "安全",
+      "port": "連接埠",
+      "host": "主機",
+      "ip": "IP",
+      "countryCode": "國家代碼",
+      "region": "地區",
+      "city": "城市",
+      "asn": "ASN",
+      "organization": "組織",
+      "location": "位置",
+      "postalCode": "郵遞區號",
+      "download": "下載",
+      "upload": "上傳",
+      "ping": "延遲",
+      "speed": "速度",
+      "server": "伺服器",
+      "country": "國家",
+      "tapToTest": "點擊測試",
+      "error": "失敗原因",
+      "keepLoaded": "固定代理",
+      "keepLoadedBody": "無論延遲多高，它都會和最快的代理一起保持載入並接受測試。",
+      "changeCountry": "變更國家"
+    },
+    "windowClosing": {
+      "askEachTime": "每次詢問",
+      "alertMessage": "隱藏還是退出應用程式？",
+      "remember": "記住我的選擇"
+    },
+    "qrCode": {
+      "copyFullLink": "複製完整連結",
+      "copied": "已複製",
+      "lanLine": "SOCKS5 · 僅限同一網路",
+      "noLocalNetwork": "找不到區域網路",
+      "ip": "IP",
+      "port": "連接埠",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "showPassword": "顯示密碼",
+      "hidePassword": "隱藏密碼"
+    },
+    "qrScanner": {
+      "notFound": "此圖片中找不到 QR Code"
+    },
+    "crashReport": {
+      "recommended": "推薦",
+      "email": "電子郵件",
+      "localOnly": "僅限本機",
+      "localOnlyMsg": "不會傳送任何內容：保存、查看內容，或稍後自行傳送。",
+      "scrubSecrets": "正在移除 IP、網域和金鑰",
+      "encryptingLogs": "正在加密日誌",
+      "notEncrypted": "日誌未加密",
+      "title": "Vipro VPN 上次當機了",
+      "msg": "傳送報告，幫我們修正問題。日誌會一併附上。",
+      "sendHiddify": "傳送給 Vipro VPN",
+      "sendHiddifyMsg": "應用程式會自行上傳報告",
+      "sent": "報告已傳送。謝謝！",
+      "sendFailed": "無法傳送報告。請改用電子郵件或 Telegram。",
+      "subject": "Vipro VPN 當機報告",
+      "problemTitle": "回報問題",
+      "problemMsg": "告訴我們哪裡出了問題。日誌會一併附上。",
+      "description": "發生了什麼事？（選填）",
+      "descriptionHint": "你做了什麼、期望什麼、實際看到了什麼",
+      "problemSubject": "Vipro VPN 問題報告",
+      "back": "返回",
+      "chooseHow": "你想怎麼傳送？",
+      "steps": {
+        "preparing": "正在收集日誌和設定…",
+        "prepareFailed": "無法準備報告。請返回後重試。",
+        "uploading": "正在上傳…",
+        "save": "儲存報告",
+        "saveDesktopMsg": "選擇儲存位置",
+        "saveMobileMsg": "在選單中選擇 Save to Files 或 Downloads",
+        "openBot": "開啟支援機器人並點一下 Start",
+        "openBotButton": "開啟機器人",
+        "openMail": "開啟你的郵件應用程式",
+        "openMailMsg": "一封寄給 $address 的新郵件，主旨已填好",
+        "openMailButton": "開啟郵件",
+        "attachSend": "把報告附加到新郵件並寄出",
+        "openGithub": "建立新的 GitHub issue",
+        "openGithubMsg": "登入 GitHub。你的描述、平台、版本和系統資訊已填好。",
+        "openGithubButton": "開啟 GitHub",
+        "dropInIssue": "附上報告並按下 Create",
+        "telegramPrivate": "私密：只有 Vipro VPN 支援團隊能看到報告。",
+        "emailPrivate": "私密：只有 Vipro VPN 團隊會閱讀報告。",
+        "attachInChat": "在機器人聊天中附上報告並傳送",
+        "attachHow": "把檔案拖進來，或使用迴紋針",
+        "dropInIssueHow": "把檔案拖到 Additional Context，或點一下該欄位下方的列",
+        "ready": "報告已就緒",
+        "saveUnencryptedCopy": "儲存未加密副本"
+      },
+      "trace": {
+        "offerTitle": "當場抓住問題",
+        "offerMsg": "開啟詳細日誌，再讓問題發生一次，然後傳送。這樣我們能更快找到原因。",
+        "step1": "詳細日誌將開啟 $minutes 分鐘",
+        "step1Msg": "之後會自動關閉",
+        "step2": "重新連線並讓問題再次發生",
+        "step2Msg": "完全照出問題時的操作再做一次",
+        "step2Connected": "Vipro VPN 會自動重新連線以開始記錄。現在重複之前出問題的操作。",
+        "step3": "回到這裡傳送報告",
+        "step3Msg": "再次開啟「回報問題」，描述你看到的情況",
+        "privacy": "任何內容離開你的裝置前，IP、網域和金鑰都會被移除。$minutes 分鐘後日誌恢復正常。",
+        "start": "開始詳細日誌",
+        "skip": "略過",
+        "gotIt": "知道了",
+        "connect": "連線",
+        "onTitle": "詳細日誌已開啟",
+        "onMsg": "去讓問題發生吧。看到後回到這裡。",
+        "bannerTitle": "詳細日誌 · 剩餘 $time",
+        "bannerMsg": "描述發生了什麼，然後點擊繼續",
+        "stop": "停止",
+        "ended": "詳細日誌已結束。請從「回報問題」傳送報告。"
+      },
+      "send": "傳送報告"
+    },
+    "keepTop": {
+      "title": "大型訂閱",
+      "subtitle": "$count 個代理 · 全部執行會消耗電量、流量和記憶體",
+      "hint": "您隨時可以在代理清單末尾重新執行全部代理。",
+      "keeping": "最快的 $keep 個執行,其餘暫停",
+      "all": "全部 $count 個執行",
+      "keep": "保留最快的 $keep 個",
+      "useAll": "使用全部 $count 個",
+      "howMany": "保留執行的數量",
+      "pickByHand": "自己選擇代理",
+      "region": "地區",
+      "anyRegion": "任何地區",
+      "keepAnswering": "保留有回應的",
+      "keepingAnswering": "只執行有回應的",
+      "answering": "有回應",
+      "everyOne": "全部",
+      "quick": "快速測試",
+      "quickHint": "找到最快的之後就停止",
+      "quickHelp": "這是做什麼的？",
+      "quickFirst": "先測試上次最快的",
+      "quickStop": "當其餘的先前較慢時，就停止測試",
+      "quickNew": "新的代理，以及一天沒測試的代理，一律會測試"
+    },
+    "keepTags": {
+      "title": "選擇代理",
+      "hint": "每次連線都只執行這些代理。",
+      "search": "搜尋",
+      "all": "全選",
+      "none": "清除",
+      "run": "使用這 $n 個",
+      "sort": "排序",
+      "sortProfile": "設定檔順序",
+      "sortPing": "延遲",
+      "sortDownload": "下載",
+      "sortUpload": "上傳",
+      "selectFastest": "最快的 $n 個",
+      "statusChosen": "已選",
+      "statusAnswering": "有回應",
+      "statusPaused": "已暫停",
+      "paused": "$n 個代理已暫停：沒有延遲，也無法測試。",
+      "wake": "全部執行以測試",
+      "offline": "連線後可查看延遲並測試。",
+      "offlineTitle": "未連線",
+      "shown": "顯示 $n 個",
+      "noMatch": "沒有符合的代理",
+      "chosenHint": "點按上方的代理來選擇",
+      "allShown": "都在上方清單中",
+      "notShown": "未顯示：",
+      "protocol": "協定",
+      "country": "國家",
+      "anyProtocol": "任意協定",
+      "anyCountry": "任意國家",
+      "otherCountries": "其他"
+    },
+    "localProxy": {
+      "steps": [
+        "開啟應用程式的代理設定",
+        "選擇 SOCKS5 或 HTTP",
+        "填入下方的值 · 點按即可複製",
+        "保持 Vipro VPN 連線"
+      ],
+      "hint": "代理模式 · 使用說明",
+      "setPassword": "設定密碼",
+      "removePassword": "移除密碼",
+      "manual": "手動",
+      "dontShowAgain": "不再顯示",
+      "thisDevice": "本裝置",
+      "otherDevices": "其他裝置",
+      "server": "伺服器",
+      "noPassword": "未設定密碼",
+      "turnOnSharing": "開啟分享",
+      "copyLink": "複製連結",
+      "telegramLink": "Telegram 連結",
+      "fullLink": "完整連結",
+      "portRange": "請使用 1024 到 65535 之間的連接埠",
+      "passwordTooShort": "至少 4 個字元",
+      "edit": "編輯"
+    },
+    "dbNewerThanApp": {
+      "title": "儲存的資料來自較新版本",
+      "msg": "您的設定檔和設定是由較新版本的 Vipro VPN 儲存的，這個較舊的版本無法讀取。請安裝最新版本以保留它們，或刪除它們以使用此版本。",
+      "deleteData": "清除資料",
+      "deleteConfirm": "儲存的資料將被清除。您的訂閱和本機設定檔會盡可能重新加入；較新版本儲存的其他內容將會遺失。",
+      "downloadLatest": "下載最新版本"
+    },
+    "dbBroken": {
+      "title": "無法開啟儲存的資料",
+      "msg": "Vipro VPN 無法開啟已儲存的設定檔。請清除儲存的資料並重新開始：您的訂閱和本機設定檔會盡可能重新加入，您的設定則會保留。",
+      "wipeData": "清除資料",
+      "wipeConfirm": "儲存的資料將被清除，Vipro VPN 會重新開始。仍可讀取的設定檔會重新加入；其餘的無法復原。",
+      "copyError": "複製錯誤"
+    },
+    "telegramChannel": {
+      "title": "加入 Vipro VPN Telegram 頻道",
+      "msg": "關注 Vipro VPN 官方頻道，取得新聞、新版本和保持連線的技巧。",
+      "join": "加入頻道"
+    }
+  },
+  "connection": {
+    "tapToConnect": "點擊連線",
+    "connect": "連線",
+    "connecting": "連線中…",
+    "waiting": "正在尋找自由…",
+    "noAvailableProxies": "連線失敗",
+    "hotReloading": "套用變更中…",
+    "connected": "已連線",
+    "disconnect": "中斷連線",
+    "disconnecting": "中斷連線中…",
+    "failed": "無法連線",
+    "slow": "耗時比平常更久…",
+    "tapToRetry": "點擊重試",
+    "errorDetails": "錯誤詳細資料",
+    "reconnect": "重新連線",
+    "reconnectMsg": "正在重新連線以套用變更…",
+    "health": {
+      "title": "連線檢查",
+      "allGood": "流量暢通",
+      "pickDead": "所選代理無回應",
+      "hopPending": "${chain} 正在連線…",
+      "hopFailed": "${chain} 無法連線",
+      "coreTesting": "正在測試伺服器…",
+      "coreNone": "沒有伺服器回應",
+      "fastest": "最快伺服器",
+      "yourServer": "所選代理",
+      "notResponding": "無回應",
+      "testing": "正在測試…",
+      "useFastest": "切換到最快",
+      "hopReady": "已連線",
+      "hopConnecting": "正在連線…",
+      "hopBroken": "無法連線",
+      "hopNoReply": "已連線，但無回應",
+      "hopBlocked": "等待所選代理回應",
+      "retry": "重新測試",
+      "change": "變更",
+      "turnOff": "關閉"
+    }
+  },
+  "errors": {
+    "unexpected": "意外錯誤",
+    "connection": {
+      "unexpected": "意外連線錯誤",
+      "timeout": "連線超時",
+      "badResponse": "伺服器回應無效",
+      "connectionError": "連線錯誤",
+      "badCertificate": "憑證無效"
+    },
+    "profiles": {
+      "unexpected": "意外錯誤",
+      "notFound": "未找到設定檔",
+      "invalidConfig": "設定無效",
+      "invalidUrl": "URL 無效",
+      "canceledByUser": "使用者已取消"
+    },
+    "download": {
+      "details": "詳細資訊",
+      "errorCode": "錯誤代碼",
+      "technicalDetails": "技術詳細資訊",
+      "whatToTry": "您可以嘗試",
+      "copyDetails": "複製詳細資訊",
+      "side": {
+        "provider": "VPN 供應商的伺服器",
+        "subscription": "您的訂閱",
+        "network": "您的連線",
+        "unknown": "原因不明"
+      },
+      "path": {
+        "title": "在哪裡中斷",
+        "device": "您的裝置",
+        "internet": "網際網路",
+        "provider": "VPN 供應商"
+      },
+      "serverError": {
+        "title": "VPN 供應商的伺服器發生問題",
+        "why": "您的 VPN 供應商的伺服器回傳了錯誤（代碼 $code）。您的裝置和應用程式沒有問題。",
+        "tips": [
+          "幾分鐘後再試一次",
+          "如果問題持續，請聯絡您的 VPN 供應商"
+        ]
+      },
+      "notFound": {
+        "title": "找不到訂閱",
+        "why": "此連結中沒有訂閱。",
+        "tips": [
+          "檢查您是否複製了完整的連結",
+          "向您的 VPN 供應商索取新連結：訂閱可能已被刪除"
+        ]
+      },
+      "denied": {
+        "title": "VPN 供應商拒絕了此連結",
+        "why": "VPN 供應商的伺服器不接受此訂閱。",
+        "tips": [
+          "您的訂閱可能已過期、被關閉或流量已用完",
+          "請聯絡您的 VPN 供應商檢查或續訂"
+        ]
+      },
+      "tooManyRequests": {
+        "title": "嘗試次數過多",
+        "why": "VPN 供應商的伺服器收到了您發出的過多請求。",
+        "tips": [
+          "等待幾分鐘後再試"
+        ]
+      },
+      "badStatus": {
+        "title": "伺服器回傳了錯誤",
+        "why": "VPN 供應商的伺服器回傳了意外錯誤（代碼 $code）。",
+        "tips": [
+          "檢查連結",
+          "聯絡您的 VPN 供應商"
+        ]
+      },
+      "tooLarge": {
+        "title": "訂閱檔案過大",
+        "why": "伺服器傳送的資料超出了應用程式能讀取的範圍。",
+        "tips": [
+          "請確認這是訂閱連結",
+          "請聯絡你的 VPN 供應商"
+        ]
+      },
+      "noInternet": {
+        "title": "沒有網路連線",
+        "why": "你的裝置未連接到網際網路。",
+        "tips": [
+          "請檢查 Wi-Fi 或行動數據",
+          "請確認飛航模式已關閉"
+        ]
+      },
+      "dns": {
+        "title": "找不到伺服器位址",
+        "why": "找不到伺服器的名稱。",
+        "tips": [
+          "請檢查連結是否有拼寫錯誤",
+          "你的網路可能封鎖了此位址：請換一個網路試試，例如用行動數據取代 Wi-Fi",
+          "請向你的 VPN 供應商索取另一個連結"
+        ]
+      },
+      "certificate": {
+        "title": "伺服器憑證不受信任",
+        "why": "伺服器的安全憑證無效，或你網路中的某些裝置正在攔截連線。",
+        "tips": [
+          "請檢查裝置的日期和時間是否正確",
+          "請換一個網路試試",
+          "請聯絡你的 VPN 供應商"
+        ]
+      },
+      "reset": {
+        "title": "連線中斷，可能被封鎖",
+        "why": "與伺服器建立連線時連線被中斷。這通常表示你的網路或網路業者封鎖了此伺服器。",
+        "tips": [
+          "你的網路可能封鎖了此位址：請換一個網路試試，例如用行動數據取代 Wi-Fi",
+          "請向你的 VPN 供應商索取另一個連結"
+        ]
+      },
+      "tls": {
+        "title": "安全連線失敗",
+        "why": "無法與伺服器建立安全連線。你的網路可能封鎖了它。",
+        "tips": [
+          "請換一個網路試試",
+          "請向你的 VPN 供應商索取另一個連結"
+        ]
+      },
+      "refused": {
+        "title": "伺服器拒絕了連線",
+        "why": "伺服器不接受連線。它可能已當機，或連結有誤。",
+        "tips": [
+          "請稍後再試",
+          "請檢查連結",
+          "請聯絡你的 VPN 供應商"
+        ]
+      },
+      "timeout": {
+        "title": "伺服器沒有回應",
+        "why": "伺服器未及時回應。它可能已當機，或你的網路正在封鎖它。",
+        "tips": [
+          "請再試一次",
+          "你的網路可能封鎖了此位址：請換一個網路試試，例如用行動數據取代 Wi-Fi",
+          "請聯絡你的 VPN 供應商"
+        ]
+      },
+      "unknown": {
+        "title": "無法下載訂閱",
+        "why": "下載訂閱時發生問題。",
+        "tips": [
+          "請檢查網路連線和連結，然後再試一次",
+          "如果仍然失敗，請複製詳細資訊並傳送給你的 VPN 供應商"
+        ]
+      }
+    },
+    "connectivity": {
+      "unexpected": "意外失敗",
+      "missingVpnPermission": "缺少 VPN 權限",
+      "missingNotificationPermission": "缺少通知權限",
+      "core": "核心錯誤"
+    },
+    "singbox": {
+      "serviceNotRunning": "服務未運行",
+      "missingPrivilege": "缺少權限",
+      "missingPrivilegeMsg": "VPN 模式無法啟動。請以管理員身份重新啟動應用，或更改服務模式。",
+      "tunAddressInUse": "另一個 VPN 正在執行",
+      "tunAddressInUseMsg": "VPN 模式無法啟動。請關閉另一個 VPN，或更改服務模式。",
+      "invalidConfigOptions": "設定選項無效",
+      "invalidConfig": "設定無效",
+      "missingConfig": "此設定檔的設定遺失。請更新設定檔，或重新新增。"
+    },
+    "warp": {
+      "missingLicense": "WARP 授權缺失",
+      "missingLicenseMsg": "此設定檔使用 WARP。請同意 WARP 授權條款以繼續。"
+    },
+    "psiphon": {
+      "missingLicense": "需要 Psiphon 授權",
+      "missingLicenseMsg": "此設定檔使用 Psiphon。請同意 Psiphon 授權條款以繼續。"
+    }
+  }
+}

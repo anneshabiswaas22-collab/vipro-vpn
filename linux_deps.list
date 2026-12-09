@@ -1,0 +1,34 @@
+
+# ==============================================================
+#  ⚠️  USAGE: SHARED BY MAKEFILE & DOCKERFILE
+#  This list defines dependencies for both build environments.
+# ==============================================================
+
+# flutter sdk https://docs.flutter.dev/install/manual
+curl git unzip xz-utils zip libglu1-mesa
+
+# linux development https://docs.flutter.dev/platform-integration/linux/setup
+clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev
+
+# build & run https://docs.flutter.dev/platform-integration/linux/building
+libgtk-3-0 libblkid1 liblzma5
+
+# fastforge rpm https://fastforge.dev/makers/rpm
+rpm patchelf
+
+# fastforge appimage https://fastforge.dev/makers/appimage
+# squashfs-tools: the AppImage is unpacked without running it (fastforge packs an x86_64
+# runtime even on arm64, which can not run there), then repacked for the build machine's CPU
+locate squashfs-tools
+
+# tray_manager https://pub.dev/packages/tray_manager
+libayatana-appindicator3-dev
+
+# for running .appimage
+fuse
+
+# Dockerfile
+make sudo wget grep sed ca-certificates python3 gcc lld
+
+# Unknown Purpose
+libcurl4-openssl-dev libglib2.0-dev file appstream

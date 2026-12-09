@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Vipro VPN Releases</title>
+        <link>https://github.com/anneshabiswaas22-collab/vipro-vpn/releases</link>
+        <description>Release feed for Vipro VPN.</description>
+    </channel>
+</rss>

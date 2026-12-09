@@ -1,0 +1,338 @@
+package config
+
+import (
+	"encoding/json"
+	"fmt"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/sagernet/sing-box/option"
+	"github.com/sagernet/sing/common/json/badoption"
+
+	"github.com/sagernet/sing-box/experimental/libbox"
+)
+
+const keepTopProfile = `{"outbounds":[
+	{"type":"socks","tag":"a","server":"127.0.0.1","server_port":1081},
+	{"type":"socks","tag":"b","server":"127.0.0.1","server_port":1082,"detour":"c"},
+	{"type":"socks","tag":"c","server":"127.0.0.1","server_port":1083,"detour":"d"},
+	{"type":"socks","tag":"d","server":"127.0.0.1","server_port":1084},
+	{"type":"socks","tag":"e","server":"127.0.0.1","server_port":1085},
+	{"type":"socks","tag":"hidden §hide§","server":"127.0.0.1","server_port":1086},
+	{"type":"direct","tag":"direct"},
+	{"type":"selector","tag":"group","outbounds":["a","b"]}
+]}`
+
+func TestUserProxyTagsAreTheSelectableProxies(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	input, err := ReadSingOptions(ctx, &ReadOptions{Content: keepTopProfile})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tags := UserProxyTags(input); !slices.Equal(tags, []string{"a", "b", "c", "d", "e"}) {
+		t.Fatalf("tags = %v", tags)
+	}
+}
+
+func TestFingerprintsChangeWithTheProxy(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	before, _ := ReadSingOptions(ctx, &ReadOptions{Content: keepTopProfile})
+	after, _ := ReadSingOptions(ctx, &ReadOptions{Content: keepTopProfile})
+	after.Outbounds[0].Options = before.Outbounds[4].Options // a now points where e does
+	fingerprints := func(options *option.Options) map[string]string {
+		items, _, err := StableProxyTags(ctx, options, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return Fingerprints(items)
+	}
+	old, new := fingerprints(before), fingerprints(after)
+	if old["a"] == new["a"] {
+		t.Fatal("a changed, its fingerprint did not")
+	}
+	if old["d"] != new["d"] || old["d"] == "" {
+		t.Fatal("d is the same, its fingerprint must be too")
+	}
+}
+
+func TestKeepOnlyProxiesKeepsDetoursAndHidden(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	input, _ := ReadSingOptions(ctx, &ReadOptions{Content: keepTopProfile})
+	dropped := KeepOnlyProxies(ctx, input, map[string]bool{"b": true})
+	if dropped != 2 {
+		t.Fatalf("dropped %d, want 2 (a and e)", dropped)
+	}
+	var tags []string
+	for _, out := range input.Outbounds {
+		tags = append(tags, out.Tag)
+	}
+	// b goes through c, c through d; the hidden proxy, direct and the group are not the profile's proxies
+	want := []string{"b", "c", "d", "hidden §hide§", "direct", "group"}
+	if !slices.Equal(tags, want) {
+		t.Fatalf("kept %v, want %v", tags, want)
+	}
+
+	opts := chainTestOptions(t, `{"chain-status":"off"}`)
+	options, err := BuildConfig(ctx, opts, &ReadOptions{Options: input})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := libbox.CheckConfigOptions(options); err != nil {
+		t.Fatalf("sing-box rejected the config: %v", err)
+	}
+	if items := selectorItems(options); slices.Contains(items, "a") || !slices.Contains(items, "b") {
+		t.Fatalf("select = %v", items)
+	}
+}
+
+func TestChosenProxiesAreTheProfilesOnly(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	input, _ := ReadSingOptions(ctx, &ReadOptions{Content: keepTopProfile})
+	keep := ChosenProxies(input, []string{"b", "e", "gone", "direct", "hidden §hide§"})
+	if len(keep) != 2 || !keep["b"] || !keep["e"] {
+		t.Fatalf("kept %v, want b and e", keep)
+	}
+	if len(ChosenProxies(input, []string{"gone"})) != 0 {
+		t.Fatal("a choice none of whose proxies is left kept something")
+	}
+}
+
+func TestKeepTagsReadFromTheSettings(t *testing.T) {
+	var options HiddifyOptions
+	if err := json.Unmarshal([]byte(`{"keep-tags":["a","b"],"keep-top":5}`), &options); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(options.KeepTags, []string{"a", "b"}) || options.KeepTop != 5 {
+		t.Fatalf("read %v, %d", options.KeepTags, options.KeepTop)
+	}
+}
+
+const keepTopEndpointsProfile = `{"outbounds":[
+	{"type":"socks","tag":"a","server":"127.0.0.1","server_port":1081},
+	{"type":"socks","tag":"b","server":"127.0.0.1","server_port":1082}
+],"endpoints":[
+	{"type":"wireguard","tag":"wg","address":["172.16.0.2/32"],"private_key":"YNXtAzepDqRv9H52osJVDQnznT5AL11eGFTK9ZPVtWU=",
+		"peers":[{"address":"127.0.0.1","port":51820,"public_key":"Z1XXLsKYkYxuiYjJIkRvtIKFepCYHTgON+GwPq7SOV4=","allowed_ips":["0.0.0.0/0"]}]},
+	{"type":"wireguard","tag":"wg-server","listen_port":51821,"address":["172.16.0.3/32"],"private_key":"YNXtAzepDqRv9H52osJVDQnznT5AL11eGFTK9ZPVtWU=",
+		"peers":[{"public_key":"Z1XXLsKYkYxuiYjJIkRvtIKFepCYHTgON+GwPq7SOV4=","allowed_ips":["172.16.0.4/32"]}]},
+	{"type":"openvpn-client","tag":"ovpn","server":"127.0.0.1","server_port":1194},
+	{"type":"warp","tag":"warp"}
+]}`
+
+// Keep top manages the client endpoints as it does the outbounds: they are lazy in the config the
+// core runs, WARP too. A WireGuard that listens is a server: it runs.
+func TestKeepTopMakesClientEndpointsLazy(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	input, err := ReadSingOptions(ctx, &ReadOptions{Content: keepTopEndpointsProfile})
+	if err != nil {
+		t.Fatal(err)
+	}
+	candidates := LazyProxyTags(input)
+	if want := []string{"a", "b", "wg", "ovpn", "warp"}; !slices.Equal(candidates, want) {
+		t.Fatalf("candidates = %v, want %v", candidates, want)
+	}
+	opts := chainTestOptions(t, `{"chain-status":"off","keep-top":1}`)
+	options, err := BuildConfig(ctx, opts, &ReadOptions{Options: input})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if managed := ApplyKeepTop(options, opts, candidates); managed != 5 {
+		t.Fatalf("managed %d, want 5", managed)
+	}
+	// the ones at rest are looked at again every hour, not only when a kept one dies
+	if refresh := options.Experimental.Monitoring.KeepTop.Refresh; refresh != badoption.Duration(time.Hour) {
+		t.Errorf("keep_top.refresh = %v, want 1h", refresh)
+	}
+	lazy := map[string]bool{}
+	for _, end := range options.Endpoints {
+		lazy[end.Tag] = end.Lazy
+	}
+	for _, out := range options.Outbounds {
+		if out.Lazy {
+			lazy[out.Tag] = true
+		}
+	}
+	want := map[string]bool{"a": true, "b": true, "wg": true, "ovpn": true, "warp": true, "wg-server": false}
+	for tag, wantLazy := range want {
+		if got, found := lazy[tag]; (found || wantLazy) && got != wantLazy {
+			t.Errorf("%s lazy = %v, want %v", tag, got, wantLazy)
+		}
+	}
+	if err := libbox.CheckConfigOptions(options); err != nil {
+		t.Fatalf("sing-box rejected the config: %v", err)
+	}
+}
+
+// The extra security and unblocker hops are never lazy, also when the candidates name them: a WARP
+// hop at rest, or closed when idle, has its registration cut and everything through it fails.
+func TestKeepTopNeverMakesChainHopsLazy(t *testing.T) {
+	for _, settings := range []string{
+		`{"chain-status":"extra_security","extra-security":{"mode":"warp_auto"},"keep-top":1}`,
+		`{"chain-status":"unblocker","unblocker":{"mode":"warp_masque"},"keep-top":1}`,
+		`{"chain-status":"unblocker","unblocker":{"mode":"selectable"},"keep-top":1}`,
+	} {
+		ctx := libbox.BaseContext(nil)
+		input, err := ReadSingOptions(ctx, &ReadOptions{Content: keepTopEndpointsProfile})
+		if err != nil {
+			t.Fatal(err)
+		}
+		opts := chainTestOptions(t, settings)
+		options, err := BuildConfig(ctx, opts, &ReadOptions{Options: input})
+		if err != nil {
+			t.Fatal(err)
+		}
+		candidates := LazyProxyTags(input)
+		var hops []string
+		for _, end := range options.Endpoints {
+			if isChainHop(end.Tag) {
+				hops = append(hops, end.Tag)
+			}
+		}
+		for _, out := range options.Outbounds {
+			if isChainHop(out.Tag) {
+				hops = append(hops, out.Tag)
+			}
+		}
+		if len(hops) == 0 {
+			t.Fatalf("%s: no chain hop in the config", settings)
+		}
+		if tags := LazyProxyTags(options); slices.ContainsFunc(tags, isChainHop) {
+			t.Errorf("%s: LazyProxyTags of the built config has a hop: %v", settings, tags)
+		}
+		if managed := ApplyKeepTop(options, opts, append(candidates, hops...)); managed != len(candidates) {
+			t.Errorf("%s: managed %d, want %d", settings, managed, len(candidates))
+		}
+		for _, end := range options.Endpoints {
+			if isChainHop(end.Tag) && end.Lazy {
+				t.Errorf("%s: hop %q is lazy", settings, end.Tag)
+			}
+		}
+		for _, out := range options.Outbounds {
+			if isChainHop(out.Tag) && out.Lazy {
+				t.Errorf("%s: hop %q is lazy", settings, out.Tag)
+			}
+		}
+		if err := libbox.CheckConfigOptions(options); err != nil {
+			t.Fatalf("%s: sing-box rejected the config: %v", settings, err)
+		}
+	}
+}
+
+// A profile with no more proxies than keep top keeps has none to rest: nothing in it is lazy, so
+// nothing sleeps. With one more than the count, all of them are lazy again.
+func TestKeepTopOffWhenTheProfileHasNoMoreProxiesThanItKeeps(t *testing.T) {
+	for _, tc := range []struct {
+		keepTop, managed int
+	}{{5, 0}, {6, 0}, {100, 0}, {4, 5}} {
+		ctx := libbox.BaseContext(nil)
+		input, err := ReadSingOptions(ctx, &ReadOptions{Content: keepTopEndpointsProfile})
+		if err != nil {
+			t.Fatal(err)
+		}
+		candidates := LazyProxyTags(input) // 5
+		opts := chainTestOptions(t, fmt.Sprintf(`{"chain-status":"off","keep-top":%d}`, tc.keepTop))
+		options, err := BuildConfig(ctx, opts, &ReadOptions{Options: input})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if managed := ApplyKeepTop(options, opts, candidates); managed != tc.managed {
+			t.Errorf("keep-top %d: managed %d, want %d", tc.keepTop, managed, tc.managed)
+		}
+		lazy := 0
+		for _, end := range options.Endpoints {
+			if end.Lazy {
+				lazy++
+			}
+		}
+		for _, out := range options.Outbounds {
+			if out.Lazy {
+				lazy++
+			}
+		}
+		if lazy != tc.managed {
+			t.Errorf("keep-top %d: %d lazy, want %d", tc.keepTop, lazy, tc.managed)
+		}
+		if wantKeepTop := tc.managed > 0; (options.Experimental.Monitoring.KeepTop != nil) != wantKeepTop {
+			t.Errorf("keep-top %d: monitoring keep_top set = %v, want %v", tc.keepTop, !wantKeepTop, wantKeepTop)
+		}
+	}
+}
+
+// A Juicity outbound is managed by keep top like TUIC: its start is a QUIC handshake, nothing
+// searches first.
+func TestKeepTopManagesJuicity(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	input, err := ReadSingOptions(ctx, &ReadOptions{Content: `{"outbounds":[
+		{"type":"juicity","tag":"j","server":"127.0.0.1","server_port":443,"uuid":"2bd2d1f1-5fd5-4dfa-9b0a-5a1b3f6f4f5e","password":"p","tls":{"server_name":"example.com"}},
+		{"type":"tuic","tag":"t","server":"127.0.0.1","server_port":443,"uuid":"2bd2d1f1-5fd5-4dfa-9b0a-5a1b3f6f4f5e","password":"p","tls":{"enabled":true,"server_name":"example.com"}}
+	]}`})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if candidates, want := LazyProxyTags(input), []string{"j", "t"}; !slices.Equal(candidates, want) {
+		t.Fatalf("candidates = %v, want %v", candidates, want)
+	}
+}
+
+const keepKindsProfile = `{"outbounds":[
+	{"type":"vless","tag":"vless-tcp","server":"127.0.0.1","server_port":1081,"uuid":"11111111-1111-1111-1111-111111111111"},
+	{"type":"vless","tag":"vless-xhttp","server":"127.0.0.1","server_port":1082,"uuid":"11111111-1111-1111-1111-111111111111","transport":{"type":"xhttp","path":"/"}},
+	{"type":"vless","tag":"vless-grpc","server":"127.0.0.1","server_port":1083,"uuid":"11111111-1111-1111-1111-111111111111","transport":{"type":"grpc","service_name":"x"}},
+	{"type":"trojan","tag":"trojan-ws","server":"127.0.0.1","server_port":1084,"password":"x","transport":{"type":"ws","path":"/ws"},"detour":"via"},
+	{"type":"socks","tag":"via","server":"127.0.0.1","server_port":1085},
+	{"type":"hysteria2","tag":"hy2","server":"127.0.0.1","server_port":1086,"password":"x","tls":{"enabled":true}},
+	{"type":"direct","tag":"direct"}
+],"endpoints":[{"type":"warp","tag":"warp"}]}`
+
+// keep-top-protocols and keep-top-transports run only the proxies of those kinds, both of them
+// when both are set; a proxy that has no transport to choose is of none; and when no proxy is of
+// them, they all run, not none.
+func TestKindProxies(t *testing.T) {
+	ctx := libbox.BaseContext(nil)
+	kinds := func(settings string) []string {
+		t.Helper()
+		var hopt HiddifyOptions
+		if err := json.Unmarshal([]byte(settings), &hopt); err != nil {
+			t.Fatal(err)
+		}
+		input, err := ReadSingOptions(ctx, &ReadOptions{Content: keepKindsProfile})
+		if err != nil {
+			t.Fatal(err)
+		}
+		keep := KindProxies(input, &hopt)
+		if keep == nil {
+			return nil
+		}
+		tags := make([]string, 0, len(keep))
+		for tag := range keep {
+			tags = append(tags, tag)
+		}
+		slices.Sort(tags)
+		return tags
+	}
+	for settings, want := range map[string][]string{
+		`{}`:                               nil,
+		`{"keep-top-protocols":["vless"]}`: {"vless-grpc", "vless-tcp", "vless-xhttp"},
+		`{"keep-top-protocols":["Hysteria2","warp"]}`:                                   {"hy2", "warp"},
+		`{"keep-top-transports":["tcp"]}`:                                               {"vless-tcp"},
+		`{"keep-top-transports":["XHTTP","gRPC"]}`:                                      {"vless-grpc", "vless-xhttp"},
+		`{"keep-top-transports":["ws"]}`:                                                {"trojan-ws"},
+		`{"keep-top-protocols":["vless"],"keep-top-transports":["ws"]}`:                 nil, // none: all run
+		`{"keep-top-protocols":["vless","trojan"],"keep-top-transports":["ws","grpc"]}`: {"trojan-ws", "vless-grpc"},
+		`{"keep-top-protocols":["tuic"]}`:                                               nil,
+		`{"keep-top-protocols":[" ",""]}`:                                               nil,
+	} {
+		if got := kinds(settings); !slices.Equal(got, want) {
+			t.Errorf("%s: kept %v, want %v", settings, got, want)
+		}
+	}
+	// a kept proxy's detour stays, of whatever kind
+	var hopt HiddifyOptions
+	_ = json.Unmarshal([]byte(`{"keep-top-transports":["ws"]}`), &hopt)
+	input, _ := ReadSingOptions(ctx, &ReadOptions{Content: keepKindsProfile})
+	KeepOnlyProxies(ctx, input, KindProxies(input, &hopt))
+	if tags := UserProxyTags(input); !slices.Equal(tags, []string{"trojan-ws", "via"}) {
+		t.Fatalf("left %v", tags)
+	}
+}

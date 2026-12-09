@@ -1,0 +1,108 @@
+import 'package:fpdart/fpdart.dart';
+import 'package:hiddify/core/utils/exception_handler.dart';
+import 'package:hiddify/features/proxy/model/proxy_failure.dart';
+import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
+import 'package:hiddify/hiddifycore/hiddify_core_service.dart';
+import 'package:hiddify/utils/custom_loggers.dart';
+
+abstract interface class ProxyRepository {
+  Stream<Either<ProxyFailure, OutboundGroup?>> watchProxies();
+  Stream<Either<ProxyFailure, OutboundGroupList>> watchActiveProxies();
+  TaskEither<ProxyFailure, Unit> selectProxy(String groupTag, String outboundTag);
+  TaskEither<ProxyFailure, Unit> urlTest(String groupTag);
+
+  /// Tests the proxies [tags], a few at a time, also the ones keep top left at rest.
+  TaskEither<ProxyFailure, Unit> urlTestProxies(List<String> tags);
+  TaskEither<ProxyFailure, Unit> uploadTest(String tag, int bytes);
+  TaskEither<ProxyFailure, Unit> downloadTest(String tag, int bytes);
+  TaskEither<ProxyFailure, Unit> clearSpeedTests();
+
+  /// Asks the search of [tag] (WARP endpoint, Psiphon route), which found nothing in its time, to
+  /// search on with no time limit.
+  TaskEither<ProxyFailure, Unit> startDeepSearch(String tag);
+
+  /// Checks which services work through [tag], on request only; the report comes again as each
+  /// service answers.
+  Stream<ServiceCheckReport> checkServices(String tag);
+}
+
+class ProxyRepositoryImpl with ExceptionHandler, InfraLogger implements ProxyRepository {
+  ProxyRepositoryImpl({required this.singbox});
+
+  final HiddifyCoreService singbox;
+
+  @override
+  Stream<Either<ProxyFailure, OutboundGroup?>> watchProxies() {
+    return singbox.watchGroup().handleExceptions((error, stackTrace) {
+      loggy.error("error watching proxies", error, stackTrace);
+      return ProxyUnexpectedFailure(error, stackTrace);
+    });
+  }
+
+  @override
+  Stream<Either<ProxyFailure, OutboundGroupList>> watchActiveProxies() {
+    return singbox.watchActiveGroups().handleExceptions((error, stackTrace) {
+      loggy.error("error watching active proxies", error, stackTrace);
+      return ProxyUnexpectedFailure(error, stackTrace);
+    });
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> selectProxy(String groupTag, String outboundTag) {
+    return exceptionHandler(
+      () => singbox.selectOutbound(groupTag, outboundTag).mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> urlTest(String groupTag) {
+    return exceptionHandler(
+      () => singbox.urlTest(groupTag).mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> urlTestProxies(List<String> tags) {
+    return exceptionHandler(
+      () => singbox.urlTest('', tags: tags).mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> uploadTest(String tag, int bytes) {
+    return exceptionHandler(
+      () => singbox.speedTest(tag, bytes, download: false).mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> downloadTest(String tag, int bytes) {
+    return exceptionHandler(
+      () => singbox.speedTest(tag, bytes, download: true).mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> clearSpeedTests() {
+    return exceptionHandler(
+      () => singbox.clearSpeedTests().mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  TaskEither<ProxyFailure, Unit> startDeepSearch(String tag) {
+    return exceptionHandler(
+      () => singbox.startDeepSearch(tag).mapLeft(ProxyUnexpectedFailure.new).run(),
+      ProxyUnexpectedFailure.new,
+    );
+  }
+
+  @override
+  Stream<ServiceCheckReport> checkServices(String tag) => singbox.checkServices(tag);
+}
