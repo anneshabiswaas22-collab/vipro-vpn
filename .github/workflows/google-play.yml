@@ -36,16 +36,16 @@ jobs:
     env:
       HAS_PLAY_KEY: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         if: env.HAS_PLAY_KEY == 'true'
         with:
           name: android-aab
           run-id: ${{ inputs.run-id || github.run_id }}
           github-token: ${{ github.token }}
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: env.HAS_PLAY_KEY == 'true'
         with:
           python-version: '3.13'
