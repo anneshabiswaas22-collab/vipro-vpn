@@ -26,6 +26,9 @@ New
 - The smart resolver pool is one shared module inside the dnstt and masterdns
   outbounds (smart_pool as true or a settings object); the separate
   smart_dns_pool service is removed. [hiddify]
+- The optional `hybrid-index` command searches configured TLS preferences
+  and verified handshake observations separately or together. See
+  [the local setup guide](docs/hybrid-index.md). [Vipro VPN]
 - The smart resolver pool relays tunnel queries asynchronously and learns
   each resolver's rate (hmrd_multi_resolver_dns aaf22d9): MasterDNS with
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
