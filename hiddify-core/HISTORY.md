@@ -7,6 +7,9 @@ Changelog
 
 New
 ~~~
+- Add an optional local split-tunnel policy compiler with tenant-scoped
+  reader and writer roles, REST submissions and SSE or gRPC progress. Missing
+  pool health blocks tunnel destinations. See `docs/zero-trust.md`.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
