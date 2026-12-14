@@ -19,6 +19,26 @@ void main() {
           ProfileParser.applyProfileOverride({...own}, jsonEncode(override)),
         );
 
+    test('the local DNS shield survives profile DNS overrides', () {
+      final settings = {
+        ...own(),
+        'remote-dns-address': 'shield://local',
+        'direct-dns-address': 'shield://local',
+        'enable-fake-dns': false,
+      };
+      final merged = merge(settings, {
+        'remote-dns-address': 'https://dns.example/dns-query',
+        'direct-dns-address': 'udp://8.8.8.8',
+        'enable-fake-dns': true,
+        'chain-status': 'extra_security',
+      });
+      expect(merged, {...settings, 'chain-status': 'extra_security'});
+    });
+
+    test('a subscription cannot select a local shield client', () {
+      expect(merge(own(), {'remote-dns-address': 'shield://local', 'direct-dns-address': 'shield://local'}), own());
+    });
+
     test('a profile sets the remote DNS while the chain is off', () {
       final merged = merge(own(), {'remote-dns-address': 'https://dns.provider/dns-query'});
       expect(merged['remote-dns-address'], 'https://dns.provider/dns-query');

@@ -51,6 +51,13 @@ jobs:
         working-directory: hiddify-core
         run: go vet -mod=readonly ./...
 
+      - name: Test DNS shield scheduling and the core adapter
+        working-directory: hiddify-core
+        run: |
+          go test -mod=readonly ./core/dns-over-https ./cmd/dns-shield
+          tags=$(make -s NAIVE=0 print-CLI_TAGS)
+          go test -mod=readonly -tags "$tags" -ldflags=-checklinkname=0 -run 'Test(DNSShield|Shield)' ./v2/config ./v2/hcore
+
   flutter:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -70,4 +77,6 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Unit smoke tests
-        run: flutter test test/features/app_update test/features/crash_report test/core/logger test/core/model
+        run: >-
+          flutter test test/features/app_update test/features/crash_report test/core/logger test/core/model
+          test/features/settings/data/config_option_repository_test.dart

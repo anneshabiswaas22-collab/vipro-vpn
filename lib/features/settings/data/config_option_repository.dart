@@ -849,6 +849,17 @@ class ConfigOptionRepository with ExceptionHandler, InfraLogger {
   /// own stays; the core adds DoH through the profile alone as the group's last resort.
   @visibleForTesting
   static Map<String, dynamic> keepOwnDnsBehindExtraSecurity(Map<String, dynamic> own, Map<String, dynamic> merged) {
+    // Only the user can opt in to the local shield. Keep both addresses together
+    // so a subscription cannot enable it or replace it with a different resolver.
+    bool usesShield(Object? value) => value is String && value.toLowerCase().startsWith('shield:');
+    const addresses = ['remote-dns-address', 'direct-dns-address'];
+    if (addresses.any((key) => usesShield(own[key]) || usesShield(merged[key]))) {
+      return {
+        ...merged,
+        for (final key in addresses) key: own[key],
+        if (own.containsKey('enable-fake-dns')) 'enable-fake-dns': own['enable-fake-dns'],
+      };
+    }
     if (merged['chain-status'] != ChainStatus.extraSecurity.key) return merged;
     return {...merged, 'remote-dns-address': own['remote-dns-address']};
   }

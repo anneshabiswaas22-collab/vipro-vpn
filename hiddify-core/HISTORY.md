@@ -31,6 +31,9 @@ New
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
+- The optional [DNS shield](docs/dns-shield.md) schedules ad and tracker
+  rules for both DNS paths and reports applied changes through signed
+  webhooks. [Vipro VPN]
 
 Fix
 ~~~

@@ -73,6 +73,7 @@ func currentCoreInfo() *CoreInfoResponse {
 func setCoreState(state CoreStates) {
 	static.CoreState = state
 	coreState.Store(int32(state))
+	notifyShieldHeartbeat()
 }
 
 func (s *CoreService) CoreInfoListener(req *hcommon.Empty, stream grpc.ServerStreamingServer[CoreInfoResponse]) error {

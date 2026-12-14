@@ -44,6 +44,10 @@ func getDnsAddress(d string) string {
 }
 
 func setDns(options *option.Options, opt *HiddifyOptions, staticIps *map[string][]string) error {
+	if strings.HasPrefix(strings.ToLower(opt.RemoteDnsAddress), "shield:") ||
+		strings.HasPrefix(strings.ToLower(opt.DirectDnsAddress), "shield:") {
+		return setShieldDNS(options, opt)
+	}
 	remoteAddr := getDnsAddress(opt.RemoteDnsAddress)
 	fallbackAddr := "https://8.8.8.8/dns-query"
 	if remoteAddr == fallbackAddr {
