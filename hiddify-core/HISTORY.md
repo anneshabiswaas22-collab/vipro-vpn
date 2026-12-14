@@ -31,6 +31,9 @@ New
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
+- The optional `connection-sync` command shares connection status with
+  authorized local clients. Clients can take a snapshot or resume a live
+  stream after a disconnect. See [the setup guide](docs/connection-sync.md).
 
 Fix
 ~~~
