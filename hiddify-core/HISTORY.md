@@ -23,6 +23,9 @@ New
 - Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
   and masterdns transports with the socks, ssh, shadowsocks and custom
   backends. [hiddify]
+- The optional `tenant-meter` command tracks bandwidth and incident counts
+  per tenant, checks signed limits over gRPC and streams audit events.
+  See [tenant metering](docs/tenant-meter.md).
 - The smart resolver pool is one shared module inside the dnstt and masterdns
   outbounds (smart_pool as true or a settings object); the separate
   smart_dns_pool service is removed. [hiddify]
