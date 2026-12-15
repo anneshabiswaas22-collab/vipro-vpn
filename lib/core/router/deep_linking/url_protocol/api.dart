@@ -1,5 +1,8 @@
+import 'package:hiddify/core/ai/import_tip.dart';
+import 'package:hiddify/core/analytics/usage_meter.dart';
 import 'package:hiddify/core/router/deep_linking/url_protocol/windows_protocol.dart'
     if (dart.library.js_interop) 'web_url_protocol.dart';
+import 'package:hiddify/utils/link_parsers.dart';
 
 /// Registers a protocol by [scheme] to allow for links in the form `<scheme>://...`
 /// to be processed by this application. By default, opening a link will open
@@ -31,4 +34,21 @@ void registerProtocolHandler(String scheme, {String? executable, List<String>? a
 /// application is undefined and depends on platform-specific restrictions.
 void unregisterProtocolHandler(String scheme) {
   WindowsProtocolHandler().unregister(scheme);
+}
+
+/// Unwrap the subscription once. The dialog keeps its display host locally.
+/// Only the categorical signals may be passed to the optional AI action.
+({String host, ImportSignals signals}) previewProfileImport(String link, {UsageMeter? meter}) {
+  final finish = meter?.begin(UsageOperation.importPreview);
+  var result = UsageOutcome.error;
+  try {
+    final target = LinkParser.parse(link)?.url ?? link;
+    final uri = Uri.tryParse(target);
+    final host = uri?.host ?? '';
+    final signals = ImportSignals.fromTarget(uri);
+    if (host.isNotEmpty) result = UsageOutcome.ok;
+    return (host: host.isNotEmpty ? host : target, signals: signals);
+  } finally {
+    finish?.call(result);
+  }
 }

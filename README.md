@@ -22,6 +22,8 @@ For Flutter-only validation, run `make common-prepare`, `flutter analyze --no-fa
 
 Analytics and startup update checks default to off. Sentry requires a build-supplied `sentry_dsn` and user opt-in for analytics. Diagnostics default to local handling. Manual update checks contact the Vipro VPN GitHub repository. When enabled or used, external routing lists, DNS, connectivity and leak tests contact their respective providers.
 
+Managed Linux and macOS desktops offer a separate, opt-in [usage sharing setting](hiddify-core/docs/telemetry.md). It reports operation timings, error outcomes, byte counts and AI tip token usage to the enrolled organization.
+
 ## Source and attribution
 
 The standalone snapshot includes the exact upstream-pinned Hiddify core, local build wiring, Vipro VPN display names, and defaults for analytics and updates. Internal package names, native interfaces, and data formats retain upstream compatibility. See the [source manifest](hiddify-core/VENDOR_MANIFEST.md) and [license](LICENSE.md).

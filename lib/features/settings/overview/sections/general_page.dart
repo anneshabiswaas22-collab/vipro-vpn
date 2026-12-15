@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:hiddify/core/analytics/usage_meter_provider.dart';
+import 'package:hiddify/core/auth/tenant_access.dart';
 import 'package:hiddify/core/haptic/haptic_service.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
@@ -27,6 +29,14 @@ class GeneralPage extends HookConsumerWidget {
           const LocalePrefTile(),
           const ThemeModePrefTile(),
           const EnableAnalyticsPrefTile(),
+          if (tenantAccess.telemetryAvailable)
+            SwitchListTile.adaptive(
+              title: Text(t.pages.settings.general.usageTelemetry),
+              subtitle: Text(t.pages.settings.general.usageTelemetryMsg),
+              secondary: const Icon(Icons.insights_rounded),
+              value: ref.watch(usageTelemetryPreference),
+              onChanged: ref.read(usageTelemetryPreference.notifier).update,
+            ),
           SwitchListTile.adaptive(
             title: Text(t.pages.settings.general.reduceAnimations),
             subtitle: Text(t.pages.settings.general.reduceAnimationsMsg),

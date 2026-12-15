@@ -91,9 +91,14 @@ type completion struct {
 	Stream      bool      `json:"stream"`
 }
 
-func (u *upstream) ask(ctx context.Context, s signals, id string) (string, outcome) {
+type suggestion struct {
+	tip    string
+	tokens int64
+}
+
+func (u *upstream) ask(ctx context.Context, s signals, id string) (suggestion, outcome) {
 	if !u.circuit.Ready(ctx, u.now(), u.healthy) {
-		return "", unavailableUpstream
+		return suggestion{}, unavailableUpstream
 	}
 	allowed := s.tips()
 	facts, _ := json.Marshal(s)
@@ -110,46 +115,46 @@ func (u *upstream) ask(ctx context.Context, s signals, id string) (string, outco
 			if ctx.Err() != context.Canceled {
 				u.circuit.Failed(u.now())
 			}
-			return "", unavailableUpstream
+			return suggestion{}, unavailableUpstream
 		}
 	}
 }
 
-func (u *upstream) call(ctx context.Context, body []byte, id string, allowed []string) (string, outcome, bool) {
+func (u *upstream) call(ctx context.Context, body []byte, id string, allowed []string) (suggestion, outcome, bool) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, u.endpoint.Origin+"/v1/chat/completions", bytes.NewReader(body))
 	if err != nil {
-		return "", rejected, false
+		return suggestion{}, rejected, false
 	}
 	req.Header.Set("Authorization", "Bearer "+u.endpoint.Token)
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Idempotency-Key", id)
 	resp, err := u.client.Do(req)
 	if err != nil {
-		return "", unavailableUpstream, false
+		return suggestion{}, unavailableUpstream, false
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode == 429 || resp.StatusCode >= 500 && resp.StatusCode < 600 {
-		return "", unavailableUpstream, true
+		return suggestion{}, unavailableUpstream, true
 	}
 	typ, _, _ := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 	if resp.StatusCode != 200 || typ != "application/json" {
-		return "", rejected, false
+		return suggestion{}, rejected, false
 	}
 	const max = 16 << 10
 	data, err := io.ReadAll(io.LimitReader(resp.Body, max+1))
 	if err != nil || len(data) > max {
-		return "", rejected, false
+		return suggestion{}, rejected, false
 	}
 	tip, ok := validateReply(data, allowed)
 	if !ok {
-		return "", rejected, false
+		return suggestion{}, rejected, false
 	}
 	return tip, accepted, false
 }
 
 // The owner may add usage and complexity metadata. No provider text,
 // reasoning, tool requests or metadata crosses back into the application.
-func validateReply(data []byte, allowed []string) (string, bool) {
+func validateReply(data []byte, allowed []string) (suggestion, bool) {
 	var reply struct {
 		ID         string          `json:"id"`
 		Object     string          `json:"object"`
@@ -172,14 +177,20 @@ func validateReply(data []byte, allowed []string) (string, bool) {
 	dec.DisallowUnknownFields()
 	if dec.Decode(&reply) != nil || dec.Decode(new(any)) != io.EOF || reply.Object != "chat.completion" ||
 		reply.ID == "" || reply.Created <= 0 || reply.Model == "" || len(reply.Choices) != 1 {
-		return "", false
+		return suggestion{}, false
 	}
 	choice := reply.Choices[0]
 	msg := choice.Message
 	tip := strings.TrimSpace(msg.Content)
 	if choice.Index == nil || *choice.Index != 0 || choice.Finish != "stop" || msg.Role != "assistant" || len(msg.Tools) != 0 ||
 		(msg.Audio != nil && string(msg.Audio) != "null") || !slices.Contains(allowed, tip) {
-		return "", false
+		return suggestion{}, false
 	}
-	return tip, true
+	var usage struct {
+		Total int64 `json:"total_tokens"`
+	}
+	if json.Unmarshal(reply.Usage, &usage) != nil || usage.Total < 0 || usage.Total > 10_000_000 {
+		usage.Total = 0
+	}
+	return suggestion{tip: tip, tokens: usage.Total}, true
 }

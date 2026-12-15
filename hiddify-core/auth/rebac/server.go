@@ -18,6 +18,7 @@ import (
 	"github.com/coreos/go-oidc/v3/oidc"
 	"github.com/hiddify/hiddify-core/ai/router"
 	"github.com/hiddify/hiddify-core/auth/rebac/contract"
+	"github.com/hiddify/hiddify-core/telemetry/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
@@ -28,6 +29,7 @@ import (
 )
 
 type Config struct {
+	R07         *otel.Config   `json:"r07,omitempty"`
 	R38         *router.Config `json:"r38,omitempty"`
 	Port        uint16         `json:"port"`
 	Tenant      string         `json:"tenant_id"`
@@ -62,7 +64,7 @@ func secureURL(s string) bool {
 }
 
 func (c Config) valid() bool {
-	if (c.R38 != nil && !c.R38.Valid()) || c.Port == 0 || !objectID.MatchString(c.Tenant) || (c.Local == nil) == (c.R22 == nil) ||
+	if (c.R07 != nil && !c.R07.Valid()) || (c.R38 != nil && !c.R38.Valid()) || c.Port == 0 || !objectID.MatchString(c.Tenant) || (c.Local == nil) == (c.R22 == nil) ||
 		(c.EventsURL != "") != (c.EventsToken != "") || (c.EventsURL != "" && !secureURL(c.EventsURL)) ||
 		(c.TracesURL != "" && !secureURL(c.TracesURL)) {
 		return false
@@ -138,6 +140,12 @@ func (a *adapter) authorizeImportTip(r *http.Request, tenant string) (int, strin
 	return status, d.Code
 }
 
+func (a *adapter) authorizeTelemetry(r *http.Request, tenant string) (int, string) {
+	var d decision
+	status := a.authorize(r.Context(), request{Tenant: tenant, Action: "report_telemetry"}, bearer(r), &d)
+	return status, d.Code
+}
+
 // Serve runs one enrollment in a private, operator-controlled directory.
 // Do not silently replace an existing listener or infer a different mode.
 func Serve(ctx context.Context, dir string) error {
@@ -174,8 +182,21 @@ func Serve(ctx context.Context, dir string) error {
 	defer j.db.Close()
 	a.record = j.record
 	var handler http.Handler = a
+	var meter *otel.Hook
+	if c.R07 != nil {
+		// Isolate telemetry bursts from the service-check rate limit.
+		gate := newAdapter(c)
+		gate.verifier, gate.client, gate.healthy = a.verifier, a.client, a.healthy
+		meter = otel.New(*c.R07, j.db, h, gate.authorizeTelemetry)
+		stop := meter.Start(ctx)
+		defer stop()
+	}
 	if c.R38 != nil {
-		record, stop := router.TraceSink(j.db)
+		record, stop := router.TraceSink(j.db, func(t router.Trace) {
+			if meter != nil && t.Meter {
+				meter.RecordAI(t.Code != "OK" || t.Route == "byok", t.DurationUS, t.Tokens)
+			}
+		})
 		defer stop()
 		tips := router.New(*c.R38, h, a.authorizeImportTip, record)
 		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -194,6 +215,16 @@ func Serve(ctx context.Context, dir string) error {
 		provider := sdktrace.NewTracerProvider(sdktrace.WithBatcher(exporter, sdktrace.WithMaxQueueSize(1000)))
 		defer provider.Shutdown(context.Background())
 		handler = traceHandler(provider, handler)
+	}
+	if meter != nil {
+		next := handler
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == otel.Path {
+				meter.ServeHTTP(w, r)
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
 	}
 	ln, err := net.Listen("tcp4", net.JoinHostPort("127.0.0.1", strconv.Itoa(int(c.Port))))
 	if err != nil {

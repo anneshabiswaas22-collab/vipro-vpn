@@ -267,3 +267,33 @@ func TestAdapterOverhead(t *testing.T) {
 	slices.Sort(samples)
 	t.Logf("%d in-memory requests, adapter p99 %s (excludes network, auth provider and inference)", len(samples), samples[9899])
 }
+
+func TestTokenUsageStaysInternalAndRequiresOptIn(t *testing.T) {
+	for _, usage := range []string{"80", "-1", "10000001", "null", `"80"`} {
+		a := fixture(func(*http.Request) (*http.Response, error) {
+			return response(200, strings.Replace(validReply, "80", usage, 1))
+		})
+		var observed Trace
+		a.record = func(item Trace) { observed = item }
+		check(t, a, validRequest, 200)
+		require.False(t, observed.Meter)
+		for _, tenant := range []string{"acme", "other"} {
+			r := httptest.NewRequest(http.MethodPost, Path, strings.NewReader(strings.Replace(validRequest, "acme", tenant, 1)))
+			r.Header.Set("Content-Type", "application/json")
+			r.Header.Set("Authorization", "Bearer enrollment-token")
+			r.Header.Set("X-Vipro-Telemetry", "1")
+			w := httptest.NewRecorder()
+			a.ServeHTTP(w, r)
+			require.Equal(t, tenant == "acme", observed.Meter)
+			if usage == "80" && tenant == "acme" {
+				require.EqualValues(t, 80, observed.Tokens)
+			} else {
+				require.Zero(t, observed.Tokens)
+			}
+			require.NotContains(t, w.Body.String(), "tokens")
+			data, err := json.Marshal(observed)
+			require.NoError(t, err)
+			require.NotContains(t, strings.ToLower(string(data)), "tokens")
+		}
+	}
+}

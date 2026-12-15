@@ -22,6 +22,8 @@ New
 - Enrolled desktop users can request a [private import tip](docs/import-tips.md)
   before confirming a profile link. The AI receives only three categories
   describing the link. [Vipro VPN]
+- Enrolled desktop users can opt into [usage sharing](docs/telemetry.md)
+  for connection and import timings, errors, data totals and AI tip usage. [Vipro VPN]
 - Add the MasterDNS outbound (MasterDnsVPN over public resolvers), with
   masterdns:// links, and read SlipNet slipnet:// DNS tunnel profiles
   (DNSTT, NoizDNS, VayDNS, with SSH) as dnstt outbounds. [hiddify]
