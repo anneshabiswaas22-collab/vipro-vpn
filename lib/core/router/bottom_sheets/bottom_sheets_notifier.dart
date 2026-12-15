@@ -1,5 +1,7 @@
+import 'package:hiddify/core/auth/tenant_access.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
+import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/bottom_sheets/widgets/quick_settings_modal.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/go_router_notifier.dart';
@@ -80,8 +82,18 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
 
   Future<void> showLogsRecent() async => await _show(isScrollControlled: false, child: const LogsRecentModal());
 
-  Future<void> showConnectionHealth() async =>
-      await _show(isScrollControlled: true, child: const ConnectionHealthSheet());
+  Future<void> showConnectionHealth() async {
+    if (tenantAccess.enabled) {
+      final allowed = await tenantAccess.mayViewHealth();
+      if (!ref.mounted) return;
+      if (!allowed) {
+        final t = ref.read(translationsProvider).requireValue;
+        ref.read(inAppNotificationControllerProvider).showErrorToast(t.common.msg.permission.denied);
+        return;
+      }
+    }
+    await _show(isScrollControlled: true, child: const ConnectionHealthSheet());
+  }
 
   Future<void> showAppListShare({
     required List<String> added,
