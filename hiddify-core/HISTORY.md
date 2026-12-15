@@ -14,6 +14,9 @@ New
   network. It outlives a crash of the service and goes when the user stops
   the VPN or turns the kill switch off; `admin_bgservice killswitch release`
   removes it by hand. [hiddify]
+- The optional [fleet controller](docs/fleet-mdm.md) signs per-device VPN
+  and router policies. Enrolled services keep the firewall on after a stop
+  and refuse to start the tunnel without it. [Vipro VPN]
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
