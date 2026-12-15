@@ -123,25 +123,12 @@ android-prepare:common-prepare android-libs
 android-apk-prepare:android-prepare
 android-aab-prepare:android-prepare
 
-.PHONY: generate_kotlin_protos
-generate_kotlin_protos: 
-	# Run protoc to generate Kotlin files
-	# protoc \
-	# 	--proto_path=hiddify-core/ \
-	# 	--java_out=./android/app/src/main/java/ \
-	# 	--grpc-java_out=./android/app/src/main/java/ \
-	# 	$(shell find hiddify-core/v2 hiddify-core/extension -name "*.proto")
-	rsync -av --delete \
-		--include='*/' \
-		--include='*.proto' \
-		--exclude='*' \
-		hiddify-core/v2 hiddify-core/extension ./android/app/src/main/protos/
-	# # Find .proto files and update package declarations
-	# find "./android/app/src/main/java/com/hiddify/hiddify/protos" -type f -name "*.java" | while read -r proto_file; do \
-	#     if grep -q "^package " "$$proto_file"; then \
-	#         $(SED) 's/^package \([\w\.]*\)/package com.hiddify.hiddify.protos.\1/g' "$$proto_file"; \
-	#     fi \
-	# done
+.PHONY: generate_kotlin_protos check-android-protos
+generate_kotlin_protos:
+	python3 tool/sync_android_protos.py
+
+check-android-protos:
+	python3 tool/sync_android_protos.py --check
 
 generate_go_protoc:
 	make -C hiddify-core -f Makefile protos

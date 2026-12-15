@@ -1,0 +1,97 @@
+name: Android protobuf contracts
+
+on:
+  pull_request:
+    branches: [main]
+    paths: &contracts
+      - 'hiddify-core/v2/**/*.proto'
+      - 'hiddify-core/extension/**/*.proto'
+      - 'android/app/src/main/protos/v2/**/*.proto'
+      - 'android/app/src/main/protos/extension/**/*.proto'
+      - 'tool/sync_android_protos.py'
+      - 'tool/test_sync_android_protos.py'
+      - 'Makefile'
+      - '.github/workflows/android-contracts.yml'
+  push:
+    branches: [main]
+    paths: *contracts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      drift: ${{ steps.check.outputs.drift }}
+    steps:
+      - uses: actions/checkout@v6
+        with: &checkout
+          persist-credentials: false
+          sparse-checkout: |
+            android/app/src/main/protos
+            hiddify-core/v2
+            hiddify-core/extension
+            tool
+      - name: Test mirror synchronization
+        run: python3 -m unittest discover -s tool -p 'test_sync_android_protos.py'
+      - name: Check Android contracts against the core
+        id: check
+        run: |
+          if make check-android-protos; then
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Run make generate_kotlin_protos and commit the updated Android contracts."
+            exit 1
+          fi
+          make generate_kotlin_protos
+          make check-android-protos
+          echo 'drift=true' >> "$GITHUB_OUTPUT"
+
+  propose-sync:
+    needs: check
+    if: >-
+      github.repository == 'anneshabiswaas22-collab/vipro-vpn' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main' && needs.check.outputs.drift == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency: android-contract-sync
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with: *checkout
+      - name: Regenerate and verify the mirrors on trusted main
+        run: |
+          make generate_kotlin_protos
+          make check-android-protos
+      - name: Propose a single reviewable Android sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh api --paginate 'repos/{owner}/{repo}/pulls?state=open&base=main&per_page=100' \
+            --jq '.[] | select(.head.repo.id == .base.repo.id and (.head.ref | startswith("automation/android-protos-"))) | .html_url')
+          if [[ -n "$pending" ]]; then
+            echo "Review the existing sync first: $pending"
+            exit 0
+          fi
+
+          paths=(':(glob)android/app/src/main/protos/v2/**/*.proto' ':(glob)android/app/src/main/protos/extension/**/*.proto')
+          git add -A -- "${paths[@]}"
+          title='fix(android): sync protobuf contracts with the core'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --only -m "$title" -- "${paths[@]}"
+          branch="automation/android-protos-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base main --head "$branch" --title "$title" \
+            --body 'Updates the Android mirrors for #2 (R28-F15). The sync tests and `make check-android-protos` passed. Please review the schema changes before merging.'; then
+            echo "::error::If PR creation was denied, enable Allow GitHub Actions to create and approve pull requests under Settings > Actions > General > Workflow permissions."
+            echo "Review the pushed branch at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch"
+            exit 1
+          fi
