@@ -9,8 +9,6 @@ import (
 	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
-	"io"
-	"mime"
 	"net/http"
 	"regexp"
 	"strings"
@@ -20,6 +18,7 @@ import (
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
 	"github.com/coreos/go-oidc/v3/oidc"
 	"github.com/hiddify/hiddify-core/auth/rebac/contract"
+	"github.com/hiddify/hiddify-core/internal/provider"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -69,7 +68,7 @@ type adapter struct {
 }
 
 func newAdapter(c Config) *adapter {
-	return &adapter{config: c, now: time.Now, backoff: jitter, gate: make(chan struct{}, 1), tickets: make(map[string]ticket)}
+	return &adapter{config: c, now: time.Now, backoff: provider.Jitter, gate: make(chan struct{}, 1), tickets: make(map[string]ticket)}
 }
 
 func bearer(r *http.Request) string {
@@ -106,28 +105,8 @@ func (a *adapter) authenticate(ctx context.Context, token string) (time.Time, bo
 // particular, a client cannot supply a subject, role, permission or object.
 func decode(r *http.Request) (request, bool) {
 	var q request
-	typ, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-	if err != nil || typ != "application/json" {
-		return q, false
-	}
-	dec := json.NewDecoder(r.Body)
-	if t, err := dec.Token(); err != nil || t != json.Delim('{') {
-		return q, false
-	}
 	fields := map[string]*string{"version": &q.Version, "tenant_id": &q.Tenant, "action": &q.Action, "tag_sha256": &q.TagHash, "zed_token": &q.ZedToken}
-	for dec.More() {
-		key, err := dec.Token()
-		if err != nil {
-			return q, false
-		}
-		name, _ := key.(string)
-		dest, ok := fields[name]
-		if !ok || dec.Decode(dest) != nil || *dest == "" {
-			return q, false
-		}
-		delete(fields, name)
-	}
-	if _, err := dec.Token(); err != nil || dec.Decode(new(any)) != io.EOF {
+	if !provider.DecodeStrings(r, fields) {
 		return q, false
 	}
 	valid := q.Version == contract.Version && q.Tenant != "" && ((q.Action == contract.Read && q.TagHash == "" && len(q.ZedToken) <= 2048) ||
@@ -197,7 +176,7 @@ func (a *adapter) authorize(ctx context.Context, q request, token string, d *dec
 		return http.StatusForbidden
 	}
 	if local := a.config.Local; local != nil {
-		if q.ZedToken != "" || (q.Action == contract.Run && local.Role != "operator") {
+		if q.ZedToken != "" || (q.Action != contract.Read && local.Role != "operator") {
 			return http.StatusForbidden
 		}
 	} else if status := a.remote(ctx, q, d); status != http.StatusOK {

@@ -3,12 +3,12 @@ package rebac
 import (
 	"context"
 	"math"
-	"math/rand/v2"
 	"net/http"
 	"time"
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
 	"github.com/hiddify/hiddify-core/auth/rebac/contract"
+	"github.com/hiddify/hiddify-core/internal/provider"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -16,9 +16,9 @@ import (
 // All state belongs to one fixed organization and subject and is accessed
 // under the enrollment gate. Only transient provider failures can use cache.
 type limiter struct {
-	tokens, rate  float64
-	last, probeAt time.Time
-	failures      []time.Time
+	tokens, rate float64
+	last         time.Time
+	circuit      provider.Circuit
 }
 
 func (l *limiter) take(now time.Time) bool {
@@ -38,44 +38,12 @@ func (l *limiter) take(now time.Time) bool {
 
 func (l *limiter) failed(now time.Time) {
 	l.rate = math.Max(1, l.rate/2)
-	for len(l.failures) > 0 && now.Sub(l.failures[0]) >= 30*time.Second {
-		l.failures = l.failures[1:]
-	}
-	l.failures = append(l.failures, now)
-	if len(l.failures) >= 5 {
-		l.probeAt = now.Add(15 * time.Second)
-	}
-}
-
-func (l *limiter) ready(ctx context.Context, now time.Time, healthy func(context.Context) bool) bool {
-	if l.probeAt.IsZero() {
-		return true
-	}
-	if now.Before(l.probeAt) {
-		return false
-	}
-	l.probeAt = now.Add(15 * time.Second)
-	if !healthy(ctx) {
-		return false
-	}
-	l.probeAt = time.Time{}
-	l.failures = nil
-	return true
-}
-
-func jitter(ctx context.Context, attempt int) error {
-	delay := 50 * time.Millisecond << attempt
-	select {
-	case <-ctx.Done():
-		return ctx.Err()
-	case <-time.After(delay + rand.N(delay)):
-		return nil
-	}
+	l.circuit.Failed(now)
 }
 
 func (a *adapter) remote(ctx context.Context, q request, d *decision) int {
 	read := q.Action == contract.Read
-	if a.limits.ready(ctx, a.now(), a.healthy) {
+	if a.limits.circuit.Ready(ctx, a.now(), a.healthy) {
 		resp, err := a.check(ctx, q)
 		if err == nil {
 			a.limits.rate = math.Min(10, a.limits.rate+1)

@@ -19,6 +19,9 @@ New
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
 - Managed desktops can [check tenant access](docs/tenant-access.md)
   before showing connection health or running a service check. [Vipro VPN]
+- Enrolled desktop users can request a [private import tip](docs/import-tips.md)
+  before confirming a profile link. The AI receives only three categories
+  describing the link. [Vipro VPN]
 - Add the MasterDNS outbound (MasterDnsVPN over public resolvers), with
   masterdns:// links, and read SlipNet slipnet:// DNS tunnel profiles
   (DNSTT, NoizDNS, VayDNS, with SSH) as dnstt outbounds. [hiddify]

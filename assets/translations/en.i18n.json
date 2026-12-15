@@ -1518,6 +1518,20 @@
         "title": "Add profile?",
         "message": "An external link from “${host}” wants to add a new profile. Import it?"
       },
+      "profileImportTip": {
+        "ask": "Ask AI for a safety tip",
+        "notice": "Shares the connection type, address type and whether the link has private fields. The AI never receives your link or hostname.",
+        "waiting": "Checking link details…",
+        "failed": "No tip available. Check the source before importing.",
+        "local": "Local safety tip",
+        "remote": "AI-selected safety tip",
+        "unencrypted": "This subscription uses HTTP. Ask the provider for an HTTPS link before importing.",
+        "checkSpelling": "Check the exact spelling of the domain with your provider. Similar-looking characters can hide a different address.",
+        "directAddress": "This link uses an IP address. Confirm it with your provider before importing.",
+        "keepPrivate": "Treat this link like a password. Its private fields may grant access to your subscription.",
+        "verifySource": "Confirm that the sender and the profile provider are who you expect before importing.",
+        "checkPermissions": "A profile can change where your traffic goes. Review its routing and DNS settings before connecting."
+      },
       "importRouteRuleByDeepLinkWarning": {
         "title": "Import route rule?",
         "message": "Route rules decide where your traffic goes.\nOnly import them from a source you trust."
