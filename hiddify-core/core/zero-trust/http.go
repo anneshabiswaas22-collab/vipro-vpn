@@ -114,7 +114,7 @@ func (t *transport) submit(w http.ResponseWriter, r *http.Request, tenant string
 		reject(w, http.StatusBadRequest, "INVALID_REQUEST")
 		return
 	}
-	job, err := t.service.Submit(r.Context(), tenant, keys[0], req)
+	job, err := t.service.submit(r.Context(), tenant, keys[0], req, true)
 	if err != nil {
 		rejectService(w, err)
 		return

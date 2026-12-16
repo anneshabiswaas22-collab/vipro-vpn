@@ -18,7 +18,9 @@ var (
 )
 
 const (
-	maxWorkers = 16
+	maxWorkers       = 16
+	maxWaiters       = 5 * maxWorkers
+	admissionTimeout = 350 * time.Millisecond
 	// Keep large policy batches from consuming the same number of slots as
 	// small ones. At most four full batches can be in flight at once.
 	maxActiveRules = 4 * MaxRules
@@ -55,6 +57,8 @@ type Service struct {
 	mu          sync.Mutex
 	active      map[string]subscribers
 	activeRules int
+	waiters     int
+	capacity    chan struct{}
 	workers     sync.WaitGroup
 	closeOnce   sync.Once
 	closeErr    error
@@ -73,7 +77,7 @@ func NewService(dir string, available func(context.Context, string) bool) (*Serv
 	ctx, cancel := context.WithCancel(context.Background())
 	return &Service{
 		db: db, available: available, probes: make(chan struct{}, maxWorkers),
-		ctx: ctx, cancel: cancel, active: make(map[string]subscribers),
+		ctx: ctx, cancel: cancel, capacity: make(chan struct{}), active: make(map[string]subscribers),
 	}, nil
 }
 
@@ -105,6 +109,12 @@ func validToken(s string) bool {
 // Submit commits acceptance before returning. A disconnected HTTP client
 // cannot cancel a job already shared with another caller.
 func (s *Service) Submit(ctx context.Context, tenant, key string, req Request) (Job, error) {
+	return s.submit(ctx, tenant, key, req, false)
+}
+
+// The REST trigger can absorb a bounded burst without a full Retry-After
+// round trip. Direct callers retain nonblocking admission.
+func (s *Service) submit(ctx context.Context, tenant, key string, req Request, wait bool) (Job, error) {
 	if !validToken(tenant) || !validToken(key) {
 		return Job{}, ErrInvalid
 	}
@@ -115,21 +125,51 @@ func (s *Service) Submit(ctx context.Context, tenant, key string, req Request) (
 	id := digest(tenant, key)
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if err := ctx.Err(); err != nil {
-		return Job{}, err
-	}
-	previous, err := s.load(tenant, id)
-	if err == nil {
-		if previous.Input.Digest != plan.Digest {
-			return Job{}, ErrConflict
+	var timer *time.Timer
+	for {
+		if err := ctx.Err(); err != nil {
+			return Job{}, err
 		}
-		return previous.last(), nil
-	}
-	if err != ErrNotFound {
-		return Job{}, err
-	}
-	if len(s.active) >= maxWorkers || s.activeRules+len(plan.Rules) > maxActiveRules {
-		return Job{}, ErrBusy
+		if s.ctx.Err() != nil {
+			return Job{}, ErrUnavailable
+		}
+		previous, err := s.load(tenant, id)
+		if err == nil {
+			if previous.Input.Digest != plan.Digest {
+				return Job{}, ErrConflict
+			}
+			return previous.last(), nil
+		}
+		if err != ErrNotFound {
+			return Job{}, err
+		}
+		if len(s.active) < maxWorkers && s.activeRules+len(plan.Rules) <= maxActiveRules {
+			break
+		}
+		if !wait {
+			return Job{}, ErrBusy
+		}
+		if timer == nil {
+			if s.waiters >= maxWaiters {
+				return Job{}, ErrBusy
+			}
+			s.waiters++
+			timer = time.NewTimer(admissionTimeout)
+			defer func() { timer.Stop(); s.waiters-- }()
+		}
+		// Capture the notification while holding mu so a completion can't
+		// be lost. Recheck the key after waking in case another request won.
+		capacity := s.capacity
+		s.mu.Unlock()
+		select {
+		case <-capacity:
+		case <-ctx.Done():
+		case <-s.ctx.Done():
+		case <-timer.C:
+			s.mu.Lock()
+			return Job{}, ErrBusy
+		}
+		s.mu.Lock()
 	}
 	record := &checkpoint{Input: plan}
 	slot := digest(tenant, id)
@@ -163,6 +203,10 @@ func (s *Service) run(tenant, slot, id string, record *checkpoint) {
 	}
 	s.activeRules -= len(record.Input.Rules)
 	delete(s.active, slot)
+	if s.waiters > 0 {
+		close(s.capacity)
+		s.capacity = make(chan struct{})
+	}
 	s.mu.Unlock()
 }
 

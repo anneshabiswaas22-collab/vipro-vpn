@@ -383,3 +383,28 @@ func BenchmarkServiceReplay(b *testing.B) {
 	require.EqualValues(b, 1, probes.Load())
 	b.ReportMetric(100*float64(hits)/float64(b.N), "percent-replayed")
 }
+
+func TestCancelQueuedRequestDoesNotConsumeKey(t *testing.T) {
+	s := jobService(t, t.TempDir(), func(context.Context, string) bool { return true })
+	// Reserve the rule budget without relying on external provider timing.
+	s.mu.Lock()
+	s.activeRules = maxActiveRules
+	s.mu.Unlock()
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	result := make(chan error, 1)
+	go func() {
+		_, err := s.submit(ctx, "alpha", "canceled", servicePolicy(), true)
+		result <- err
+	}()
+	require.Eventually(t, func() bool { s.mu.Lock(); defer s.mu.Unlock(); return s.waiters == 1 }, time.Second, time.Millisecond)
+	cancel()
+	require.ErrorIs(t, <-result, context.Canceled)
+	s.mu.Lock()
+	pending := s.waiters
+	s.activeRules = 0
+	s.mu.Unlock()
+	require.Zero(t, pending)
+	_, err := s.Get("alpha", digest("alpha", "canceled"))
+	require.ErrorIs(t, err, ErrNotFound)
+}

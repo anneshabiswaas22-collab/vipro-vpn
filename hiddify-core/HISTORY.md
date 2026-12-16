@@ -7,6 +7,8 @@ Changelog
 
 New
 ~~~
+- The optional local mesh compiler validates VLESS and WireGuard profile
+  chains and streams job progress. See docs/multi-protocol.md for setup.
 - Add an optional local split-tunnel policy compiler with tenant-scoped
   reader and writer roles, REST submissions and SSE or gRPC progress. Missing
   pool health blocks tunnel destinations. See `docs/zero-trust.md`.

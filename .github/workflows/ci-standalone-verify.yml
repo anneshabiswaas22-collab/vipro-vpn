@@ -1,6 +1,12 @@
 name: Standalone verification
 
 on:
+  pull_request:
+    paths:
+      - 'hiddify-core/**'
+      - 'lib/**'
+      - 'test/**'
+      - '.github/workflows/ci-standalone-verify.yml'
   push:
     branches: [main]
   workflow_dispatch:
@@ -13,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           lfs: true
           submodules: false
@@ -22,7 +28,7 @@ jobs:
       - name: Verify the standalone tree
         run: bash tool/verify_standalone.sh
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version-file: hiddify-core/go.mod
           cache-dependency-path: hiddify-core/go.sum
@@ -51,11 +57,17 @@ jobs:
         working-directory: hiddify-core
         run: go vet -mod=readonly ./...
 
+      - name: Run core and integration tests with the CLI feature set
+        working-directory: hiddify-core
+        run: |
+          tags=$(make -s NAIVE=0 print-CLI_TAGS)
+          go test -mod=readonly -count=1 -timeout=5m -tags "$tags" -ldflags=-checklinkname=0 ./...
+
   flutter:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           lfs: true
           submodules: false
