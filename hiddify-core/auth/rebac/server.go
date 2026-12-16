@@ -16,7 +16,9 @@ import (
 
 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
 	"github.com/coreos/go-oidc/v3/oidc"
+	"github.com/hiddify/hiddify-core/ai/router"
 	"github.com/hiddify/hiddify-core/auth/rebac/contract"
+	"github.com/hiddify/hiddify-core/telemetry/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
@@ -27,13 +29,15 @@ import (
 )
 
 type Config struct {
-	Port        uint16       `json:"port"`
-	Tenant      string       `json:"tenant_id"`
-	Local       *LocalConfig `json:"local"`
-	R22         *R22Config   `json:"r22"`
-	EventsURL   string       `json:"events_url"`
-	EventsToken string       `json:"events_token"`
-	TracesURL   string       `json:"traces_url"`
+	R07         *otel.Config   `json:"r07,omitempty"`
+	R38         *router.Config `json:"r38,omitempty"`
+	Port        uint16         `json:"port"`
+	Tenant      string         `json:"tenant_id"`
+	Local       *LocalConfig   `json:"local"`
+	R22         *R22Config     `json:"r22"`
+	EventsURL   string         `json:"events_url"`
+	EventsToken string         `json:"events_token"`
+	TracesURL   string         `json:"traces_url"`
 }
 
 type LocalConfig struct {
@@ -60,7 +64,7 @@ func secureURL(s string) bool {
 }
 
 func (c Config) valid() bool {
-	if c.Port == 0 || !objectID.MatchString(c.Tenant) || (c.Local == nil) == (c.R22 == nil) ||
+	if (c.R07 != nil && !c.R07.Valid()) || (c.R38 != nil && !c.R38.Valid()) || c.Port == 0 || !objectID.MatchString(c.Tenant) || (c.Local == nil) == (c.R22 == nil) ||
 		(c.EventsURL != "") != (c.EventsToken != "") || (c.EventsURL != "" && !secureURL(c.EventsURL)) ||
 		(c.TracesURL != "" && !secureURL(c.TracesURL)) {
 		return false
@@ -117,11 +121,29 @@ func (a *adapter) connect(ctx context.Context, h *http.Client) (*grpc.ClientConn
 func traceHandler(provider *sdktrace.TracerProvider, next http.Handler) http.Handler {
 	tracer := provider.Tracer("vipro-vpn/auth/rebac")
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		ctx, span := tracer.Start(r.Context(), "vipro.rebac.check")
+		name := "vipro.rebac.check"
+		if r.URL.Path == router.Path {
+			name = router.Event
+		}
+		ctx, span := tracer.Start(r.Context(), name)
 		defer span.End()
 		next.ServeHTTP(w, r.WithContext(ctx))
 		span.SetAttributes(attribute.Bool("vipro.ticket_consume", r.URL.Path == contract.Path+"/consume"))
 	})
+}
+
+// An inference can incur cost. Require the same fresh manage permission as
+// an active operation, without minting a service-check ticket.
+func (a *adapter) authorizeImportTip(r *http.Request, tenant string) (int, string) {
+	var d decision
+	status := a.authorize(r.Context(), request{Tenant: tenant, Action: "explain_import"}, bearer(r), &d)
+	return status, d.Code
+}
+
+func (a *adapter) authorizeTelemetry(r *http.Request, tenant string) (int, string) {
+	var d decision
+	status := a.authorize(r.Context(), request{Tenant: tenant, Action: "report_telemetry"}, bearer(r), &d)
+	return status, d.Code
 }
 
 // Serve runs one enrollment in a private, operator-controlled directory.
@@ -160,6 +182,42 @@ func Serve(ctx context.Context, dir string) error {
 	defer j.db.Close()
 	a.record = j.record
 	var handler http.Handler = a
+	var meter *otel.Hook
+	if c.R07 != nil {
+		// Isolate telemetry bursts from the service-check rate limit.
+		gate := newAdapter(c)
+		gate.verifier, gate.client, gate.healthy = a.verifier, a.client, a.healthy
+		meter = otel.New(*c.R07, j.db, h, gate.authorizeTelemetry)
+		stop := meter.Start(ctx)
+		defer stop()
+	}
+	if c.R38 != nil {
+		record, stop := router.TraceSink(j.db, func(t router.Trace) {
+			if meter != nil && t.Meter {
+				meter.RecordAI(t.Code != "OK" || t.Route == "byok", t.DurationUS, t.Tokens)
+			}
+		})
+		defer stop()
+		authorizeTip := func(r *http.Request, tenant string) (int, string) {
+			flags := r.Header.Values("X-Vipro-Telemetry")
+			if len(flags) > 1 {
+				return http.StatusBadRequest, "INVALID_REQUEST"
+			}
+			status, code := a.authorizeImportTip(r, tenant)
+			if status == http.StatusOK && meter != nil && len(flags) == 1 && flags[0] == "1" && !meter.ReserveAI() {
+				return http.StatusServiceUnavailable, "OWN14_PROVIDER_UNAVAILABLE"
+			}
+			return status, code
+		}
+		tips := router.New(*c.R38, h, authorizeTip, record)
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == router.Path {
+				tips.ServeHTTP(w, r)
+				return
+			}
+			a.ServeHTTP(w, r)
+		})
+	}
 	if c.TracesURL != "" {
 		exporter, err := otlptracehttp.New(ctx, otlptracehttp.WithEndpointURL(c.TracesURL), otlptracehttp.WithHTTPClient(h))
 		if err != nil {
@@ -167,7 +225,17 @@ func Serve(ctx context.Context, dir string) error {
 		}
 		provider := sdktrace.NewTracerProvider(sdktrace.WithBatcher(exporter, sdktrace.WithMaxQueueSize(1000)))
 		defer provider.Shutdown(context.Background())
-		handler = traceHandler(provider, a)
+		handler = traceHandler(provider, handler)
+	}
+	if meter != nil {
+		next := handler
+		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == otel.Path {
+				meter.ServeHTTP(w, r)
+				return
+			}
+			next.ServeHTTP(w, r)
+		})
 	}
 	ln, err := net.Listen("tcp4", net.JoinHostPort("127.0.0.1", strconv.Itoa(int(c.Port))))
 	if err != nil {

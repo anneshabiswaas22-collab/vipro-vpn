@@ -5,6 +5,8 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:grpc/grpc.dart';
+import 'package:hiddify/core/analytics/usage_meter.dart';
+import 'package:hiddify/core/analytics/usage_meter_provider.dart';
 import 'package:hiddify/core/auth/tenant_access.dart';
 import 'package:hiddify/core/directories/directories_provider.dart';
 import 'package:hiddify/core/logger/core_logger.dart';
@@ -274,6 +276,7 @@ class HiddifyCoreService with InfraLogger {
       if (_stopRequests.value != stops) return right(unit);
       try {
         final outcome = await _startAndWait(
+          UsageOperation.start,
           stops,
           () => core.bgClient.start(
             StartRequest(configPath: path, configName: name, disableMemoryLimit: disableMemoryLimit),
@@ -294,11 +297,31 @@ class HiddifyCoreService with InfraLogger {
     });
   }
 
+  Future<CoreStatus> _startAndWait(
+    UsageOperation operation,
+    int stops,
+    Future<CoreInfoResponse> Function() send,
+  ) async {
+    final finish = ref.read(usageMeterProvider)?.begin(operation);
+    var result = UsageOutcome.error;
+    try {
+      final status = await _awaitCoreStatus(stops, send);
+      result = switch (status) {
+        CoreStopped(alert: null) => UsageOutcome.cancelled,
+        CoreStopped() || CoreNoAvailableProxies() => UsageOutcome.error,
+        _ => UsageOutcome.ok,
+      };
+      return status;
+    } finally {
+      finish?.call(result);
+    }
+  }
+
   /// Sends a start or restart and returns how it ended. The core answers at once and reports the
   /// outcome only on the status stream: STARTING, then STARTED or STOPPED. A restart stops first,
   /// so a STOPPED before STARTING is not the outcome. A stop the app sends after [stops] ends the
   /// wait as stopped: the core then drops the start, possibly without reporting STARTING.
-  Future<CoreStatus> _startAndWait(int stops, Future<CoreInfoResponse> Function() send) async {
+  Future<CoreStatus> _awaitCoreStatus(int stops, Future<CoreInfoResponse> Function() send) async {
     final outcome = Completer<CoreStatus>();
     void complete(CoreStatus status) {
       if (!outcome.isCompleted) outcome.complete(status);
@@ -477,6 +500,7 @@ class HiddifyCoreService with InfraLogger {
       // if (!await core.restart(path, name)) {
       try {
         final outcome = await _startAndWait(
+          UsageOperation.restart,
           _stopRequests.value,
           () => core.bgClient.restart(
             StartRequest(configPath: path, configName: name, disableMemoryLimit: disableMemoryLimit, delayStart: true),

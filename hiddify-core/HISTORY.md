@@ -9,6 +9,9 @@ New
 ~~~
 - Managed desktops can [check tenant access](docs/tenant-access.md)
   before showing connection health or running a service check. [Vipro VPN]
+- Enrolled desktop users can request a [private import tip](docs/import-tips.md)
+  before confirming a profile link. The AI receives only three categories
+  describing the link. [Vipro VPN]
 - The optional local mesh compiler validates VLESS and WireGuard profile
   chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
@@ -18,6 +21,9 @@ New
   network. It outlives a crash of the service and goes when the user stops
   the VPN or turns the kill switch off; `admin_bgservice killswitch release`
   removes it by hand. [hiddify]
+- The optional `connection-sync` command shares connection status with
+  authorized local clients. Clients can take a snapshot or resume a live
+  stream after a disconnect. See [the setup guide](docs/connection-sync.md).
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]

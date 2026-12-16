@@ -179,9 +179,16 @@ class DialogNotifier extends _$DialogNotifier {
     required String message,
     IconData? icon,
     String? positiveBtnTxt,
+    Widget? details,
   }) async {
     return await _show<bool>(
-          ConfirmationDialog(title: title, message: message, icon: icon, positiveBtnTxt: positiveBtnTxt),
+          ConfirmationDialog(
+            title: title,
+            message: message,
+            icon: icon,
+            positiveBtnTxt: positiveBtnTxt,
+            details: details,
+          ),
         ) ??
         false;
   }

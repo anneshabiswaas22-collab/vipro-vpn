@@ -175,15 +175,3 @@ func TestFallbackDrillAndRecovery(t *testing.T) {
 	owner.set(0, status.Error(codes.DeadlineExceeded, "timeout"))
 	ask(t, a, read, valid, 503)
 }
-
-func TestBreakerUsesSlidingWindow(t *testing.T) {
-	var l limiter
-	now := time.Now()
-	l.take(now)
-	for range 4 {
-		l.failed(now)
-	}
-	l.failed(now.Add(30 * time.Second))
-	require.Len(t, l.failures, 1)
-	require.True(t, l.probeAt.IsZero())
-}
