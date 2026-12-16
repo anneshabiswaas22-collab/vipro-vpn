@@ -24,6 +24,7 @@ import (
 	"github.com/sagernet/sing-box/experimental/libbox"
 	"github.com/sagernet/sing-box/option"
 
+	"github.com/hiddify/hiddify-core/core/fleet/policy"
 	"github.com/hiddify/hiddify-core/v2/config"
 	hcommon "github.com/hiddify/hiddify-core/v2/hcommon"
 	"github.com/hiddify/hiddify-core/v2/hcore"
@@ -43,6 +44,7 @@ type hiddifyAdminBG struct {
 	running atomic.Bool
 	// killSwitch keeps the kill switch's firewall rule (see kill_switch.go); nil in tests
 	killSwitch *killSwitchGuard
+	managed    *policy.Policy // set only at service startup, before serving RPCs
 }
 
 // setRunning records whether an engine runs; mutex is held.
@@ -64,6 +66,9 @@ func (s *hiddifyAdminBG) Start(ctx context.Context, in *AdminBgStartRequest) (re
 			return s.withKillSwitch(&AdminBgResponse{Message: err.Error()}), err
 		}
 		return s.withKillSwitch(&AdminBgResponse{Message: "OK"}), nil
+	}
+	if s.managed != nil {
+		return nil, fmt.Errorf("fleet requires a full VPN configuration")
 	}
 	return s.startBridge(in)
 }
@@ -141,7 +146,9 @@ func (s *hiddifyAdminBG) startFullCore(in *AdminBgStartRequest) error {
 		return err
 	}
 	// before the engine opens its first connection, and kept if it fails to start
-	s.killSwitch.apply(options.SettingsJSON)
+	if err := s.guardStart(options); err != nil {
+		return err
+	}
 	if err := adminbg.Apply(options, nil); err != nil {
 		return err
 	}
@@ -194,8 +201,9 @@ func (s *hiddifyAdminBG) Reload(ctx context.Context, in *AdminBgStartRequest) (r
 	options, err := fullCoreOptions(in)
 	if err == nil {
 		// the kill switch turned on or off with the other settings
-		s.killSwitch.apply(options.SettingsJSON)
-		err = adminbg.Reload(options, nil)
+		if err = s.guardStart(options); err == nil {
+			err = adminbg.Reload(options, nil)
+		}
 	}
 	if err != nil {
 		return &AdminBgResponse{Message: err.Error()}, err
@@ -386,7 +394,7 @@ func (s *hiddifyAdminBG) Stop(ctx context.Context, _ *hcommon.Empty) (*AdminBgRe
 	}
 	fullCore := s.fullCore
 	err := s.closeRunning()
-	if fullCore {
+	if fullCore && s.managed == nil {
 		s.killSwitch.userStopped()
 	}
 	if err != nil {
@@ -405,6 +413,11 @@ func (s *hiddifyAdminBG) stopKeepingKillSwitch() error {
 
 // ReleaseKillSwitch removes the kill switch's firewall now. A running engine keeps running.
 func (s *hiddifyAdminBG) ReleaseKillSwitch(ctx context.Context, _ *hcommon.Empty) (*AdminBgResponse, error) {
+	if s.managed != nil {
+		// Return an explicit refusal. The CLI falls back to direct firewall
+		// access when the service cannot be reached.
+		return s.withKillSwitch(&AdminBgResponse{Message: "fleet policy requires the kill switch"}), nil
+	}
 	if err := s.killSwitch.release("asked for"); err != nil {
 		return s.withKillSwitch(&AdminBgResponse{Message: err.Error()}), err
 	}

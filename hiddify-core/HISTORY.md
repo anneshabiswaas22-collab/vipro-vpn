@@ -39,6 +39,9 @@ New
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
+- The optional [fleet controller](docs/fleet-mdm.md) signs per-device VPN
+  and router policies. Enrolled services keep the firewall on after a stop
+  and refuse to start the tunnel without it. [Vipro VPN]
 
 Fix
 ~~~
