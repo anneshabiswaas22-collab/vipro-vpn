@@ -130,7 +130,13 @@ func TestReserveCoreSlotAndInvalidateOnRestart(t *testing.T) {
 	require.NoError(t, s.Close())
 	s = openTest(t, dir)
 	got := snapshot(t, s, "red")
-	require.Equal(t, uint64(maxGroups+2), got.Revision)
+	require.Equal(t, uint64(2*maxGroups+2), got.Revision)
+	for _, e := range got.Groups[:maxGroups] {
+		require.Equal(t, Unavailable, e.State)
+		require.True(t, e.DegradedFallbackUsed)
+		require.False(t, e.Available)
+		require.Equal(t, uint64(1), e.Clock)
+	}
 	require.Equal(t, Entry{Group: localCore, Source: localCore, Clock: 2, State: Unavailable, DegradedFallbackUsed: true}, got.Groups[maxGroups])
 	_, err = s.Apply(t.Context(), "red", "sender", "full", update(2, "STARTED"))
 	require.ErrorIs(t, err, ErrBusy)
@@ -185,4 +191,29 @@ func TestCorruptCheckpointsFailClosed(t *testing.T) {
 		require.ErrorIs(t, err, ErrUnavailable)
 	}
 	require.Equal(t, initial("ok"), snapshot(t, s, "ok"))
+}
+
+func TestRestartRequiresFreshReport(t *testing.T) {
+	dir := t.TempDir()
+	s := openTest(t, dir)
+	first, err := s.Apply(t.Context(), "red", "desktop", "first", update(1, "STARTED"))
+	require.NoError(t, err)
+	require.NoError(t, s.Close())
+	s = openTest(t, dir)
+	stale := snapshot(t, s, "red")
+	require.Equal(t, first.Revision+1, stale.Revision)
+	require.Equal(t, Unavailable, stale.Groups[0].State)
+	require.False(t, stale.Groups[0].Available)
+	replay, err := s.Apply(t.Context(), "red", "desktop", "first", update(1, "STARTED"))
+	require.NoError(t, err)
+	require.Equal(t, first, replay)
+	delayed, err := s.Apply(t.Context(), "red", "desktop", "late", update(1, "STARTED"))
+	require.NoError(t, err)
+	require.Equal(t, "superseded", delayed.Status)
+	require.NoError(t, s.Close())
+	s = openTest(t, dir)
+	require.Equal(t, stale, snapshot(t, s, "red"))
+	_, err = s.Apply(t.Context(), "red", "desktop", "fresh", update(2, "STARTED"))
+	require.NoError(t, err)
+	require.True(t, snapshot(t, s, "red").Groups[0].Available)
 }

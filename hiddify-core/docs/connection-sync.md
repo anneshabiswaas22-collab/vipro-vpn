@@ -87,7 +87,10 @@ omit `Origin`. Tenant and reporter identity come solely from the credential.
   lexicographically larger source wins.
   `STARTED`, `HOT_RELOADING`, `STARTING`, `WAITING`, `STOPPING`, `STOPPED`,
   `NO_AVAILABLE_PROXIES`, `UNAVAILABLE`. Only `STARTED` sets `available`.
-  The last two set `degraded_fallback_used` and mark the group unavailable.
+  A restarted service marks previously available reporters UNAVAILABLE at
+  their last clock. Replayed receipts remain valid but cannot restore stale
+  availability. Send a new key with a greater clock to resume reporting.
+  The last two states in the ordering above set `degraded_fallback_used` and mark the group unavailable.
 - A successful POST returns HTTP 200 with an `id`, `status`, `revision`,
   `state_digest` and `audit_checksum`. Only `applied` advances the revision.
   `unchanged` and `superseded` acknowledge identical and stale reports.

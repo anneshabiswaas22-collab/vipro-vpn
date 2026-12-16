@@ -7,6 +7,8 @@ Changelog
 
 New
 ~~~
+- The optional local mesh compiler validates VLESS and WireGuard profile
+  chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
@@ -14,6 +16,9 @@ New
   network. It outlives a crash of the service and goes when the user stops
   the VPN or turns the kill switch off; `admin_bgservice killswitch release`
   removes it by hand. [hiddify]
+- The optional `connection-sync` command shares connection status with
+  authorized local clients. Clients can take a snapshot or resume a live
+  stream after a disconnect. See [the setup guide](docs/connection-sync.md).
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
@@ -31,9 +36,6 @@ New
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
-- The optional `connection-sync` command shares connection status with
-  authorized local clients. Clients can take a snapshot or resume a live
-  stream after a disconnect. See [the setup guide](docs/connection-sync.md).
 
 Fix
 ~~~

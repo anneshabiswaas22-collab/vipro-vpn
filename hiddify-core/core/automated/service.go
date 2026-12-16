@@ -134,6 +134,33 @@ func (s *Service) load(tenant string) (*room, error) {
 			return nil, err
 		}
 	}
+	// A reporter may have disappeared during the outage. Invalidate only
+	// positive reports, using the failure tie-break at the same clock. A
+	// replay cannot revive a group, and the writer's next tick can.
+	// The room isn't visible yet. Commit the whole recovery in one batch.
+	changed := false
+	for _, prior := range r.current.Groups {
+		if !prior.Available || prior.Group == localCore {
+			continue
+		}
+		e, err := (Update{Version, prior.Group, prior.Clock, Unavailable}).entry(prior.Source)
+		if err != nil {
+			return nil, ErrUnavailable
+		}
+		next, status, err := r.current.merge(e)
+		if err != nil || status != "applied" {
+			return nil, ErrUnavailable
+		}
+		r.checkpoint = r.advance(next, e)
+		r.current = next
+		changed = true
+	}
+	if changed {
+		var batch leveldb.Batch
+		if put(&batch, "state/"+tenant, r.checkpoint) != nil || s.db.Write(&batch, &opt.WriteOptions{Sync: true}) != nil {
+			return nil, ErrUnavailable
+		}
+	}
 	s.rooms[tenant] = r
 	return r, nil
 }
@@ -245,14 +272,20 @@ func (s *Service) observe(tenant string, r *room, state string) error {
 	return s.commit(tenant, r, new(leveldb.Batch), next, e)
 }
 
+func (r *room) advance(next Snapshot, e Entry) checkpoint {
+	cp := r.checkpoint
+	if len(cp.Tail) == maxTail {
+		cp = checkpoint{Base: r.current}
+	}
+	cp.Tail = append(cp.Tail, Change{Head: next.Head, Previous: r.current.AuditChecksum, Entry: e})
+	return cp
+}
+
 func (s *Service) commit(tenant string, r *room, batch *leveldb.Batch, next Snapshot, e Entry) error {
 	changed := next.Revision != r.current.Revision
 	cp := r.checkpoint
 	if changed {
-		if len(cp.Tail) == maxTail {
-			cp = checkpoint{Base: r.current}
-		}
-		cp.Tail = append(cp.Tail, Change{Head: next.Head, Previous: r.current.AuditChecksum, Entry: e})
+		cp = r.advance(next, e)
 		if err := put(batch, "state/"+tenant, cp); err != nil {
 			return err
 		}
