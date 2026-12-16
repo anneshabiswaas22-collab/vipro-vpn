@@ -7,6 +7,13 @@ Changelog
 
 New
 ~~~
+- Managed desktops can [check tenant access](docs/tenant-access.md)
+  before showing connection health or running a service check. [Vipro VPN]
+- Enrolled desktop users can request a [private import tip](docs/import-tips.md)
+  before confirming a profile link. The AI receives only three categories
+  describing the link. [Vipro VPN]
+- The optional local mesh compiler validates VLESS and WireGuard profile
+  chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
@@ -17,13 +24,6 @@ New
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
-- Managed desktops can [check tenant access](docs/tenant-access.md)
-  before showing connection health or running a service check. [Vipro VPN]
-- Enrolled desktop users can request a [private import tip](docs/import-tips.md)
-  before confirming a profile link. The AI receives only three categories
-  describing the link. [Vipro VPN]
-- Enrolled desktop users can opt into [usage sharing](docs/telemetry.md)
-  for connection and import timings, errors, data totals and AI tip usage. [Vipro VPN]
 - Add the MasterDNS outbound (MasterDnsVPN over public resolvers), with
   masterdns:// links, and read SlipNet slipnet:// DNS tunnel profiles
   (DNSTT, NoizDNS, VayDNS, with SSH) as dnstt outbounds. [hiddify]

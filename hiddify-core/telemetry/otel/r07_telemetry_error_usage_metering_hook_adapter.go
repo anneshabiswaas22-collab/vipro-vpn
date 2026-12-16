@@ -63,6 +63,7 @@ type Hook struct {
 	wait      func(context.Context, int) error
 	circuit   provider.Circuit
 	offline   atomic.Bool
+	reserved  uint64 // guarded by the single database writer
 }
 
 func New(c Config, db *bolt.DB, client *http.Client, authorize Authorize) *Hook {

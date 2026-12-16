@@ -220,3 +220,26 @@ func TestBatchIsAtomicAndTenantBound(t *testing.T) {
 	require.EqualValues(t, 32, depth(t, h, outbox))
 	require.Equal(t, window{Count: 32, Sampled: 32, Errors: 1, DurationUS: 1344}, totals(t, h)["core.start"])
 }
+
+func TestReservedCostAnomalySurvivesPressure(t *testing.T) {
+	h := fixture(t)
+	h.config.PricePerThousand = 1000
+	h.config.CostThreshold = 1
+	for range capacity - 1 {
+		require.True(t, h.ReserveAI())
+	}
+	require.True(t, h.ReserveAI())
+	require.False(t, h.ReserveAI())
+	errorEvent := strings.Replace(valid, "ok", "error", 1)
+	require.True(t, submit(t, h, errorEvent, 503).Retryable)
+	h.RecordAI(true, 1000, 80)
+	require.EqualValues(t, 1, depth(t, h, outbox))
+	require.EqualValues(t, 1, totals(t, h)["ai.import_tip"].CostAnomalies)
+	require.EqualValues(t, 1, totals(t, h)["ai.import_tip"].Sampled)
+	require.False(t, h.ReserveAI())
+	h.RecordAI(false, 1, 0)
+	// Ordinary successful usage can be evicted, unlike the first anomaly.
+	require.True(t, submit(t, h, errorEvent, 202).Sampled)
+	require.True(t, submit(t, h, errorEvent, 503).Retryable)
+	require.EqualValues(t, 2, depth(t, h, outbox))
+}

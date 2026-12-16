@@ -72,6 +72,29 @@ func (h *Hook) checkDestination(tx *bolt.Tx, queue *bolt.Bucket) error {
 	return nil
 }
 
+// ReserveAI applies backpressure before a metered inference can incur
+// costs. Reserve one possible priority event through completion. The
+// database writer serializes this counter with ordinary batch admission.
+// Reservations are process-local, as are the in-flight requests.
+func (h *Hook) ReserveAI() bool {
+	return h.db.Update(func(tx *bolt.Tx) error {
+		var depth uint64
+		if !h.config.LocalOnly {
+			if q := tx.Bucket(outbox); q != nil && q.Sequence() != 0 {
+				if err := h.checkDestination(tx, q); err != nil {
+					return err
+				}
+				depth = q.Sequence()
+			}
+		}
+		if depth+h.reserved >= capacity {
+			return errFull
+		}
+		h.reserved++
+		return nil
+	}) == nil
+}
+
 // The response acknowledges the entire batch atomically. A retry after
 // rejection cannot double-count the earlier items in the same submission.
 func (h *Hook) record(events ...observation) (bool, error) {
@@ -82,6 +105,13 @@ func (h *Hook) record(events ...observation) (bool, error) {
 	}
 	allSampled := true
 	err := h.db.Update(func(tx *bolt.Tx) error {
+		if len(events) == 1 && events[0].Operation == "ai.import_tip" && h.reserved > 0 {
+			h.reserved--
+		}
+		limit := uint64(capacity)
+		if !h.config.LocalOnly {
+			limit -= h.reserved
+		}
 		queue, err := tx.CreateBucketIfNotExists(name)
 		if err != nil {
 			return err
@@ -98,7 +128,7 @@ func (h *Hook) record(events ...observation) (bool, error) {
 			o.CostAnomaly = h.config.CostThreshold > 0 && o.Cost >= h.config.CostThreshold
 			sampled := false
 			if choose(o, queue.Sequence()) {
-				sampled, err = enqueue(queue, o, h.config.LocalOnly)
+				sampled, err = enqueue(queue, o, h.config.LocalOnly, limit)
 				// AI usage has already been incurred. Retain its totals even when
 				// every pending slot holds a priority span.
 				if err != nil && !(errors.Is(err, errFull) && o.Operation == "ai.import_tip") {
@@ -117,9 +147,9 @@ func (h *Hook) record(events ...observation) (bool, error) {
 
 // Sequence is the current depth, changed in the same transaction as the
 // bytes. Priority keys sort first and are exported before ordinary spans.
-func enqueue(q *bolt.Bucket, o observation, localOnly bool) (bool, error) {
+func enqueue(q *bolt.Bucket, o observation, localOnly bool, limit uint64) (bool, error) {
 	size := q.Sequence()
-	if size >= capacity {
+	if size >= limit {
 		victim, _ := q.Cursor().Seek([]byte{1})
 		if victim == nil {
 			if !o.priority() {

@@ -198,7 +198,18 @@ func Serve(ctx context.Context, dir string) error {
 			}
 		})
 		defer stop()
-		tips := router.New(*c.R38, h, a.authorizeImportTip, record)
+		authorizeTip := func(r *http.Request, tenant string) (int, string) {
+			flags := r.Header.Values("X-Vipro-Telemetry")
+			if len(flags) > 1 {
+				return http.StatusBadRequest, "INVALID_REQUEST"
+			}
+			status, code := a.authorizeImportTip(r, tenant)
+			if status == http.StatusOK && meter != nil && len(flags) == 1 && flags[0] == "1" && !meter.ReserveAI() {
+				return http.StatusServiceUnavailable, "OWN14_PROVIDER_UNAVAILABLE"
+			}
+			return status, code
+		}
+		tips := router.New(*c.R38, h, authorizeTip, record)
 		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path == router.Path {
 				tips.ServeHTTP(w, r)

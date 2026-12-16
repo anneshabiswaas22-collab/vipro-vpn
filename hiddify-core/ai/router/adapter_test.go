@@ -132,6 +132,10 @@ func TestRejectOutboundDataAndTenantOverride(t *testing.T) {
 func TestNoSecondaryDispatchAfterPolicyOrSchemaRejection(t *testing.T) {
 	for _, bad := range []string{
 		validReply + "{}", strings.Repeat("x", 17000),
+		strings.Replace(validReply, `"role":"assistant"`, `"role":"user","role":"assistant"`, 1),
+		strings.Replace(validReply, `"finish_reason"`, `"FINISH_REASON"`, 1),
+		strings.Replace(validReply, `"choices"`, `"choices":[],"choices"`, 1),
+		strings.Replace(validReply, `"total_tokens":80`, `"total_tokens":10,"total_tokens":80`, 1),
 		strings.Replace(validReply, "chat.completion", "chat.completion.chunk", 1),
 		strings.Replace(validReply, "keep_private", "https://unsafe.example", 1),
 		strings.Replace(validReply, "keep_private", "unencrypted", 1),

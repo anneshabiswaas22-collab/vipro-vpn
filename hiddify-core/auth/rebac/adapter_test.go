@@ -181,3 +181,20 @@ func BenchmarkLocalCheck(b *testing.B) {
 		}
 	}
 }
+
+func TestAmbiguousTicketBindingIsDenied(t *testing.T) {
+	for _, name := range []string{"X-Vipro-Tenant", "X-Vipro-Tag-SHA256"} {
+		c, token := local("operator")
+		a := newAdapter(c)
+		key := ask(t, a, query(contract.Run), token, 200).Ticket
+		req := httptest.NewRequest(http.MethodPost, contract.Path+"/consume", nil)
+		req.Header.Set("Authorization", "Bearer "+key)
+		req.Header.Set("X-Vipro-Tenant", "acme")
+		req.Header.Set("X-Vipro-Tag-SHA256", hash("proxy"))
+		req.Header.Add(name, "other")
+		w := httptest.NewRecorder()
+		a.ServeHTTP(w, req)
+		require.Equal(t, http.StatusForbidden, w.Code)
+		require.Equal(t, http.StatusForbidden, consume(a, key, "acme", "proxy"))
+	}
+}

@@ -33,15 +33,23 @@ func TraceSink(db *bolt.DB, observers ...func(Trace)) (record func(Trace), stop 
 		}
 	}
 	queue := make(chan Trace, traceLimit)
+	// A noisy stream of unmetered requests must never displace a reserved
+	// observation. Each admitted inference holds its slot until persistence.
+	metered := make(chan Trace, traceLimit)
 	done := make(chan struct{})
 	stopped := make(chan struct{})
 	go func() {
 		defer close(stopped)
 		for {
 			select {
+			case item := <-metered:
+				persist(item)
 			case item := <-queue:
 				persist(item)
 			case <-done:
+				for len(metered) > 0 {
+					persist(<-metered)
+				}
 				for len(queue) > 0 {
 					persist(<-queue)
 				}
@@ -50,8 +58,12 @@ func TraceSink(db *bolt.DB, observers ...func(Trace)) (record func(Trace), stop 
 		}
 	}()
 	return func(t Trace) {
+		dst := queue
+		if t.Meter {
+			dst = metered
+		}
 		select {
-		case queue <- t:
+		case dst <- t:
 		default:
 		}
 	}, func() { close(done); <-stopped }
