@@ -21,6 +21,7 @@ import (
 
 	"github.com/hiddify/hiddify-core/ai/router"
 	"github.com/hiddify/hiddify-core/auth/rebac/contract"
+	"github.com/hiddify/hiddify-core/telemetry/otel"
 	"github.com/stretchr/testify/require"
 	bolt "go.etcd.io/bbolt"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
@@ -76,6 +77,7 @@ func TestDesktopHTTPSToCore(t *testing.T) {
 	require.NoError(t, os.Chmod(dir, 0700))
 	config, token := local("operator")
 	config.R38 = &router.Config{OfflineOnly: true}
+	config.R07 = &otel.Config{LocalOnly: true}
 	// Use the standard library's ephemeral loopback test certificate.
 	fixture := httptest.NewTLSServer(http.NotFoundHandler())
 	pair := fixture.TLS.Certificates[0]
@@ -127,6 +129,7 @@ func TestDesktopHTTPSToCore(t *testing.T) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+addr+router.Path, strings.NewReader(body))
 	require.NoError(t, err)
 	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("X-Vipro-Telemetry", "1")
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := h.Do(req)
 	require.NoError(t, err)
@@ -135,6 +138,23 @@ func TestDesktopHTTPSToCore(t *testing.T) {
 	resp.Body.Close()
 	require.Equal(t, "local", advice.Route)
 	require.Equal(t, "unencrypted", advice.Tip)
+
+	usage := `{"version":"contracts.telemetry.otel.v1","tenant_id":"acme","operation":"core.start","outcome":"ok","duration_us":"42"}`
+	req, err = http.NewRequestWithContext(ctx, http.MethodPost, "https://"+addr+otel.Path, strings.NewReader(usage))
+	require.NoError(t, err)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err = h.Do(req)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusAccepted, resp.StatusCode)
+	var recorded struct {
+		Code    string
+		Sampled bool
+	}
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&recorded))
+	resp.Body.Close()
+	require.Equal(t, "LOCAL_ONLY", recorded.Code)
+	require.True(t, recorded.Sampled)
 
 	issue := func() context.Context {
 		data, _ := json.Marshal(query(contract.Run))
@@ -159,6 +179,16 @@ func TestDesktopHTTPSToCore(t *testing.T) {
 	require.False(t, contract.AllowServiceCheck(issue(), "proxy"))
 	cancel()
 	require.NoError(t, <-done)
+	db, err := bolt.Open(filepath.Join(dir, "incidents.db"), 0600, &bolt.Options{ReadOnly: true, Timeout: time.Second})
+	require.NoError(t, err)
+	defer db.Close()
+	require.NoError(t, db.View(func(tx *bolt.Tx) error {
+		// The authorized AI request and the start must survive a clean stop.
+		b := tx.Bucket([]byte("vipro_vpn_telemetry_slo_windows_f11"))
+		require.NotNil(t, b)
+		require.Equal(t, 2, b.Stats().KeyN)
+		return nil
+	}))
 	require.False(t, contract.AllowServiceCheck(metadata.NewIncomingContext(t.Context(), metadata.Pairs(contract.TicketHeader, "expired")), "proxy"))
 }
 

@@ -1,4 +1,5 @@
 import 'package:hiddify/core/ai/import_tip.dart';
+import 'package:hiddify/core/analytics/usage_meter_provider.dart';
 import 'package:hiddify/core/auth/tenant_access.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -31,7 +32,7 @@ class _ImportTipPanelState extends ConsumerState<ImportTipPanel> {
             icon: const Icon(Icons.privacy_tip_outlined),
             label: Text(t.ask),
             onPressed: () => setState(() {
-              _request ??= tenantAccess.importTip(widget.signals);
+              _request ??= tenantAccess.importTip(widget.signals, meter: ref.read(usageMeterProvider) != null);
             }),
           ),
         ],

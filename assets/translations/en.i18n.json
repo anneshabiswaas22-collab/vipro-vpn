@@ -690,6 +690,8 @@
           "light": "Light mode",
           "black": "Black mode"
         },
+        "usageTelemetry": "Share usage with your organization",
+        "usageTelemetryMsg": "Send connection and import timings, error counts, data totals and AI tip token usage to your organization’s monitoring service. Profile names, URLs and traffic content stay private.",
         "enableAnalytics": "Turn on analytics",
         "enableAnalyticsMsg": "Send analytics and crash reports from your device to help improve the app",
         "reduceAnimations": "Reduce animations",

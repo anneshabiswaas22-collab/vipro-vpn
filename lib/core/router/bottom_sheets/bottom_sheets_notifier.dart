@@ -1,9 +1,10 @@
+import 'package:hiddify/core/analytics/usage_meter_provider.dart';
 import 'package:hiddify/core/auth/tenant_access.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/bottom_sheets/widgets/quick_settings_modal.dart';
-import 'package:hiddify/core/router/deep_linking/my_app_links.dart';
+import 'package:hiddify/core/router/deep_linking/url_protocol/api.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/dialog/widgets/import_tip_panel.dart';
 import 'package:hiddify/core/router/go_router/go_router_notifier.dart';
@@ -52,7 +53,7 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
     if (url != null && triggeredByDeepLink) {
       // Preventing Zero-click SSRF
       final t = ref.watch(translationsProvider).requireValue;
-      final preview = previewProfileImport(url);
+      final preview = previewProfileImport(url, meter: ref.read(usageMeterProvider));
       final isConfirmed = await ref
           .read(dialogNotifierProvider.notifier)
           .showConfirmation(

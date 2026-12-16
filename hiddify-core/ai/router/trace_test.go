@@ -63,3 +63,24 @@ func TestFullQueueDoesNotBlockRouting(t *testing.T) {
 		t.Fatal("routing blocked on telemetry")
 	}
 }
+
+func TestMeteredTraceSurvivesRoutineQueuePressure(t *testing.T) {
+	db, err := bolt.Open(filepath.Join(t.TempDir(), "test.db"), 0600, nil)
+	require.NoError(t, err)
+	defer db.Close()
+	var metered []string
+	record, stop := TraceSink(db, func(t Trace) {
+		if t.Meter {
+			metered = append(metered, t.ID)
+		}
+	})
+	tx, err := db.Begin(true)
+	require.NoError(t, err)
+	for range 2 * traceLimit {
+		record(Trace{Code: "OK"})
+	}
+	record(Trace{Code: "OK", Meter: true, ID: "reserved"})
+	require.NoError(t, tx.Rollback())
+	stop()
+	require.Equal(t, []string{"reserved"}, metered)
+}

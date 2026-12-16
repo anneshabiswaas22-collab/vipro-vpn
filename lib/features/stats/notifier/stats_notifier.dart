@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:hiddify/core/analytics/usage_meter_provider.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/stats/data/stats_data_providers.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
@@ -23,6 +24,8 @@ class StatsNotifier extends _$StatsNotifier with AppLogger {
       _resubscribeDelay = _minResubscribeDelay;
       return Stream.value(SystemInfo.create());
     }
+    final meter = ref.watch(usageMeterProvider);
+    if (meter != null) ref.onDispose(meter.endTraffic);
     Timer? resubscribe;
     ref.onDispose(() => resubscribe?.cancel());
     var received = 0;
@@ -33,7 +36,8 @@ class StatsNotifier extends _$StatsNotifier with AppLogger {
         // stream is opened again below
         .where((event) => event.isRight())
         .map((event) => event.getOrElse((_) => SystemInfo.create()))
-        .doOnData((_) {
+        .doOnData((event) {
+          meter?.traffic(event.uplinkTotal.toInt(), event.downlinkTotal.toInt());
           if (++received > 1) _resubscribeDelay = _minResubscribeDelay;
         })
         .doOnDone(() {

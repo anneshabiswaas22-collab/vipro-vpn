@@ -101,6 +101,7 @@ type result struct {
 
 func (a *Adapter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	started := time.Now()
+	var tokens int64
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "no-store")
 	r.Body = http.MaxBytesReader(w, r.Body, 1024)
@@ -113,7 +114,7 @@ func (a *Adapter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			defer cancel()
 			status, out.Code = a.authorize(r.WithContext(ctx), tenant)
 			if status == http.StatusOK {
-				a.route(ctx, s, &out)
+				tokens = a.route(ctx, s, &out)
 			} else {
 				out.Retryable = status == http.StatusTooManyRequests || status == http.StatusServiceUnavailable
 			}
@@ -124,18 +125,22 @@ func (a *Adapter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		attribute.String("vipro.correlation_id", out.ID), attribute.Bool("vipro.degraded", out.Degraded),
 	)
 	if a.record != nil {
-		a.record(Trace{Time: started.UTC(), ID: out.ID, Code: out.Code, Route: out.Route, DurationUS: time.Since(started).Microseconds()})
+		a.record(Trace{
+			Time: started.UTC(), ID: out.ID, Code: out.Code, Route: out.Route,
+			DurationUS: time.Since(started).Microseconds(),
+			Meter:      status == http.StatusOK && r.Header.Get("X-Vipro-Telemetry") == "1", Tokens: tokens,
+		})
 	}
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(out)
 }
 
-func (a *Adapter) route(ctx context.Context, s signals, out *result) {
+func (a *Adapter) route(ctx context.Context, s signals, out *result) int64 {
 	out.Route = "local"
 	out.Tip = s.tips()[0]
 	out.Code = "OK"
 	if a.primary == nil {
-		return
+		return 0
 	}
 	out.Degraded = true
 	out.Code = unavailable
@@ -145,22 +150,23 @@ func (a *Adapter) route(ctx context.Context, s signals, out *result) {
 		service *upstream
 	}{{"r38", a.primary}, {"byok", a.byok}} {
 		if dest.service == nil || ctx.Err() != nil {
-			return
+			return 0
 		}
-		tip, state := dest.service.ask(ctx, s, out.ID)
+		answer, state := dest.service.ask(ctx, s, out.ID)
 		switch state {
 		case accepted:
 			out.Code = "OK"
 			out.Retryable = false
 			out.Degraded = dest.name != "r38"
 			out.Route = dest.name
-			out.Tip = tip
-			return
+			out.Tip = answer.tip
+			return answer.tokens
 		case rejected:
 			// Never send refused or malformed content to a second provider.
 			out.Code = "OWN04_OUTPUT_REJECTED"
 			out.Retryable = false
-			return
+			return 0
 		}
 	}
+	return 0
 }
