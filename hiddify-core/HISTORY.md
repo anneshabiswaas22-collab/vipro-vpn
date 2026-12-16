@@ -21,6 +21,9 @@ New
   network. It outlives a crash of the service and goes when the user stops
   the VPN or turns the kill switch off; `admin_bgservice killswitch release`
   removes it by hand. [hiddify]
+- The optional `connection-sync` command shares connection status with
+  authorized local clients. Clients can take a snapshot or resume a live
+  stream after a disconnect. See [the setup guide](docs/connection-sync.md).
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
