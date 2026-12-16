@@ -25,6 +25,9 @@ New
 - Add the MasterDNS outbound (MasterDnsVPN over public resolvers), with
   masterdns:// links, and read SlipNet slipnet:// DNS tunnel profiles
   (DNSTT, NoizDNS, VayDNS, with SSH) as dnstt outbounds. [hiddify]
+- The optional `tenant-meter` command tracks bandwidth and incident counts
+  per tenant, checks signed limits over gRPC and streams audit events.
+  See [tenant metering](docs/tenant-meter.md).
 - Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
   and masterdns transports with the socks, ssh, shadowsocks and custom
   backends. [hiddify]
