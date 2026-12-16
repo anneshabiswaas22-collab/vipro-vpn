@@ -89,7 +89,8 @@ gated resolver.
 During a reported outage or a missing, malformed or stale heartbeat, scheduled
 changes still apply locally with `degraded_fallback_used` set. Blocked names
 return `REFUSED`, other names return `SERVFAIL` and notifications stay queued
-without consuming attempts. Recovery resumes delivery. Before the first
+without consuming attempts. In-flight resolver requests with pool gating
+recheck the heartbeat every 75 ms and cancel on loss. Recovery resumes delivery. Before the first
 policy or on an upstream error the resolver also returns `SERVFAIL`.
 The resolver accepts RFC 8484 GET and POST requests. It strips EDNS client
 subnet and cookies, validates the matching answer and checks alias targets.

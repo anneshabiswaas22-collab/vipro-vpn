@@ -7,6 +7,8 @@ Changelog
 
 New
 ~~~
+- The optional local mesh compiler validates VLESS and WireGuard profile
+  chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
@@ -26,14 +28,14 @@ New
 - The smart resolver pool is one shared module inside the dnstt and masterdns
   outbounds (smart_pool as true or a settings object); the separate
   smart_dns_pool service is removed. [hiddify]
+- The optional [DNS shield](docs/dns-shield.md) schedules ad and tracker
+  rules for both DNS paths and reports applied changes through signed
+  webhooks. [Vipro VPN]
 - The smart resolver pool relays tunnel queries asynchronously and learns
   each resolver's rate (hmrd_multi_resolver_dns aaf22d9): MasterDNS with
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
-- The optional [DNS shield](docs/dns-shield.md) schedules ad and tracker
-  rules for both DNS paths and reports applied changes through signed
-  webhooks. [Vipro VPN]
 
 Fix
 ~~~

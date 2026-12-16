@@ -2,6 +2,7 @@ package shield
 
 import (
 	"bytes"
+	"context"
 	"encoding/base64"
 	"io"
 	"mime"
@@ -69,7 +70,7 @@ func (s *Service) doh(w http.ResponseWriter, r *http.Request) {
 		// Do not return an answer that raced a policy change or outage.
 		current := t.active.Load()
 		switch {
-		case current.blocks(q.Question[0].Name):
+		case current != nil && current.blocks(q.Question[0].Name):
 			reply.SetRcode(&q, dns.RcodeRefused)
 		case answer == nil || current != p || t.degraded():
 			reply.SetRcode(&q, dns.RcodeServerFailure)
@@ -123,7 +124,30 @@ func (t *tenant) exchange(r *http.Request, q *dns.Msg) *dns.Msg {
 	if err != nil {
 		return nil
 	}
-	req, err := http.NewRequestWithContext(r.Context(), http.MethodPost, t.config.Resolver, bytes.NewReader(body))
+	ctx := r.Context()
+	if t.config.PoolHeartbeat != "" {
+		// Keep the usual resolver deadline when healthy, but cancel connections
+		// and body reads promptly when the pool disappears mid-request.
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithCancel(ctx)
+		defer cancel()
+		go func() {
+			tick := time.NewTicker(75 * time.Millisecond)
+			defer tick.Stop()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-tick.C:
+					if t.degraded() {
+						cancel()
+						return
+					}
+				}
+			}
+		}()
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, t.config.Resolver, bytes.NewReader(body))
 	if err != nil {
 		return nil
 	}

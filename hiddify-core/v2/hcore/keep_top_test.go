@@ -39,11 +39,27 @@ func keepTopCore(t *testing.T, settings string, outbounds ...string) string {
 	return path
 }
 
+// Keep the first round in flight until its assertions have run. Closed
+// ports can reject every connection before StartService returns, and a
+// fixed port can belong to an unrelated service on the runner.
+func pendingPick(t *testing.T, settings string, tags ...string) {
+	t.Helper()
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+	// The kernel queues the local connects but no SOCKS handshake can finish.
+	defer ln.Close()
+	var proxies []string
+	for _, tag := range tags {
+		proxies = append(proxies, socks(tag, ln.Addr().(*net.TCPAddr).Port))
+	}
+	keepTopCore(t, settings, proxies...)
+	require.True(t, monitoring.Get(static.Context()).KeepTopSearching(), "the core must start selecting proxies")
+}
+
 // keep-top answering (-2) is below 0, and the first check took it for "run them all": the core
 // never picked, and the proxies that did not answer kept running.
 func TestKeepTopAnsweringPicks(t *testing.T) {
-	keepTopCore(t, fmt.Sprintf(`"keep-top":%d`, config.KeepTopAnswering), socks("proxy-a", 1080), socks("proxy-b", 1081), socks("proxy-c", 1082))
-	require.True(t, monitoring.Get(static.Context()).KeepTopSearching(), "the core looks for the ones that answer")
+	pendingPick(t, fmt.Sprintf(`"keep-top":%d`, config.KeepTopAnswering), "proxy-a", "proxy-b", "proxy-c")
 	for tag, outbound := range profileProxies() {
 		_, isLazy := outbound.(adapter.LazyOutbound)
 		require.True(t, isLazy, tag)
@@ -52,8 +68,7 @@ func TestKeepTopAnsweringPicks(t *testing.T) {
 
 // keep-top-countries keeps top on whatever the count: with "all", every proxy of those countries.
 func TestKeepTopCountriesPicks(t *testing.T) {
-	keepTopCore(t, `"keep-top":-1,"keep-top-countries":["de"]`, socks("proxy-a", 1080), socks("proxy-b", 1081))
-	require.True(t, monitoring.Get(static.Context()).KeepTopSearching(), "the core looks for the ones of those countries")
+	pendingPick(t, `"keep-top":-1,"keep-top-countries":["de"]`, "proxy-a", "proxy-b")
 }
 
 // keep-top-protocols runs only the proxies of those protocols: the others are not in the config
