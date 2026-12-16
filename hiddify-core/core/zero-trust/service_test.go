@@ -397,14 +397,38 @@ func TestCancelQueuedRequestDoesNotConsumeKey(t *testing.T) {
 		_, err := s.submit(ctx, "alpha", "canceled", servicePolicy(), true)
 		result <- err
 	}()
-	require.Eventually(t, func() bool { s.mu.Lock(); defer s.mu.Unlock(); return s.waiters == 1 }, time.Second, time.Millisecond)
+	require.Eventually(t, func() bool { s.mu.Lock(); defer s.mu.Unlock(); return len(s.waiters) == 1 }, time.Second, time.Millisecond)
 	cancel()
 	require.ErrorIs(t, <-result, context.Canceled)
 	s.mu.Lock()
-	pending := s.waiters
+	pending := len(s.waiters)
 	s.activeRules = 0
 	s.mu.Unlock()
 	require.Zero(t, pending)
 	_, err := s.Get("alpha", digest("alpha", "canceled"))
 	require.ErrorIs(t, err, ErrNotFound)
+}
+
+func TestCachedReplayOwnsPlansAndChecksStorage(t *testing.T) {
+	s := jobService(t, t.TempDir(), func(context.Context, string) bool { return true })
+	req := servicePolicy()
+	first, err := s.Submit(t.Context(), "alpha", "cached", req)
+	require.NoError(t, err)
+	want := history(t, s, "alpha", first.ID)[2]
+	replay, err := s.Submit(t.Context(), "alpha", "cached", req)
+	require.NoError(t, err)
+	replay.Plan.Rules[0].Action = "changed"
+	got, err := s.Get("alpha", first.ID)
+	require.NoError(t, err)
+	require.Equal(t, want, got)
+	got.Plan.Rules[0].CIDR = "changed"
+	require.Equal(t, want, history(t, s, "alpha", first.ID)[2])
+	slot := []byte(digest("alpha", first.ID))
+	data, err := s.db.Get(slot, nil)
+	require.NoError(t, err)
+	damaged := strings.Replace(string(data), want.AuditChecksum, strings.Repeat("0", 64), 1)
+	require.NotEqual(t, string(data), damaged)
+	require.NoError(t, s.db.Put(slot, []byte(damaged), nil))
+	_, err = s.Get("alpha", first.ID)
+	require.ErrorIs(t, err, ErrUnavailable)
 }

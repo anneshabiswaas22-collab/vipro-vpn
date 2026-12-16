@@ -7,6 +7,8 @@ Changelog
 
 New
 ~~~
+- Managed desktops can [check tenant access](docs/tenant-access.md)
+  before showing connection health or running a service check. [Vipro VPN]
 - The optional local mesh compiler validates VLESS and WireGuard profile
   chains and streams job progress. See docs/multi-protocol.md for setup.
 - Add an optional local split-tunnel policy compiler with tenant-scoped
@@ -22,9 +24,15 @@ New
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
+- The optional `regional-health` command turns completed service checks into
+  tenant-scoped reports with redacted evidence, progress updates and signed
+  local callbacks. See [regional health reports](docs/regional-health.md).
 - Add the MasterDNS outbound (MasterDnsVPN over public resolvers), with
   masterdns:// links, and read SlipNet slipnet:// DNS tunnel profiles
   (DNSTT, NoizDNS, VayDNS, with SSH) as dnstt outbounds. [hiddify]
+- The optional `tenant-meter` command tracks bandwidth and incident counts
+  per tenant, checks signed limits over gRPC and streams audit events.
+  See [tenant metering](docs/tenant-meter.md).
 - Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
   and masterdns transports with the socks, ssh, shadowsocks and custom
   backends. [hiddify]
@@ -36,6 +44,9 @@ New
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
+- The optional [fleet controller](docs/fleet-mdm.md) signs per-device VPN
+  and router policies. Enrolled services keep the firewall on after a stop
+  and refuse to start the tunnel without it. [Vipro VPN]
 
 Fix
 ~~~

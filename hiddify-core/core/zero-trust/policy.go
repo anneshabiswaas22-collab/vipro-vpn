@@ -57,14 +57,24 @@ var boundedRules = json.WithUnmarshalers(json.UnmarshalFromFunc(func(d *jsontext
 // DecodeRequest accepts one exact, versioned object. JSON v2 rejects duplicate
 // keys, invalid UTF-8 and case aliases. Never echo untrusted payloads on error.
 func DecodeRequest(r io.Reader) (Request, error) {
+	req, err := decodeObject(r)
+	if err != nil {
+		return Request{}, err
+	}
+	if _, err := validate(req); err != nil {
+		return Request{}, err
+	}
+	return req, nil
+}
+
+// The HTTP trigger passes this object directly to Compile, which performs
+// the same semantic checks before admission without parsing CIDRs twice.
+func decodeObject(r io.Reader) (Request, error) {
 	data, err := io.ReadAll(io.LimitReader(r, MaxRequestBytes+1))
 	var req Request
 	if err != nil || len(data) > MaxRequestBytes ||
 		json.Unmarshal(data, &req, json.RejectUnknownMembers(true), boundedRules) != nil {
 		return Request{}, ErrInvalid
-	}
-	if _, err := validate(req); err != nil {
-		return Request{}, err
 	}
 	return req, nil
 }

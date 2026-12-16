@@ -20,7 +20,7 @@ var (
 const (
 	maxWorkers       = 16
 	maxWaiters       = 5 * maxWorkers
-	admissionTimeout = 350 * time.Millisecond
+	admissionTimeout = 500 * time.Millisecond
 	// Keep large policy batches from consuming the same number of slots as
 	// small ones. At most four full batches can be in flight at once.
 	maxActiveRules = 4 * MaxRules
@@ -50,6 +50,8 @@ type subscribers map[*subscription]struct{}
 // Availability checks run outside the lock and cannot change a completed job.
 type Service struct {
 	db          *leveldb.DB
+	recent      [maxWaiters]cachedCheckpoint
+	nextCache   int
 	available   func(context.Context, string) bool
 	probes      chan struct{}
 	ctx         context.Context
@@ -57,8 +59,7 @@ type Service struct {
 	mu          sync.Mutex
 	active      map[string]subscribers
 	activeRules int
-	waiters     int
-	capacity    chan struct{}
+	waiters     []*admission
 	workers     sync.WaitGroup
 	closeOnce   sync.Once
 	closeErr    error
@@ -77,7 +78,7 @@ func NewService(dir string, available func(context.Context, string) bool) (*Serv
 	ctx, cancel := context.WithCancel(context.Background())
 	return &Service{
 		db: db, available: available, probes: make(chan struct{}, maxWorkers),
-		ctx: ctx, cancel: cancel, capacity: make(chan struct{}), active: make(map[string]subscribers),
+		ctx: ctx, cancel: cancel, active: make(map[string]subscribers),
 	}, nil
 }
 
@@ -106,6 +107,28 @@ func validToken(s string) bool {
 	return true
 }
 
+type admission struct {
+	rules int
+	ready chan struct{}
+}
+
+// Wake only the first waiter whose policy fits. The notification is a
+// hint, not a reservation. Admission always rechecks capacity and the key.
+func (s *Service) wakeNext() {
+	if len(s.active) >= maxWorkers {
+		return
+	}
+	for _, w := range s.waiters {
+		if s.activeRules+w.rules <= maxActiveRules {
+			select {
+			case w.ready <- struct{}{}:
+			default:
+			}
+			return
+		}
+	}
+}
+
 // Submit commits acceptance before returning. A disconnected HTTP client
 // cannot cancel a job already shared with another caller.
 func (s *Service) Submit(ctx context.Context, tenant, key string, req Request) (Job, error) {
@@ -126,6 +149,7 @@ func (s *Service) submit(ctx context.Context, tenant, key string, req Request, w
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	var timer *time.Timer
+	var pending *admission
 	for {
 		if err := ctx.Err(); err != nil {
 			return Job{}, err
@@ -138,7 +162,7 @@ func (s *Service) submit(ctx context.Context, tenant, key string, req Request, w
 			if previous.Input.Digest != plan.Digest {
 				return Job{}, ErrConflict
 			}
-			return previous.last(), nil
+			return previous.last().clone(), nil
 		}
 		if err != ErrNotFound {
 			return Job{}, err
@@ -150,19 +174,22 @@ func (s *Service) submit(ctx context.Context, tenant, key string, req Request, w
 			return Job{}, ErrBusy
 		}
 		if timer == nil {
-			if s.waiters >= maxWaiters {
+			if len(s.waiters) >= maxWaiters {
 				return Job{}, ErrBusy
 			}
-			s.waiters++
+			pending = &admission{rules: len(plan.Rules), ready: make(chan struct{}, 1)}
+			s.waiters = append(s.waiters, pending)
 			timer = time.NewTimer(admissionTimeout)
-			defer func() { timer.Stop(); s.waiters-- }()
+			defer func() {
+				timer.Stop()
+				i := slices.Index(s.waiters, pending)
+				s.waiters = slices.Delete(s.waiters, i, i+1)
+				s.wakeNext()
+			}()
 		}
-		// Capture the notification while holding mu so a completion can't
-		// be lost. Recheck the key after waking in case another request won.
-		capacity := s.capacity
 		s.mu.Unlock()
 		select {
-		case <-capacity:
+		case <-pending.ready:
 		case <-ctx.Done():
 		case <-s.ctx.Done():
 		case <-timer.C:
@@ -173,10 +200,13 @@ func (s *Service) submit(ctx context.Context, tenant, key string, req Request, w
 	}
 	record := &checkpoint{Input: plan}
 	slot := digest(tenant, id)
-	if err := s.advance(slot, id, record, "queued"); err != nil {
+	// No client can subscribe until admission releases the lock. Persist
+	// both transitions in one synchronous write before starting the probe.
+	accepted := record.next(slot, id, "queued")
+	record.Events = append(record.Events, accepted)
+	if err := s.advance(slot, id, record, "running"); err != nil {
 		return Job{}, err
 	}
-	accepted := record.last()
 	s.active[slot] = make(subscribers)
 	s.activeRules += len(plan.Rules)
 	s.workers.Add(1)
@@ -186,16 +216,11 @@ func (s *Service) submit(ctx context.Context, tenant, key string, req Request, w
 
 func (s *Service) run(tenant, slot, id string, record *checkpoint) {
 	defer s.workers.Done()
+	status := s.poolStatus(tenant)
 	s.mu.Lock()
-	err := s.advance(slot, id, record, "running")
-	if err == nil {
-		s.mu.Unlock()
-		status := s.poolStatus(tenant)
-		s.mu.Lock()
-		// A failed write is never broadcast. The last durable checkpoint
-		// can be recovered by the next reader.
-		s.advance(slot, id, record, status)
-	}
+	// A failed write is never broadcast. The last durable checkpoint
+	// can be recovered by the next reader.
+	s.advance(slot, id, record, status)
 	for sub := range s.active[slot] {
 		delete(s.active[slot], sub)
 		sub.stop()
@@ -203,10 +228,7 @@ func (s *Service) run(tenant, slot, id string, record *checkpoint) {
 	}
 	s.activeRules -= len(record.Input.Rules)
 	delete(s.active, slot)
-	if s.waiters > 0 {
-		close(s.capacity)
-		s.capacity = make(chan struct{})
-	}
+	s.wakeNext()
 	s.mu.Unlock()
 }
 
@@ -255,7 +277,7 @@ func (s *Service) Get(tenant, id string) (Job, error) {
 	if err != nil {
 		return Job{}, err
 	}
-	return record.last(), nil
+	return record.last().clone(), nil
 }
 
 // Events replays committed progress and subscribes atomically. A job has

@@ -105,7 +105,7 @@ func (t *transport) submit(w http.ResponseWriter, r *http.Request, tenant string
 		return
 	}
 	body := &io.LimitedReader{R: r.Body, N: MaxRequestBytes + 1}
-	req, err := DecodeRequest(body)
+	req, err := decodeObject(body)
 	if body.N == 0 {
 		reject(w, http.StatusRequestEntityTooLarge, "REQUEST_TOO_LARGE")
 		return

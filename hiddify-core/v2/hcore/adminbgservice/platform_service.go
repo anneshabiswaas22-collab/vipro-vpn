@@ -48,7 +48,9 @@ func (m *hiddifyNext) StartAdminBgGrpcServer(listenAddressG string) (*grpc.Serve
 	// the kill switch's firewall first: a service that died with it, or a reboot, must not leave a
 	// moment without it (see kill_switch.go)
 	m.adminBg = &hiddifyAdminBG{killSwitch: newKillSwitchGuard()}
-	m.adminBg.killSwitch.restore()
+	if err := m.adminBg.initFirewall(m.secret); err != nil {
+		return nil, err
+	}
 	// an engine killed with the service (a crash, SIGKILL) left its TUN's routing behind: the host
 	// has no network until the app connects again, so undo it before waiting for the app
 	CleanupLeftovers()

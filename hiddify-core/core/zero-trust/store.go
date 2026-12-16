@@ -48,6 +48,15 @@ type checkpoint struct {
 	Events []Job `json:"events"`
 }
 
+// A bounded ring holds recent immutable progress. Always read
+// the database and compare its digest before reusing parsed data. In
+// particular a damaged record must never be masked by a cached response.
+type cachedCheckpoint struct {
+	slot   string
+	sum    [sha256.Size]byte
+	record checkpoint
+}
+
 func (c *checkpoint) last() Job { return c.Events[len(c.Events)-1] }
 
 // Build transitions from the original policy so stored results can be
@@ -77,6 +86,10 @@ func (s *Service) advance(slot, id string, c *checkpoint, status string) error {
 	data, err := json.Marshal(c)
 	if err != nil || s.db.Put([]byte(slot), data, &opt.WriteOptions{Sync: true}) != nil {
 		return ErrUnavailable
+	}
+	if len(c.Events) >= 2 {
+		s.recent[s.nextCache] = cachedCheckpoint{slot, sha256.Sum256(data), *c}
+		s.nextCache = (s.nextCache + 1) % len(s.recent)
 	}
 	progress := &progressEvent{job: event}
 	for sub := range s.active[slot] {
@@ -124,8 +137,19 @@ func (s *Service) load(tenant, id string) (*checkpoint, error) {
 	if err == leveldb.ErrNotFound {
 		return nil, ErrNotFound
 	}
+	if err != nil {
+		return nil, ErrUnavailable
+	}
+	for i := range s.recent {
+		cached := &s.recent[i]
+		if cached.slot == slot && (len(cached.record.Events) == 3 || s.active[slot] != nil) && cached.sum == sha256.Sum256(data) {
+			// Return a separate header, since the ring slot can be reused.
+			record := cached.record
+			return &record, nil
+		}
+	}
 	var record checkpoint
-	if err != nil || json.Unmarshal(data, &record) != nil || !record.valid(slot, id) {
+	if json.Unmarshal(data, &record) != nil || !record.valid(slot, id) {
 		return nil, ErrUnavailable
 	}
 	if s.active[slot] == nil && len(record.Events) < 3 {
