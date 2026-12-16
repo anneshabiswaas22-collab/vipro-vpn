@@ -125,7 +125,7 @@ message OutboundInfo {
   bool is_group = 7;
   optional string group_selected_tag=13;
   optional string group_selected_tag_display=14;
-  bool is_secure = 8;
+  bool is_secure = 8; // something encrypts its traffic and checks the server: its own encryption, verified or pinned TLS, or REALITY; a group is secure
   bool is_visible = 9;
   uint32 port = 10;
   string host = 11;
@@ -134,6 +134,27 @@ message OutboundInfo {
   int64 download = 16;
   string detour = 17;
   Status status = 18; // ready / connecting / registering / … (outbound or endpoint)
+  int64 upload_speed = 19; // bytes a second the last upload test reached; 0 untested, -1 failed
+  bool upload_testing = 20; // an upload test runs through it now
+  int64 download_speed = 21; // bytes a second the last download test reached; 0 untested, -1 failed
+  bool download_testing = 22; // a download test runs through it now
+  bool upload_speed_cached = 23; // upload_speed is from an earlier run, kept until a new test
+  bool download_speed_cached = 24; // download_speed is from an earlier run, kept until a new test
+  string error = 25; // why it failed: the error of its last URL test, or why it is not ready (WARP, MASQUE); empty when it works or does not say
+  int32 sort_delay = 26; // what to sort by: url_test_delay, or the delay cached from the previous run, which is not shown; 0 untested
+  bool resting = 27; // keep top left it at rest: not loaded, not tested and not used, until it is selected, tested by its tag or pinned
+  string insecure_reason = 28; // why is_secure is false: plaintext, no_cipher, weak_cipher or tls_insecure (sing-box C.Insecure*); empty for a secure proxy or a group
+  bool deep_search_available = 29; // its search for a way through (WARP endpoint, Psiphon CDN edge) found nothing in its time; StartDeepSearch searches on, for hours maybe
+  repeated ServerUpgrade needs_upgrade = 30; // the compatibility paths it takes whose warning has started: its server needs an upgrade before they are removed
+}
+
+// ServerUpgrade is a compatibility path (hiddify-sing-box hiddify/sunset) that a proxy takes because
+// its server has not caught up with a client update. The app warns the user from warn_from, and the
+// path is off from remove_at: the server stops working unless it is upgraded.
+message ServerUpgrade {
+  string id = 1; // the change, which the app words: reality_classical_key_share
+  google.protobuf.Timestamp warn_from = 2;
+  google.protobuf.Timestamp remove_at = 3;
 }
 
 message IpInfo {
@@ -155,7 +176,7 @@ message OutboundGroup {
   bool selectable=4;
   bool Is_expand=5;
   repeated OutboundInfo items = 6;
-  
+  bool keep_top_picking = 7; // keep top still goes through the proxies: which of them stay in use is not settled
 }
 message OutboundGroupList{
   repeated OutboundGroup items = 1;
@@ -191,12 +212,102 @@ message ParseRequest {
   string config_path = 2; 
   string temp_path = 3; 
   bool debug = 4;
+  // This device's HWID: an encodify text locked for this device opens with it.
+  string hwid = 5;
+  // A password for an encodify text locked with one; with unlock, the decryption password of an
+  // encrypted config.
+  string password = 6;
+  // Turn an encrypted config into a plain one: it opens only with its decryption password.
+  bool unlock = 7;
+}
+
+// How a profile's content is protected (config encryption with the app key).
+enum Protection {
+  PROTECTION_NONE = 0;
+  // sensitive values are "enc:..." strings; the rest is readable and editable
+  PROTECTION_FIELDS = 1;
+  // the whole content is encrypted: no edit, no share, not written in plain anywhere
+  PROTECTION_FULL = 2;
 }
 
 message ParseResponse {
   hcommon.ResponseCode response_code = 1;
+  // the stored config; empty for PROTECTION_FULL
   string content = 2;  
   string message = 3;
+  Protection protection = 4;
+  // the config has a decryption password, so it can be unlocked
+  bool has_password = 5;
+  // the content is locked (an encodify password, or a wrong decryption password for unlock)
+  bool need_password = 6;
+}
+
+message EncodifyEncodeRequest {
+  bytes content = 1;
+  // letters, mini, compact, sentence, stealth or zwc; empty = letters
+  string method = 2;
+  // fa or en; empty = fa
+  string lang = 3;
+  // a light password, or the recipient's HWID; empty = no lock
+  string secret = 4;
+  // cover text for stealth and zwc
+  string carrier = 5;
+}
+
+message EncodifyEncodeResponse {
+  string text = 1;
+  string error = 2;
+}
+
+message EncodifyDecodeRequest {
+  string text = 1;
+  // tried in order on a locked text, for example the HWID, then a password
+  repeated string secrets = 2;
+}
+
+enum EncodifyStatus {
+  ENCODIFY_NOT_ENCODED = 0;
+  ENCODIFY_DECODED = 1;
+  ENCODIFY_NEED_PASSWORD = 2;
+}
+
+message EncodifyDecodeResponse {
+  EncodifyStatus status = 1;
+  bytes content = 2;
+  string method = 3;
+  string lang = 4;
+  bool locked = 5;
+}
+
+message ConfigEncryptRequest {
+  bytes content = 1;
+  // fields (sensitive values of a sing-box JSON config) or full
+  string mode = 2;
+  // optional decryption password
+  string password = 3;
+  // empty = this app's public key
+  string public_key = 4;
+}
+
+message ConfigEncryptResponse {
+  string content = 1;
+  string error = 2;
+}
+
+message ConfigInspectRequest {
+  bytes content = 1;
+}
+
+message ConfigInspectResponse {
+  Protection protection = 1;
+  bool has_password = 2;
+  // this build can run configs encrypted for the app
+  bool can_open = 3;
+  // a fully encrypted content that holds a subscription link
+  bool is_link = 4;
+  // the app public key to encrypt configs with
+  string public_key = 5;
+  string error = 6;
 }
 
 message ChangeHiddifySettingsRequest {
@@ -220,8 +331,18 @@ message SelectOutboundRequest {
   string outbound_tag = 2;
 }
 
+message DeepSearchRequest {
+  string tag = 1; // the proxy whose deep_search_available is set
+}
+
 message UrlTestRequest {
   string tag = 1;
+  repeated string tags = 2; // instead of tag: these proxies, a few at a time, also the ones keep top left at rest
+}
+
+message SpeedTestRequest {
+  string tag = 1; // a proxy, or a group: each of its proxies; none: the proxy the selection uses
+  int64 size = 2; // bytes to move through each; 1 MB when 0, at most 50 MB
 }
 
 message GenerateWarpConfigRequest {
@@ -232,6 +353,10 @@ message GenerateWarpConfigRequest {
 
 message SetSystemProxyEnabledRequest {
   bool is_enabled = 1;
+  // Where the system proxy points (host:port), when enabling: the local proxy of a core that runs
+  // as root and cannot set the user's system proxy itself.
+  string address = 2;
+  bool support_socks = 3;
 }
 
 enum LogLevel {
@@ -259,6 +384,37 @@ message LogRequest {
 }
 
 message StopRequest{
+}
+
+message CrashReport {
+  string name = 1;        // the report directory or file name
+  string crashed_at = 2;  // RFC 3339
+  string source = 3;      // crash_reports, oom_reports, or the live file name
+  bool is_crash = 4;      // the content is a crash (panic, fatal error, signal), not other stderr output
+}
+
+message CrashReportList {
+  repeated CrashReport reports = 1;
+}
+
+message ExportDiagnosticsRequest {
+  string destination_path = 1;         // where to write the zip; empty is a file in the temp directory
+  map<string, bytes> extra_files = 2;  // more files for the zip's sensitive part, by name (the app's logs, another core's dump)
+  bool inline = 3;                     // also return the zip's bytes
+  // leave the sensitive part (config, logs, crashes, extra files) in the clear: for the user to
+  // look at, or for a zip that goes inside another core's report, which encrypts it
+  bool unencrypted = 4;
+  // more files for the zip that are not sensitive, kept readable outside the encrypted part (the
+  // app's own exceptions with their stack traces)
+  map<string, bytes> generic_files = 5;
+}
+
+message ExportDiagnosticsResponse {
+  string path = 1;
+  bytes content = 2;
+  // the sensitive part is sensitive.encrypted.age, encrypted to the build's diagnostics key; false
+  // when it was asked unencrypted or the build has no key
+  bool encrypted = 3;
 }
 
 message LANIPResponse {
@@ -323,10 +479,143 @@ message EnsureAdminBgServiceRequest {
   // Absolute path to this app's HiddifyCli / HiddifyCli.exe (used for elevate install).
   string cli_path = 7;
   string owner_user = 8;
+  // Runs the engine without its TUN: a proxy mode whose profile needs administrator rights.
+  bool proxy_only = 9;
 }
 
 message EnsureAdminBgServiceEvent {
   EnsureAdminBgServiceProgress progress = 1;
   string message = 2;
   uint32 service_port = 3;
+}
+
+message FetchUrlRequest {
+  // http or https
+  string url = 1;
+  // Sent as is: servers pick the format of a subscription by it.
+  string user_agent = 2;
+  // For the whole download, redirects included; 0 for the default (30 s).
+  int32 timeout_ms = 3;
+  // Sent with the request as they are, such as the device id (x-hwid) a panel limits devices by.
+  repeated HttpHeader headers = 4;
+}
+
+message HttpHeader {
+  // lower case
+  string name = 1;
+  string value = 2;
+}
+
+// Why a download got no answer from the server, for the app to tell the user what to try.
+enum FetchUrlError {
+  FETCH_URL_ERROR_NONE = 0;
+  // no answer in time: the server is down, or the network drops its packets
+  FETCH_URL_ERROR_TIMEOUT = 1;
+  // the server's name was not found
+  FETCH_URL_ERROR_DNS = 2;
+  // nothing listens at the server's address and port
+  FETCH_URL_ERROR_REFUSED = 3;
+  // the connection was cut while it was set up, often by a filter
+  FETCH_URL_ERROR_RESET = 4;
+  // the device has no route to the server: it is offline
+  FETCH_URL_ERROR_UNREACHABLE = 5;
+  // the TLS handshake failed
+  FETCH_URL_ERROR_TLS = 6;
+  // the server's certificate is not valid for it
+  FETCH_URL_ERROR_CERTIFICATE = 7;
+  FETCH_URL_ERROR_OTHER = 8;
+  // the body is over the 16 MiB limit
+  FETCH_URL_ERROR_TOO_LARGE = 9;
+}
+
+message FetchUrlResponse {
+  // 0 when there is an error
+  int32 status_code = 1;
+  // One entry per value: a header sent twice comes twice.
+  repeated HttpHeader headers = 2;
+  bytes body = 3;
+  FetchUrlError error = 4;
+  // the error in technical words, without the URL (it carries the user's token)
+  string error_detail = 5;
+}
+
+message ServiceCheckRequest {
+  string tag = 1; // a proxy, or a group: the proxy it uses now; none: the proxy the selection uses
+}
+
+enum ServiceCategory {
+  SERVICE_CATEGORY_AI = 0;
+  SERVICE_CATEGORY_STREAMING = 1;
+  SERVICE_CATEGORY_SOCIAL = 2;
+  // whether sites take the proxy's address for a bot or a proxy
+  SERVICE_CATEGORY_IP_REPUTATION = 3;
+}
+
+enum ServiceStatus {
+  SERVICE_STATUS_CHECKING = 0;
+  SERVICE_STATUS_AVAILABLE = 1;
+  // works in part: Netflix originals only, a datacenter address
+  SERVICE_STATUS_PARTIAL = 2;
+  // the service refuses the proxy's region or address
+  SERVICE_STATUS_BLOCKED = 3;
+  // it answered in a way the check does not know
+  SERVICE_STATUS_UNKNOWN = 4;
+  // no answer through the proxy
+  SERVICE_STATUS_FAILED = 5;
+}
+
+message ServiceCheckResult {
+  string id = 1; // chatgpt, claude, gemini, grok, copilot, antigravity, netflix, youtube_premium, spotify, prime_video, tiktok, google_search, wikipedia_editing, steam, ip_type
+  ServiceCategory category = 2;
+  ServiceStatus status = 3;
+  string region = 4; // the country the service places the proxy in, ISO 3166 alpha-2 upper case; empty when unknown
+  string detail = 5; // in technical English: why it is blocked or unknown, or what partial means
+  string about = 6; // in technical English: what the check asks and what it reads in the answers
+  repeated ServiceCheckStep steps = 7; // the requests the check made, in order, once it answered
+}
+
+// One request a service check made through the proxy, and what came back.
+message ServiceCheckStep {
+  string url = 1;
+  int32 code = 2; // the HTTP status; 0 when nothing came back
+  string location = 3; // where a redirect that was not followed points
+  repeated string redirects = 4; // the addresses the redirects that were followed went through, in order
+  int64 duration_ms = 5;
+  string error = 6; // why nothing came back
+  int64 size = 7; // bytes of the body read
+  string content_type = 8;
+  string server = 9; // the Server header: cloudflare, a CDN, the service's own
+  repeated string found = 10; // the text in the answer the verdict rests on
+  string excerpt = 11; // the start of a short text or JSON answer
+}
+
+message ServiceCheckReport {
+  string tag = 1; // the proxy the checks went through
+  repeated ServiceCheckResult results = 2; // every service, in a fixed order, checking until it answers
+  bool done = 3;
+  string ip = 4; // the address the services see, when found
+  ServiceCheckAddress address = 5; // what is known of that address, when found
+}
+
+// The address the services see: the proxy's exit, as a geolocation service knows it. The services
+// that go by the address's country (Gemini, Antigravity) take it from here.
+message ServiceCheckAddress {
+  string ip = 1;
+  string country_code = 2; // ISO 3166 alpha-2 upper case
+  string country = 3;
+  string region = 4; // the state or province
+  string city = 5;
+  string asn = 6; // AS13335
+  string org = 7;
+  string isp = 8;
+  string timezone = 9; // Europe/Paris
+  double latitude = 10;
+  double longitude = 11;
+  bool datacenter = 12;
+  bool vpn = 13;
+  bool proxy = 14;
+  bool tor = 15;
+  bool mobile = 16;
+  int32 risk_score = 17; // 0 to 100
+  string source = 18; // who told: ipquery.io, or cloudflare.com, which tells only the country
 }

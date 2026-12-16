@@ -143,6 +143,9 @@ check for authorization, since receipt decisions describe past usage.
   receipt reference and separately authenticated head. Startup performs the
   same verification. Integrity failures block checks and writes.
 
+Before treating a missing receipt as a new key, the ledger verifies its
+index prefix against keyed digests built from the authenticated journal
+(128 KiB per tenant). A mismatch latches denial until repair and restart.
 LevelDB retains a record and receipt index for every accepted change. Plan
 disk space and replay time accordingly. Protect the state directory and
 back up authenticated heads independently to detect rollback of the entire

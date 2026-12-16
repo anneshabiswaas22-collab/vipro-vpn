@@ -52,6 +52,9 @@ type ledger struct {
 	head    head
 	failed  bool
 	changed chan struct{}
+	// Authenticated, order-independent digests of 12-bit receipt prefixes.
+	// Rebuilt from the verified journal; no change to the disk format.
+	buckets [4096][sha256.Size]byte
 }
 
 func (l *ledger) prefix() string              { return "journal/" + l.tenant + "/" }
@@ -70,6 +73,39 @@ func (l *ledger) lookup(id string) (uint64, error) {
 		return 0, errStore
 	}
 	return binary.BigEndian.Uint64(raw), nil
+}
+
+// A missing key is not proof of a fresh request. Check just its prefix
+// against the independently maintained journal digest. Use a keyed tag
+// so a corrupt store cannot construct cancelling substitutions.
+func (l *ledger) fold(sum *[sha256.Size]byte, id string, seq uint64) {
+	mac := hmac.New(sha256.New, l.secret)
+	mac.Write([]byte("receipt\n" + l.tenant + "\n" + id))
+	mac.Write(binary.BigEndian.AppendUint64(nil, seq))
+	for i, b := range mac.Sum(nil) {
+		sum[i] ^= b
+	}
+}
+
+func bucket(id string) int {
+	var raw [2]byte
+	hex.Decode(raw[:], []byte(id[:4])) // validated SHA-256 hex IDs
+	return int(binary.BigEndian.Uint16(raw[:]) >> 4)
+}
+
+func (l *ledger) intact(id string) bool {
+	prefix := l.receiptKey("")
+	it := l.db.NewIterator(util.BytesPrefix(l.receiptKey(id[:3])), nil)
+	defer it.Release()
+	var sum [sha256.Size]byte
+	for it.Next() {
+		other := string(it.Key()[len(prefix):])
+		if !hexID.MatchString(other) || len(it.Value()) != 8 {
+			return false
+		}
+		l.fold(&sum, other, binary.BigEndian.Uint64(it.Value()))
+	}
+	return it.Error() == nil && hmac.Equal(sum[:], l.buckets[bucket(id)][:])
 }
 
 func (l *ledger) seal(e Event) string {
@@ -92,7 +128,7 @@ func (l *ledger) decode(raw []byte, seq uint64) (entry, error) {
 		return x, errStore
 	}
 	e := x.Event
-	if e.Sequence != seq || e.Event != EventName || e.Version != Version || e.PayloadSHA256 != hash(encode(x.Change)) ||
+	if !hexID.MatchString(e.ID) || e.Sequence != seq || e.Event != EventName || e.Version != Version || e.PayloadSHA256 != hash(encode(x.Change)) ||
 		!hmac.Equal([]byte(l.seal(e)), []byte(e.Checksum)) {
 		return x, errStore
 	}
@@ -109,6 +145,7 @@ func (l *ledger) verify() (head, error) {
 		return head{}, errStore
 	}
 	l.failed = true
+	clear(l.buckets[:])
 	it := l.db.NewIterator(util.BytesPrefix([]byte(l.prefix())), nil)
 	defer it.Release()
 	var cursor head
@@ -123,6 +160,7 @@ func (l *ledger) verify() (head, error) {
 		if index, err := l.lookup(e.ID); err != nil || index != seq {
 			return head{}, errStore
 		}
+		l.fold(&l.buckets[bucket(e.ID)], e.ID, seq)
 		s, err = l.advance(s, x.Change, e.At)
 		if err != nil || s.decide(e.At, 0) != e.Decision {
 			return head{}, errStore
@@ -178,6 +216,10 @@ func (l *ledger) receipt(id string) (Event, error) {
 		return Event{}, errStore
 	}
 	if seq == 0 {
+		if !l.intact(id) {
+			l.failed = true
+			return Event{}, errStore
+		}
 		return Event{}, nil
 	}
 	e, err := l.read(seq)
@@ -223,6 +265,7 @@ func (l *ledger) apply(key string, m mutation) (Event, bool, error) {
 		return Event{}, false, errStore
 	}
 	// Only durable changes become visible to Check and stream consumers.
+	l.fold(&l.buckets[bucket(id)], id, e.Sequence)
 	l.current, l.head = next, cursor
 	close(l.changed)
 	l.changed = make(chan struct{})

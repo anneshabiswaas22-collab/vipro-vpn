@@ -7,6 +7,8 @@ Changelog
 
 New
 ~~~
+- The optional local mesh compiler validates VLESS and WireGuard profile
+  chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
@@ -20,12 +22,12 @@ New
 - Add the MasterDNS outbound (MasterDnsVPN over public resolvers), with
   masterdns:// links, and read SlipNet slipnet:// DNS tunnel profiles
   (DNSTT, NoizDNS, VayDNS, with SSH) as dnstt outbounds. [hiddify]
-- Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
-  and masterdns transports with the socks, ssh, shadowsocks and custom
-  backends. [hiddify]
 - The optional `tenant-meter` command tracks bandwidth and incident counts
   per tenant, checks signed limits over gRPC and streams audit events.
   See [tenant metering](docs/tenant-meter.md).
+- Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
+  and masterdns transports with the socks, ssh, shadowsocks and custom
+  backends. [hiddify]
 - The smart resolver pool is one shared module inside the dnstt and masterdns
   outbounds (smart_pool as true or a settings object); the separate
   smart_dns_pool service is removed. [hiddify]
