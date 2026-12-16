@@ -129,6 +129,37 @@ func (p *scan) filter(ctx context.Context, w *workspace, q Query) error {
 	return nil
 }
 
+// Position the next read at the first unskipped authorized rank. Empty
+// bitmap words have repeated prefix counts, including at spill boundaries.
+func (p *scan) skip(w *workspace, n uint32) error {
+	if n == 0 || n >= p.count {
+		return nil
+	}
+	lo, hi := 0, p.words()
+	for lo < hi {
+		i := (lo + hi) / 2
+		word, err := w.get(p.offset + i)
+		if err != nil {
+			return err
+		}
+		if word.before+uint32(bits.OnesCount64(word.mask)) <= n {
+			lo = i + 1
+			continue
+		}
+		if word.before > n {
+			hi = i
+			continue
+		}
+		p.nextWord = i + 1
+		p.current = word.mask
+		for j := word.before; j < n; j++ {
+			p.current &= p.current - 1
+		}
+		return nil
+	}
+	return errUnavailable
+}
+
 func (p *scan) next(w *workspace) (int32, error) {
 	for p.current == 0 {
 		word, err := w.get(p.offset + p.nextWord)
@@ -181,7 +212,18 @@ func weight(rank uint32) float64 { return 1 / float64(60+rank) }
 func fuse(ctx context.Context, w *workspace, scans []scan, after key, limit int) (top, error) {
 	slices.SortStableFunc(scans, func(a, b scan) int { return cmp.Compare(a.count, b.count) })
 	best := make(top, 0, limit+1)
-	for rank := uint32(1); ; rank++ {
+	// Every positive contribution is a lower bound on the final score.
+	// Skip only ranks strictly above the cursor, preserving score ties.
+	var skip uint32
+	if after.Subject != 0 && len(scans) > 0 {
+		skip = uint32(sort.Search(int(scans[len(scans)-1].count), func(i int) bool { return weight(uint32(i+1)) <= after.Score }))
+		for i := range scans {
+			if err := scans[i].skip(w, skip); err != nil {
+				return nil, err
+			}
+		}
+	}
+	for rank := skip + 1; ; rank++ {
 		if rank%128 == 1 && ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
@@ -199,9 +241,12 @@ func fuse(ctx context.Context, w *workspace, scans []scan, after key, limit int)
 			}
 			k := key{Subject: id}
 			for j := range scans {
-				r, err := scans[j].lookup(w, id)
-				if err != nil {
-					return nil, err
+				r := rank
+				if i != j {
+					r, err = scans[j].lookup(w, id)
+					if err != nil {
+						return nil, err
+					}
 				}
 				if r == 0 {
 					continue

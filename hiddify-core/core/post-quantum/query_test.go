@@ -191,3 +191,25 @@ func BenchmarkFederation10M(b *testing.B) {
 	slices.Sort(timings)
 	b.ReportMetric(float64(timings[(95*len(timings)-1)/100])/float64(time.Millisecond), "ms/p95")
 }
+
+func TestSeekAcrossFilteredWords(t *testing.T) {
+	var ids []int32
+	for i := int32(1); i <= 700; i++ {
+		ids = append(ids, i)
+	}
+	src, err := authorize([]*source{makeSource(t, "a", ids...), makeSource(t, "b", ids[300:401]...)}, []interval{{3, 65}, {280, 320}, {432, 650}})
+	require.NoError(t, err)
+	q := Query{Limit: 13}
+	keys := reference(src, q)
+	for _, budget := range []int{1, DefaultBudget} {
+		for _, offset := range []int{0, 17, 62, 63, 64, 100, 190, len(keys) - 2, len(keys) - 1} {
+			page, _, err := search(t.Context(), src, q, keys[offset], false, t.TempDir(), budget)
+			require.NoError(t, err)
+			var got []key
+			for _, hit := range page.Hits {
+				got = append(got, key{hit.Score, hit.Subject})
+			}
+			require.True(t, slices.Equal(keys[offset+1:min(offset+1+q.Limit, len(keys))], got))
+		}
+	}
+}
