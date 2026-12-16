@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
@@ -168,9 +169,9 @@ func validateReply(data []byte, allowed []string) (string, bool) {
 			} `json:"message"`
 		} `json:"choices"`
 	}
-	dec := json.NewDecoder(bytes.NewReader(data))
-	dec.DisallowUnknownFields()
-	if dec.Decode(&reply) != nil || dec.Decode(new(any)) != io.EOF || reply.Object != "chat.completion" ||
+	// Reject duplicate keys (including nested ones), invalid UTF-8 and
+	// case variants before interpreting a provider's safety decision.
+	if jsonv2.Unmarshal(data, &reply, jsonv2.RejectUnknownMembers(true)) != nil || reply.Object != "chat.completion" ||
 		reply.ID == "" || reply.Created <= 0 || reply.Model == "" || len(reply.Choices) != 1 {
 		return "", false
 	}
