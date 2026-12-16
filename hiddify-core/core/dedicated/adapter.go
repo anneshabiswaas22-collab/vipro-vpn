@@ -95,8 +95,13 @@ func (b *bridge) post(ctx context.Context, path string, body []byte, headers htt
 	for attempt := 0; attempt <= 3; attempt++ {
 		if attempt > 0 {
 			delay := time.Duration(5+rand.IntN(10)) * time.Millisecond << (attempt - 1)
+			// Leave room for all three retries within the model budget.
+			if path == "/v1/structured" {
+				delay = time.Duration(500+rand.IntN(500)) * time.Microsecond << (attempt - 1)
+			}
 			select {
 			case <-ctx.Done():
+				b.failed()
 				return nil, ctx.Err()
 			case <-time.After(delay):
 			}
@@ -164,7 +169,7 @@ func analyze(ctx context.Context, r Report, model *bridge) Analysis {
 		a.FallbackReason = "local_only"
 		return a
 	}
-	ctx, cancel := context.WithTimeout(ctx, 300*time.Millisecond)
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Millisecond)
 	defer cancel()
 	payload := encode(map[string]any{
 		"version": Version, "task": "regional_health_evidence", "source": source,

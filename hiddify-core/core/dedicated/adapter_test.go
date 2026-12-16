@@ -77,7 +77,7 @@ func TestRejectUnverifiedResponsesAndSlowModel(t *testing.T) {
 	elapsed := time.Since(start)
 	require.Equal(t, "provider_unavailable", a.FallbackReason)
 	t.Logf("unresponsive adapter fallback: %v", elapsed)
-	require.Less(t, elapsed, 500*time.Millisecond)
+	require.Less(t, elapsed, 35*time.Millisecond)
 }
 
 func TestRetriesBreakerAndNoRedirects(t *testing.T) {

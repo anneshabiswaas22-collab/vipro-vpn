@@ -120,7 +120,7 @@ severe status, ordered `FAILED`, `BLOCKED`, `PARTIAL`, `UNKNOWN`, `AVAILABLE`.
   counts or present a mixed report as wholly available.
 - Degraded, offline, unknown-region and inconclusive reports bypass inference.
   A missing, invalid or slow adapter returns local evidence with a
-  `fallback_reason`. The inference budget is 300 ms including retries.
+  `fallback_reason`. The inference budget is 20 ms including retries.
 - To receive completions, add `webhook_socket` (absolute path) and
   `webhook_key` (unique random 32-byte secret encoded as lowercase hex)
   to the tenant account. The receiver gets `POST /events` with the final
