@@ -7,6 +7,8 @@ Changelog
 
 New
 ~~~
+- The optional local mesh compiler validates VLESS and WireGuard profile
+  chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
@@ -14,9 +16,6 @@ New
   network. It outlives a crash of the service and goes when the user stops
   the VPN or turns the kill switch off; `admin_bgservice killswitch release`
   removes it by hand. [hiddify]
-- The optional [fleet controller](docs/fleet-mdm.md) signs per-device VPN
-  and router policies. Enrolled services keep the firewall on after a stop
-  and refuse to start the tunnel without it. [Vipro VPN]
 - The proxy list shows each VLESS, VMess and Trojan proxy's transport and
   security after its protocol, as "VLESS · XHTTP · REALITY" or
   "VMess · WS · TLS", also for the proxies keep top leaves at rest. [hiddify]
@@ -34,6 +33,9 @@ New
   limited resolvers is about 8 times faster, DNSTT matches its own resolver
   handling, and the pool's sockets now use the outbound's socket protection.
   [hiddify]
+- The optional [fleet controller](docs/fleet-mdm.md) signs per-device VPN
+  and router policies. Enrolled services keep the firewall on after a stop
+  and refuse to start the tunnel without it. [Vipro VPN]
 
 Fix
 ~~~
