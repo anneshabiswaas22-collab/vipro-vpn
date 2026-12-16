@@ -60,14 +60,18 @@ func TestConcurrentSubmissionsSurviveRestart(t *testing.T) {
 	require.NoError(t, s.Close())
 
 	reopened := openTestService(t, dir, execute)
-	replay, err := reopened.Submit(ctx, "alpha", "same", req)
+	// A retry after a database restart is a new client request. Do not
+	// charge storage close and recovery time to either request deadline.
+	retryCtx, cancelRetry := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancelRetry()
+	replay, err := reopened.Submit(retryCtx, "alpha", "same", req)
 	require.NoError(t, err)
 	require.Equal(t, history[2], replay)
 	require.EqualValues(t, 1, calls.Load())
 	_, err = reopened.Get("beta", replay.ID)
 	require.ErrorIs(t, err, ErrNotFound)
 	req.Nodes[0].Profile = "changed"
-	_, err = reopened.Submit(ctx, "alpha", "same", req)
+	_, err = reopened.Submit(retryCtx, "alpha", "same", req)
 	require.ErrorIs(t, err, ErrConflict)
 }
 
