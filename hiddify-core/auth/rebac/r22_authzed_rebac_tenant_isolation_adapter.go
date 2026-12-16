@@ -238,7 +238,8 @@ func (a *adapter) consume(w http.ResponseWriter, r *http.Request) {
 	t, ok := a.tickets[key]
 	delete(a.tickets, key)
 	a.mu.Unlock()
-	if !ok || !a.now().Before(t.expires) || r.Header.Get("X-Vipro-Tenant") != a.config.Tenant || r.Header.Get("X-Vipro-Tag-SHA256") != t.tagHash {
+	tenants, tags := r.Header.Values("X-Vipro-Tenant"), r.Header.Values("X-Vipro-Tag-SHA256")
+	if !ok || !a.now().Before(t.expires) || len(tenants) != 1 || tenants[0] != a.config.Tenant || len(tags) != 1 || tags[0] != t.tagHash {
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
