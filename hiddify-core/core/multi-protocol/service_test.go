@@ -106,3 +106,39 @@ func TestRecoverInterruptedJobAndRejectCorruptCheckpoint(t *testing.T) {
 	_, err = reopened.Submit(t.Context(), "alpha", "key", req)
 	require.ErrorIs(t, err, ErrUnavailable)
 }
+
+func TestValidationDeadlineAndLateResult(t *testing.T) {
+	for _, cooperative := range []bool{true, false} {
+		release := make(chan struct{})
+		returned := make(chan struct{})
+		svc := openTestService(t, t.TempDir(), func(ctx context.Context, _ string, plan Plan) error {
+			defer close(returned)
+			if cooperative {
+				<-ctx.Done()
+				return ctx.Err()
+			}
+			select {
+			case <-release:
+			case <-time.After(2 * time.Second):
+			}
+			plan.Nodes[0].ID = "late"
+			return nil
+		})
+		req := Request{Version: Version, Nodes: []Node{{ID: "exit", Protocol: "vless", Profile: "local"}}}
+		start := time.Now()
+		job, err := svc.Submit(t.Context(), "alpha", "deadline", req)
+		require.NoError(t, err)
+		events, err := svc.Events(t.Context(), "alpha", job.ID)
+		require.NoError(t, err)
+		for job = range events {
+		}
+		close(release)
+		require.Less(t, time.Since(start), 500*time.Millisecond)
+		require.Equal(t, "degraded", job.Status)
+		require.True(t, job.DegradedFallbackUsed)
+		<-returned
+		replay, err := svc.Submit(t.Context(), "alpha", "deadline", req)
+		require.NoError(t, err)
+		require.Equal(t, job, replay)
+	}
+}

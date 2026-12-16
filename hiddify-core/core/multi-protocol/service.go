@@ -3,6 +3,7 @@ package mesh
 import (
 	"context"
 	"errors"
+	"slices"
 	"sync"
 	"time"
 
@@ -31,21 +32,23 @@ type Job struct {
 }
 
 const (
-	maxActive      = 16
-	maxSubscribers = 32
-	maxEvents      = 3
+	maxActive         = 16
+	validationTimeout = 250 * time.Millisecond
+	maxSubscribers    = 32
+	maxEvents         = 3
 )
 
 type Service struct {
-	db        *leveldb.DB
-	execute   Executor
-	ctx       context.Context
-	cancel    context.CancelFunc
-	mu        sync.Mutex
-	active    map[string]map[chan Job]func() bool
-	workers   sync.WaitGroup
-	closeOnce sync.Once
-	closeErr  error
+	db         *leveldb.DB
+	execute    Executor
+	validators chan struct{}
+	ctx        context.Context
+	cancel     context.CancelFunc
+	mu         sync.Mutex
+	active     map[string]map[chan Job]func() bool
+	workers    sync.WaitGroup
+	closeOnce  sync.Once
+	closeErr   error
 }
 
 func validToken(s string) bool {
@@ -72,7 +75,7 @@ func NewService(stateDir string, executor Executor) (*Service, error) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	return &Service{
-		db: db, execute: executor, ctx: ctx, cancel: cancel,
+		db: db, execute: executor, validators: make(chan struct{}, maxActive), ctx: ctx, cancel: cancel,
 		active: make(map[string]map[chan Job]func() bool),
 	}, nil
 }
@@ -129,11 +132,42 @@ func (s *Service) Submit(ctx context.Context, tenant, key string, req Request) (
 	return record.last(), nil
 }
 
+// Keep validation separate from the durable state machine. Even a resolver
+// that stops responding to cancellation cannot stall progress or accumulate
+// unbounded workers. A late result has no access to checkpoint storage.
+func (s *Service) validate(ctx context.Context, tenant string, plan Plan) error {
+	select {
+	case s.validators <- struct{}{}:
+	default:
+		return ErrUnavailable
+	}
+	plan.Nodes = slices.Clone(plan.Nodes)
+	for i := range plan.Nodes {
+		plan.Nodes[i].DependsOn = slices.Clone(plan.Nodes[i].DependsOn)
+	}
+	done := make(chan error, 1)
+	go func() {
+		defer func() {
+			<-s.validators
+			if recover() != nil {
+				done <- ErrInvalid
+			}
+		}()
+		done <- s.execute(ctx, tenant, plan)
+	}()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case err := <-done:
+		return err
+	}
+}
+
 func (s *Service) run(tenant, id string, record checkpoint) {
 	defer s.workers.Done()
-	ctx, cancel := context.WithTimeout(s.ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(s.ctx, validationTimeout)
 	defer cancel()
-	err := s.execute(ctx, tenant, record.Plan)
+	err := s.validate(ctx, tenant, record.Plan)
 	status := "failed"
 	switch {
 	case s.ctx.Err() != nil:
