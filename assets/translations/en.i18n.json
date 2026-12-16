@@ -690,6 +690,8 @@
           "light": "Light mode",
           "black": "Black mode"
         },
+        "usageTelemetry": "Share usage with your organization",
+        "usageTelemetryMsg": "Send connection and import timings, error counts, data totals and AI tip token usage to your organization’s monitoring service. Profile names, URLs and traffic content stay private.",
         "enableAnalytics": "Turn on analytics",
         "enableAnalyticsMsg": "Send analytics and crash reports from your device to help improve the app",
         "reduceAnimations": "Reduce animations",
@@ -1517,6 +1519,20 @@
       "addProfileByDeepLinkWarning": {
         "title": "Add profile?",
         "message": "An external link from “${host}” wants to add a new profile. Import it?"
+      },
+      "profileImportTip": {
+        "ask": "Ask AI for a safety tip",
+        "notice": "Shares the connection type, address type and whether the link has private fields. The AI never receives your link or hostname.",
+        "waiting": "Checking link details…",
+        "failed": "No tip available. Check the source before importing.",
+        "local": "Local safety tip",
+        "remote": "AI-selected safety tip",
+        "unencrypted": "This subscription uses HTTP. Ask the provider for an HTTPS link before importing.",
+        "checkSpelling": "Check the exact spelling of the domain with your provider. Similar-looking characters can hide a different address.",
+        "directAddress": "This link uses an IP address. Confirm it with your provider before importing.",
+        "keepPrivate": "Treat this link like a password. Its private fields may grant access to your subscription.",
+        "verifySource": "Confirm that the sender and the profile provider are who you expect before importing.",
+        "checkPermissions": "A profile can change where your traffic goes. Review its routing and DNS settings before connecting."
       },
       "importRouteRuleByDeepLinkWarning": {
         "title": "Import route rule?",

@@ -157,12 +157,14 @@ Smaller budgets spill rank words into a private temporary file. Use
 shared indexes and process overhead. Search has a five-second deadline and
 admits four concurrent jobs per reader and 16 overall.
 
-Run these commands from `hiddify-core`. The benchmark times a filtered
-100-hit first page over two prebuilt synthetic sources of five million
-rows each. Its p95 excludes ingestion, TLS, persistence and serialization.
+Run these commands from `hiddify-core`. The benchmarks time filtered
+100-hit pages over two prebuilt synthetic sources of five million rows
+each. One measures the first page and the other resumes after 4.5 million
+subjects shared by both sources. The p95 measurements exclude ingestion,
+TLS, persistence and serialization.
 
 ```bash
 go test -mod=readonly -race ./core/post-quantum ./cmd/hybrid-index
 go test -mod=readonly -run '^$' -fuzz '^FuzzTenantIsolation$' -fuzztime=10s ./core/post-quantum
-go test -mod=readonly -run '^$' -bench BenchmarkFederation10M -benchtime=100x -benchmem ./core/post-quantum
+go test -mod=readonly -run '^$' -bench 'Benchmark(Federation|DeepCursor)10M' -benchtime=100x -benchmem ./core/post-quantum
 ```

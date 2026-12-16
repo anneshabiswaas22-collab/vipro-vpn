@@ -139,7 +139,7 @@ class ConnectionButton extends HookConsumerWidget {
       hop: {_Look.connected, _Look.noProxies, _Look.waiting}.contains(look)
           ? ref.watch(activeProxyCardProvider.select((card) => card?.hopStatus == null ? null : card))
           : null,
-      onHop: ref.read(bottomSheetsNotifierProvider.notifier).showConnectionHealth,
+      onHop: ref.watch(bottomSheetsNotifierProvider.notifier).showConnectionHealth,
       hopLabel: health == null ? '' : '$chainName: ${_hopLabel(h, health)}',
       buttonColor: switch (look) {
         _Look.connected when degraded => _degradedColor,

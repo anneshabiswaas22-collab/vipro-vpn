@@ -213,3 +213,37 @@ func TestSeekAcrossFilteredWords(t *testing.T) {
 		}
 	}
 }
+
+// Both feeds include the same authorized subjects, so paging through a
+// large common prefix exercises the cursor bound and cross-feed lookups.
+func BenchmarkDeepCursor10M(b *testing.B) {
+	const count = maxRows / 2
+	const cursor = int32(count * 9 / 10)
+	var sources []*source
+	for _, kind := range []string{"configured", "negotiated"} {
+		s := &source{sourceSpec: sourceSpec{Name: kind, Kind: kind}, rows: make([]row, 0, count)}
+		for i := 1; i <= count; i++ {
+			if err := s.add(Observation{int32(i), int64(count - i + 1), "X25519MLKEM768", "tcp"}); err != nil {
+				b.Fatal(err)
+			}
+		}
+		require.NoError(b, s.build())
+		sources = append(sources, s)
+	}
+	src, err := authorize(sources, []interval{{1, count}})
+	require.NoError(b, err)
+	q := Query{Version: Version, Limit: 100, Group: "X25519MLKEM768", Transport: "tcp", FromMS: 1, UntilMS: count + 1}
+	after := key{2 * weight(uint32(cursor)), cursor}
+	var timings []time.Duration
+	b.ReportAllocs()
+	for b.Loop() {
+		start := time.Now()
+		page, _, err := search(b.Context(), src, q, after, false, "", DefaultBudget)
+		timings = append(timings, time.Since(start))
+		if err != nil || len(page.Hits) != q.Limit || page.Hits[0].Subject != cursor+1 || page.Hits[q.Limit-1].Subject != cursor+int32(q.Limit) {
+			b.Fatal("unexpected ranked page", err)
+		}
+	}
+	slices.Sort(timings)
+	b.ReportMetric(float64(timings[(95*len(timings)-1)/100])/float64(time.Millisecond), "ms/p95")
+}
