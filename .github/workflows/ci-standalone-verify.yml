@@ -1,6 +1,12 @@
 name: Standalone verification
 
 on:
+  pull_request:
+    paths:
+      - 'hiddify-core/**'
+      - 'lib/**'
+      - 'test/**'
+      - '.github/workflows/ci-standalone-verify.yml'
   push:
     branches: [main]
   workflow_dispatch:
@@ -50,6 +56,12 @@ jobs:
       - name: Vet the core
         working-directory: hiddify-core
         run: go vet -mod=readonly ./...
+
+      - name: Run core and integration tests with the CLI feature set
+        working-directory: hiddify-core
+        run: |
+          tags=$(make -s NAIVE=0 print-CLI_TAGS)
+          go test -mod=readonly -count=1 -timeout=5m -tags "$tags" -ldflags=-checklinkname=0 ./...
 
   flutter:
     runs-on: ubuntu-latest
