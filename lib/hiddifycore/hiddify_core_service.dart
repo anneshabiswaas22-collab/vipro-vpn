@@ -5,6 +5,7 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:grpc/grpc.dart';
+import 'package:hiddify/core/auth/tenant_access.dart';
 import 'package:hiddify/core/directories/directories_provider.dart';
 import 'package:hiddify/core/logger/core_logger.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
@@ -636,7 +637,13 @@ class HiddifyCoreService with InfraLogger {
   /// as each service answers, the last one done; cancelling the subscription stops the checks.
   Stream<ServiceCheckReport> checkServices(String tag) {
     loggy.debug("checking services");
-    return core.bgClient.checkServices(ServiceCheckRequest(tag: tag)).cancelOnUnsubscribe;
+    final request = ServiceCheckRequest(tag: tag);
+    if (!tenantAccess.enabled) return core.bgClient.checkServices(request).cancelOnUnsubscribe;
+    return Stream.fromFuture(tenantAccess.serviceTicket(tag)).asyncExpand((ticket) {
+      if (ticket == null) throw const GrpcError.permissionDenied('Service check permission denied');
+      final options = CallOptions(metadata: {'x-vipro-ticket': ticket});
+      return core.bgClient.checkServices(request, options: options).cancelOnUnsubscribe;
+    });
   }
 
   /// Measures the upload ([download] false) or download speed of [tag], a proxy or each proxy of a

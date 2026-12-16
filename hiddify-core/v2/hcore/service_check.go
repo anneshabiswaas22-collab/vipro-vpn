@@ -16,6 +16,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/hiddify/hiddify-core/auth/rebac/contract"
+
 	E "github.com/sagernet/sing/common/exceptions"
 	M "github.com/sagernet/sing/common/metadata"
 	N "github.com/sagernet/sing/common/network"
@@ -45,6 +47,9 @@ const (
 )
 
 func (s *CoreService) CheckServices(in *ServiceCheckRequest, stream grpc.ServerStreamingServer[ServiceCheckReport]) error {
+	if !contract.AllowServiceCheck(stream.Context(), in.GetTag()) {
+		return status.Error(codes.PermissionDenied, "service check permission denied")
+	}
 	return static.CheckServices(stream.Context(), in, stream.Send)
 }
 
