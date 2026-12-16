@@ -19,6 +19,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/hiddify/hiddify-core/ai/router"
 	"github.com/hiddify/hiddify-core/auth/rebac/contract"
 	"github.com/stretchr/testify/require"
 	bolt "go.etcd.io/bbolt"
@@ -74,6 +75,7 @@ func TestDesktopHTTPSToCore(t *testing.T) {
 	dir := t.TempDir()
 	require.NoError(t, os.Chmod(dir, 0700))
 	config, token := local("operator")
+	config.R38 = &router.Config{OfflineOnly: true}
 	// Use the standard library's ephemeral loopback test certificate.
 	fixture := httptest.NewTLSServer(http.NotFoundHandler())
 	pair := fixture.TLS.Certificates[0]
@@ -121,6 +123,19 @@ func TestDesktopHTTPSToCore(t *testing.T) {
 	h := httpClient()
 	h.Transport.(*http.Transport).TLSClientConfig = tlsConfig
 	defer h.CloseIdleConnections()
+	body := `{"tenant_id":"acme","version":"contracts.ai.router.openai.v1","transport":"http","host_kind":"name","private_parts":"absent"}`
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+addr+router.Path, strings.NewReader(body))
+	require.NoError(t, err)
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := h.Do(req)
+	require.NoError(t, err)
+	var advice struct{ Tip, Route string }
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&advice))
+	resp.Body.Close()
+	require.Equal(t, "local", advice.Route)
+	require.Equal(t, "unencrypted", advice.Tip)
+
 	issue := func() context.Context {
 		data, _ := json.Marshal(query(contract.Run))
 		req, err := http.NewRequestWithContext(ctx, "POST", "https://"+addr+contract.Path, bytes.NewReader(data))

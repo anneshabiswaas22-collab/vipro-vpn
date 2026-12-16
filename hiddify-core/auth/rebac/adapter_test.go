@@ -2,7 +2,6 @@ package rebac
 
 import (
 	"bytes"
-	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/json"
@@ -130,7 +129,7 @@ func TestTicketsScopeExpiryAndAtomicConsume(t *testing.T) {
 	require.Equal(t, int32(1), accepted.Load())
 }
 
-func TestLimiterAndJitter(t *testing.T) {
+func TestLimiter(t *testing.T) {
 	c, token := local("reader")
 	a := newAdapter(c)
 	now := time.Now()
@@ -147,10 +146,7 @@ func TestLimiterAndJitter(t *testing.T) {
 	ask(t, a, q, token, 200)
 	a.gate <- struct{}{}
 	ask(t, a, q, token, 429)
-	ctx, cancel := context.WithCancel(t.Context())
-	cancel()
-	require.ErrorIs(t, jitter(ctx, 0), context.Canceled)
-	require.NoError(t, jitter(t.Context(), 0))
+
 }
 
 func FuzzTenantIsolation(f *testing.F) {

@@ -9,6 +9,9 @@ New
 ~~~
 - Managed desktops can [check tenant access](docs/tenant-access.md)
   before showing connection health or running a service check. [Vipro VPN]
+- Enrolled desktop users can request a [private import tip](docs/import-tips.md)
+  before confirming a profile link. The AI receives only three categories
+  describing the link. [Vipro VPN]
 - The optional local mesh compiler validates VLESS and WireGuard profile
   chains and streams job progress. See docs/multi-protocol.md for setup.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
