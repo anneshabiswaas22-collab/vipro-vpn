@@ -14,6 +14,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/hiddify/hiddify-core/core/fleet/policy"
@@ -227,6 +228,13 @@ func TestInvalidRequestsAndIsolation(t *testing.T) {
 }
 
 func TestConcurrentReplayAndStream(t *testing.T) {
+	// Concurrent database writes may take longer than the hook deadline on
+	// busy runners. Advance time only once all replay checks have finished
+	// and the stream is waiting for the hook, keeping both deadlines intact.
+	synctest.Test(t, concurrentReplayAndStream)
+}
+
+func concurrentReplayAndStream(t *testing.T) {
 	cfg := fixture()
 	cfg.Tenants[0].Hook = module(t, 0x41, 2)
 	gate := make(chan struct{})
@@ -292,6 +300,38 @@ func TestConcurrentReplayAndStream(t *testing.T) {
 	if w := api(s, "east", "POST", "", string(raw), "different"); w.Code != 409 {
 		t.Fatal("revision rollback", w.Code)
 	}
+}
+
+func TestHookTimeoutReleasesPendingSlot(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		cfg := fixture()
+		cfg.Tenants[0].Hook = module(t, 0x41, 1)
+		s := start(t, cfg, func(ctx context.Context, _ []byte, _, _ bool) (byte, error) {
+			<-ctx.Done()
+			return 1, nil // Even a late positive vote must fail closed.
+		})
+		account := s.accounts["east"]
+		j, _, err := s.submit(account, "timeout", request())
+		if err != nil {
+			t.Fatal(err)
+		}
+		synctest.Wait()
+		before := time.Now()
+		time.Sleep(249 * time.Millisecond)
+		synctest.Wait()
+		if _, _, err := s.submit(account, "retry", request()); err != errConflict {
+			t.Fatalf("expected pending conflict, got %v", err)
+		}
+		time.Sleep(time.Millisecond)
+		synctest.Wait()
+		got, err := s.lookup(account, j.ID)
+		if err != nil || got.Status != "hook_failed" || got.Document != nil || time.Since(before) != 250*time.Millisecond {
+			t.Fatalf("expected a failed hook with no published document at the deadline, got %+v, %v", got, err)
+		}
+		if _, created, err := s.submit(account, "retry", request()); err != nil || !created {
+			t.Fatalf("pending slot was not released, created=%v err=%v", created, err)
+		}
+	})
 }
 
 func TestCheckpointRecoveryAndCorruption(t *testing.T) {

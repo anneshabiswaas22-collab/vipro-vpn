@@ -14,6 +14,9 @@ New
   describing the link. [Vipro VPN]
 - The optional local mesh compiler validates VLESS and WireGuard profile
   chains and streams job progress. See docs/multi-protocol.md for setup.
+- Add an optional local split-tunnel policy compiler with tenant-scoped
+  reader and writer roles, REST submissions and SSE or gRPC progress. Missing
+  pool health blocks tunnel destinations. See `docs/zero-trust.md`.
 - Kill switch firewall on Windows, Linux and macOS: while the app's kill
   switch and its firewall option are on, the VPN service keeps a system
   firewall rule (WFP, nftables, pf) that blocks everything outside the tunnel
@@ -39,6 +42,9 @@ New
 - Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
   and masterdns transports with the socks, ssh, shadowsocks and custom
   backends. [hiddify]
+- The optional `hybrid-index` command searches configured TLS preferences
+  and verified handshake observations separately or together. See
+  [the local setup guide](docs/hybrid-index.md). [Vipro VPN]
 - The smart resolver pool is one shared module inside the dnstt and masterdns
   outbounds (smart_pool as true or a settings object); the separate
   smart_dns_pool service is removed. [hiddify]
