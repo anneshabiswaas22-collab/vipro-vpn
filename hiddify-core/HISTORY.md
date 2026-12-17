@@ -42,6 +42,9 @@ New
 - Read dnst:// links (the dnst URL spec, both forms) for the dnstt, vaydns
   and masterdns transports with the socks, ssh, shadowsocks and custom
   backends. [hiddify]
+- The optional `hybrid-index` command searches configured TLS preferences
+  and verified handshake observations separately or together. See
+  [the local setup guide](docs/hybrid-index.md). [Vipro VPN]
 - The smart resolver pool is one shared module inside the dnstt and masterdns
   outbounds (smart_pool as true or a settings object); the separate
   smart_dns_pool service is removed. [hiddify]
