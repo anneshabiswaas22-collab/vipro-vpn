@@ -24,6 +24,10 @@ Analytics and startup update checks default to off. Sentry requires a build-supp
 
 Managed Linux and macOS desktops offer a separate, opt-in [usage sharing setting](hiddify-core/docs/telemetry.md). It reports operation timings, error outcomes, byte counts and AI tip token usage to the enrolled organization.
 
+## Optional DNS shield
+
+The [DNS shield setup guide](hiddify-core/docs/dns-shield.md) covers the local HTTPS resolver, scheduled ad and tracker lists, app settings and signed webhook delivery. The shield is opt-in. Its upstream connection is direct unless you configure the VPN mixed proxy.
+
 ## Source and attribution
 
 The standalone snapshot includes the exact upstream-pinned Hiddify core, local build wiring, Vipro VPN display names, and defaults for analytics and updates. Internal package names, native interfaces, and data formats retain upstream compatibility. See the [source manifest](hiddify-core/VENDOR_MANIFEST.md) and [license](LICENSE.md).

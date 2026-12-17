@@ -57,6 +57,13 @@ jobs:
         working-directory: hiddify-core
         run: go vet -mod=readonly ./...
 
+      - name: Test DNS shield scheduling and the core adapter
+        working-directory: hiddify-core
+        run: |
+          go test -mod=readonly ./core/dns-over-https ./cmd/dns-shield
+          tags=$(make -s NAIVE=0 print-CLI_TAGS)
+          go test -mod=readonly -tags "$tags" -ldflags=-checklinkname=0 -run 'Test(DNSShield|Shield)' ./v2/config ./v2/hcore
+
       - name: Run core and integration tests with the CLI feature set
         working-directory: hiddify-core
         run: |
@@ -81,5 +88,5 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      - name: Unit smoke tests
-        run: flutter test test/features/app_update test/features/crash_report test/core/logger test/core/model
+      - name: Run the Flutter test suite
+        run: flutter test --concurrency=2

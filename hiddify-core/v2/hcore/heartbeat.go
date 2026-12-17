@@ -34,6 +34,7 @@ const (
 
 // heartbeatRecord is what the heartbeat file holds.
 type heartbeatRecord struct {
+	CoreState   string  `json:"core_state"` // readiness for local DNS shield automation
 	StartedAt   string  `json:"started_at"` // the start of the service, RFC 3339
 	SeenAt      string  `json:"seen_at"`    // the last heartbeat
 	UpSeconds   int64   `json:"up_seconds"`
@@ -43,6 +44,19 @@ type heartbeatRecord struct {
 	GoHeapMB    float64 `json:"go_heap_mb"`
 	Goroutines  uint64  `json:"goroutines"`
 	Connections int     `json:"connections"`
+}
+
+// Coalesce rapid status updates without doing file I/O under stateMu.
+var shieldHeartbeat = make(chan struct{}, 1)
+
+func notifyShieldHeartbeat() {
+	if os.Getenv("VIPRO_DNS_SHIELD_DIR") == "" {
+		return
+	}
+	select {
+	case shieldHeartbeat <- struct{}{}:
+	default:
+	}
 }
 
 var heartbeat struct {
@@ -69,7 +83,12 @@ func startHeartbeat(workingPath string) {
 		heartbeat.path = path
 		heartbeat.mu.Unlock()
 		go func() {
-			for range time.Tick(heartbeatEvery) {
+			ticker := time.NewTicker(heartbeatEvery)
+			for {
+				select {
+				case <-ticker.C:
+				case <-shieldHeartbeat:
+				}
 				beat()
 			}
 		}()
@@ -147,6 +166,7 @@ func heartbeatNow(started time.Time, connections int) heartbeatRecord {
 	}
 	now := time.Now()
 	record := heartbeatRecord{
+		CoreState:   currentCoreState().String(),
 		StartedAt:   started.UTC().Format(time.RFC3339),
 		SeenAt:      now.UTC().Format(time.RFC3339),
 		UpSeconds:   int64(now.Sub(started).Seconds()),
