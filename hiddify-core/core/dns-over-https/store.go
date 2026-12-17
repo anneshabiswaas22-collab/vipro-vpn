@@ -29,8 +29,11 @@ type tenant struct {
 	active   atomic.Pointer[policy]
 	targets  map[string]*delivery
 	schedule signal
-	mu       sync.Mutex
-	changed  chan struct{}
+	// Publish the durable receipt and live DNS policy together. Receipt
+	// readers take the read lock before their database transaction. DNS
+	// requests only load active and never wait for disk I/O.
+	mu      sync.RWMutex
+	changed chan struct{}
 }
 
 type signal chan struct{}
@@ -45,6 +48,10 @@ func (s signal) wake() {
 func (t *tenant) notify() {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	t.notifyLocked()
+}
+
+func (t *tenant) notifyLocked() {
 	close(t.changed)
 	t.changed = make(chan struct{})
 }
@@ -153,6 +160,9 @@ func (t *tenant) submit(key string, r Request) (*job, bool, error) {
 	hash := digest(encode(r))
 	var j *job
 	var fresh bool
+	// An idempotent resubmission may return an applied receipt.
+	t.mu.RLock()
+	defer t.mu.RUnlock()
 	err := t.db.Update(func(tx *bolt.Tx) error {
 		previous, err := t.load(tx, id)
 		if err == nil {
@@ -206,9 +216,9 @@ func (t *tenant) submit(key string, r Request) (*job, bool, error) {
 
 func (t *tenant) watch(id string) (*job, <-chan struct{}, error) {
 	// Subscribe before reading so an update cannot slip between the two.
-	t.mu.Lock()
+	t.mu.RLock()
+	defer t.mu.RUnlock()
 	ch := t.changed
-	t.mu.Unlock()
 	var j *job
 	err := t.db.View(func(tx *bolt.Tx) error {
 		var err error
@@ -248,6 +258,9 @@ func (t *tenant) cancel(id string) (*job, error) {
 func (t *tenant) first(bucket []byte) (*job, int64, error) {
 	var j *job
 	var at int64
+	// A webhook must not advertise an application still being published.
+	t.mu.RLock()
+	defer t.mu.RUnlock()
 	err := t.db.View(func(tx *bolt.Tx) error {
 		k, _ := tx.Bucket(bucket).Cursor().First()
 		if k == nil {
@@ -288,6 +301,8 @@ func (t *tenant) apply(_ context.Context) (int64, error) {
 	d := t.targets[j.Request.Target]
 	degraded := t.degraded()
 	applied := false
+	t.mu.Lock()
+	defer t.mu.Unlock()
 	err = t.db.Update(func(tx *bolt.Tx) error {
 		k := queueKey(at, j.Order)
 		if tx.Bucket(due).Get(k) == nil {
@@ -316,7 +331,7 @@ func (t *tenant) apply(_ context.Context) (int64, error) {
 	})
 	if err == nil && applied {
 		t.active.Store(p)
-		t.notify()
+		t.notifyLocked()
 		if d != nil {
 			d.wake()
 		}
