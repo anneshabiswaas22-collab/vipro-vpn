@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 root=$PWD
-mode=${1:?test, race, build or security required}
+mode=${1:?test, race, fuzz, build or security required}
 base=${2:?comparison commit required}
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
@@ -37,6 +37,13 @@ case "$mode" in
     fi
     cd "$root"
     python3 tool/quality/results.py "$kind" "$base" "$out/tests.jsonl" "$out/core.cover"
+    ;;
+  fuzz)
+    for target in FuzzTenantIsolation FuzzTelemetryTenant; do
+      go test -v -mod=readonly -p 2 -parallel 2 -timeout=3m -run '^$' -fuzz "^${target}$" \
+        -fuzztime=30s ./auth/rebac | tee "$out/$target"
+      grep -Eq 'execs: [1-9][0-9]* ' "$out/$target"
+    done
     ;;
   security)
     go install golang.org/x/vuln/cmd/govulncheck@v1.11.0

@@ -58,11 +58,12 @@ jobs:
         run: |
           python3 -m unittest discover -s tool -p 'test_sync_android_protos.py'
           make check-android-protos
-      - name: Reject newly introduced vulnerable dependencies
-        if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
-        with:
-          fail-on-severity: high
+      - name: Reject new dependency advisories using both full inventories
+        run: |
+          curl --retry 3 -fsSL https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64 -o "$RUNNER_TEMP/osv-scanner"
+          echo "8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494  $RUNNER_TEMP/osv-scanner" | sha256sum --check
+          install -m755 "$RUNNER_TEMP/osv-scanner" "$(go env GOPATH)/bin/osv-scanner"
+          python3 -I tool/quality/dependencies.py "$BASE"
 
   structure-and-go:
     name: Core integration and coverage
@@ -121,6 +122,8 @@ jobs:
       - run: make core-deps
       - name: Cross-compile and enforce workload budgets
         run: bash tool/quality/core.sh build "$BASE"
+      - name: Exercise tenant access and telemetry with generated inputs after timing checks
+        run: bash tool/quality/core.sh fuzz "$BASE"
 
   flutter:
     name: Flutter and desktop E2E

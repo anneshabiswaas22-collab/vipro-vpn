@@ -31,7 +31,7 @@ The original path filters could omit verification entirely. Older Flutter jobs s
 | Review | Outdated upstream directions and unstructured claims | Vipro issue matrix, checklist, measured evidence, an indexed diff check against the base policy and independent review for protected edits. |
 | Go | Vet and tagged tests, duplicated DNS selection | Tagged tests include real scheduler load, race runs exercise the feature packages separately, critical names and skip decisions are checked, and coverage is measured. |
 | Flutter | Warnings nonfatal, no required native binary | Analyzer warnings fail. Run every discovered test with coverage, a built Linux library, CLI version check and the compiled Go service against the desktop client. |
-| Security | No PR advisory or code scanner | Dependency review blocks new high or critical advisories. govulncheck examines reachable code. gosec checks high-confidence, high-severity findings in services and commands. Security failures block the gate. |
+| Security | No PR advisory or code scanner | OSV checks both dependency inventories and blocks new advisory matches at every severity. Two tenant fuzz targets must execute generated cases. govulncheck examines reachable code. gosec checks high-confidence, high-severity findings in services and commands. Security failures block the gate. |
 | Compatibility | Android sync on selected paths | Test the mirror on every PR and compare tracked protobuf contracts with the base via Buf. Cross-build four service commands for Linux and macOS ARM64. |
 | Workloads | Benchmarks and DNS load relied on manual execution | Enforce control, propagation, receipt, cold-start, pagination and warm telemetry budgets. Fail on absent or invalid measurements. |
 
@@ -51,6 +51,10 @@ bash tool/quality/core.sh build "$base"
 ```
 
 The test fixtures exercise the actual aggregate verdict, a dropped job, cancelled and skipped results, an incomplete checklist, missing tests, a false green native run, reduced coverage and corrupt benchmark data. A failed command must return nonzero. Avoid concurrent compilers during timing runs. Run the full core and app commands from the guide as well.
+
+The [GitHub dependency review attempt](https://github.com/anneshabiswaas22-collab/vipro-vpn/actions/runs/50309212644) returned HTTP 403 for the dependency comparison endpoint despite contents and PR read access. The mandatory scanner now compares two fresh inventories using a checksum-pinned OSV-Scanner. It reads tracked manifests from isolated Git trees, without the PR's scanner configuration or ignore files. It rejects new advisory matches by source, ecosystem, package, version and advisory ID, including version changes that retain the same advisory. A missing manifest, absent inventory, corrupt output or API failure blocks verification. Existing findings remain visible in the counts. The reachability scan is a separate check.
+
+This comparison covers the current Go, Dart and npm manifests. Review native Podfile and Swift package pins, Gradle configuration, GitHub Actions and the pinned local replacements independently. Changes to those files still require dependency review even where OSV has no supported lockfile. Authentication fuzzing runs after timing checks to avoid contention.
 
 The core test command also runs `go mod verify` after dependency restoration. The pinned `masterdnsvpn-go` module has a local-only import path. Go 1.27.5 attempted to find a nonexistent proxy zip hash when checking it as a remote download. A temporary workspace names it as a local module for that audit only. The build and test commands still use the normal module graph. Review the pinned replacements in [the core dependency lock](../tool/core-dependencies.lock) separately.
 

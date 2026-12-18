@@ -55,12 +55,19 @@ curl --retry 3 -fsSL https://github.com/bufbuild/buf/releases/download/v1.76.0/b
 echo "a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8  $buf_bin" | sha256sum --check
 install -m755 "$buf_bin" "$(go env GOPATH)/bin/buf"
 rm "$buf_bin"
+osv_bin=$(mktemp)
+curl --retry 3 -fsSL https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64 -o "$osv_bin"
+echo "8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494  $osv_bin" | sha256sum --check
+install -m755 "$osv_bin" "$(go env GOPATH)/bin/osv-scanner"
+rm "$osv_bin"
+python3 -I tool/quality/dependencies.py origin/main
 bash tool/quality/controls.sh "$(git rev-parse origin/main)"
 make core-deps
 (cd hiddify-core && go mod download && go vet -mod=readonly ./...)
 bash tool/quality/core.sh test origin/main
 bash tool/quality/core.sh race origin/main
 bash tool/quality/core.sh build origin/main
+bash tool/quality/core.sh fuzz origin/main
 bash tool/quality/core.sh security origin/main
 make common-prepare
 bash tool/quality/app.sh origin/main
