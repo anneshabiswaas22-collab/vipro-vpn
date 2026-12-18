@@ -61,8 +61,10 @@ case "$mode" in
       done
     done
     go test -mod=readonly -tags with_wireguard -p 1 -run '^$' -count=1 -benchtime=20x \
-      -bench '^(BenchmarkMeshControlPlane|BenchmarkPropagation50|BenchmarkCachedGRPC|BenchmarkColdPolicy|BenchmarkColdIsolate|BenchmarkFederation10M|BenchmarkDeepCursor10M|BenchmarkHook)$' \
-      ./core/{multi-protocol,automated,per-tenant,fleet,post-quantum} ./telemetry/otel | tee "$out/bench"
+      -bench '^(BenchmarkMeshControlPlane|BenchmarkCachedGRPC|BenchmarkColdPolicy|BenchmarkColdIsolate|BenchmarkFederation10M|BenchmarkDeepCursor10M|BenchmarkHook)$' \
+      ./core/{multi-protocol,per-tenant,fleet,post-quantum} ./telemetry/otel | tee "$out/bench"
+    go test -mod=readonly -tags with_wireguard -p 1 -run '^$' -count=1 -benchtime=200x \
+      -bench '^BenchmarkPropagation50$' ./core/automated | tee -a "$out/bench"
     python3 "$root/tool/quality/bench.py" "$out/bench"
     ;;
   *) echo "unknown verification mode: $mode" >&2; exit 2 ;;

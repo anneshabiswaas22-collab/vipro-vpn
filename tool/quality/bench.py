@@ -32,6 +32,13 @@ def verify(text):
         value = float(measurements[index - 1])
         if not math.isfinite(value) or not 0 < value < budget:
             raise ValueError(f"{name} observed {value} {unit}, required below {budget}")
+        if name == "Propagation50":
+            cold_index = measurements.index("ms/first20-p95")
+            if cold_index < 1 or int(samples) < 200:
+                raise ValueError("Propagation requires the initial 20 and a full 200 updates")
+            cold = float(measurements[cold_index - 1])
+            if not math.isfinite(cold) or not 0 < cold < budget:
+                raise ValueError(f"Propagation50 initial 20 observed {cold} ms/p95, required below {budget}")
         seen.add(name)
     if seen != set(BUDGETS):
         raise ValueError(f"missing benchmarks {set(BUDGETS) - seen}")

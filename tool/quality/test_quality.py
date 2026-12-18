@@ -133,7 +133,15 @@ class Results(unittest.TestCase):
 
     def test_missing_slow_or_invalid_metrics(self):
         lines = [f"Benchmark{k}-2 20 {limit / 2} {unit}" for k, (unit, limit) in bench.BUDGETS.items()]
+        propagation = list(bench.BUDGETS).index("Propagation50")
+        lines[propagation] = "BenchmarkPropagation50-2 200 10 ms/p95 12 ms/first20-p95"
         bench.verify("\n".join(lines))
+        for case in ["200 10 ms/p95 54.92 ms/first20-p95", "200 54.92 ms/p95 10 ms/first20-p95",
+                     "20 10 ms/p95 12 ms/first20-p95", "200 10 ms/p95"]:
+            copy = lines.copy()
+            copy[propagation] = "BenchmarkPropagation50-2 " + case
+            with self.assertRaises(ValueError):
+                bench.verify("\n".join(copy))
         for invalid in ["", "BenchmarkMeshControlPlane-2 20 180 ms/p95",
                         "BenchmarkMeshControlPlane-2 20 NaN ms/p95",
                         "BenchmarkMeshControlPlane-2 1 10 ms/p95"]:
