@@ -70,6 +70,15 @@ class Results(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unexpected skipped"):
             results.go_results([{"Action": "skip", "Test": "TestNew", "Package": "app"}], True)
 
+    def test_only_native_shell_lines_may_be_interleaved(self):
+        end = {"type": "done", "success": True}
+        stream = ["Shell: H CORE grpcServer started", json.dumps(end)]
+        self.assertEqual([end], list(results.machine_events(stream, True)))
+        with self.assertRaises(json.JSONDecodeError):
+            list(results.machine_events(["{malformed"], True))
+        with self.assertRaises(json.JSONDecodeError):
+            list(results.machine_events(stream))
+
     def test_flutter_failure_and_silent_native_return(self):
         complete = [{"type": "testDone", "testID": i, "result": "success", "hidden": False}
                     for i in range(737)] + [{"type": "done", "success": True}]

@@ -59,6 +59,17 @@ def go_results(events, race):
     require(len(passed) >= (165 if race else 185), "Go test count fell below the reviewed floor")
 
 
+def machine_events(lines, dart=False):
+    for line in lines:
+        if not line.strip():
+            continue
+        # flutter_tester forwards native stdout between machine events.
+        # Only the tool's explicit Shell prefix is non-protocol output.
+        if dart and line.startswith("Shell: "):
+            continue
+        yield json.loads(line)
+
+
 def flutter_results(events):
     passed = set()
     success = False
@@ -174,7 +185,7 @@ if __name__ == "__main__":
         sys.exit(1)
     mode, base, events, *profile = sys.argv[1:]
     with open(events) as f:
-        data = (json.loads(line) for line in f if line.strip())
+        data = machine_events(f, mode == "dart")
         if mode == "dart":
             flutter_results(data)
         else:
