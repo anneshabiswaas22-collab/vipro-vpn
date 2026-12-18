@@ -1,0 +1,14 @@
+# Review control changes against the protected base.
+# The repository owner maintains the policy. Keep additional owners explicit.
+/.github/ @anneshabiswaas22-collab
+/tool/ @anneshabiswaas22-collab
+/Makefile @anneshabiswaas22-collab
+/hiddify-core/Makefile @anneshabiswaas22-collab
+/analysis_options.yaml @anneshabiswaas22-collab
+/AGENTS.md @anneshabiswaas22-collab
+/CONTRIBUTING.md @anneshabiswaas22-collab
+/docs/verification.md @anneshabiswaas22-collab
+/docs/quality-controls.md @anneshabiswaas22-collab
+/hiddify-core/AGENTS.md @anneshabiswaas22-collab
+*_test.go @anneshabiswaas22-collab
+/test/ @anneshabiswaas22-collab

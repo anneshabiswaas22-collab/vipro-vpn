@@ -91,3 +91,8 @@ windows/sign.cer
 /android/app/libs/
 /ios/Frameworks/
 *.syso
+
+# Python verification tools
+__pycache__/
+*.pyc
+/coverage/

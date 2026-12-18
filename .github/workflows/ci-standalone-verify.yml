@@ -2,91 +2,182 @@ name: Standalone verification
 
 on:
   pull_request:
-    paths:
-      - 'hiddify-core/**'
-      - 'lib/**'
-      - 'test/**'
-      - '.github/workflows/ci-standalone-verify.yml'
+    types: [opened, synchronize, reopened, edited, ready_for_review]
   push:
     branches: [main]
+  merge_group:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: verification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || github.sha }}
+
 jobs:
+  controls:
+    name: Policy and contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: &checkout
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: hiddify-core/go.mod
+          cache: false
+      - name: Install pinned workflow and contract tools
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          curl --retry 3 -fsSL https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Linux-x86_64 -o "$RUNNER_TEMP/buf"
+          echo "a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8  $RUNNER_TEMP/buf" | sha256sum --check
+          install -m755 "$RUNNER_TEMP/buf" "$(go env GOPATH)/bin/buf"
+      - name: Check base policy, formatting, static analysis and protobuf compatibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tool/quality/controls.sh "$BASE"
+      - name: Verify the Android mirror
+        if: github.event_name != 'push'
+        run: |
+          python3 -m unittest discover -s tool -p 'test_sync_android_protos.py'
+          make check-android-protos
+      - name: Reject newly introduced vulnerable dependencies
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
   structure-and-go:
+    name: Core integration and coverage
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v7
-        with:
-          lfs: true
-          submodules: false
-          persist-credentials: false
-
-      - name: Verify the standalone tree
-        run: bash tool/verify_standalone.sh
-
-      - uses: actions/setup-go@v7
-        with:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: *checkout
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: &go
           go-version-file: hiddify-core/go.mod
           cache-dependency-path: hiddify-core/go.sum
-
       - name: Restore exact Go local replacements
         run: make core-deps
-
-      - name: Download Go modules
+      - name: Download pinned dependencies
         working-directory: hiddify-core
         run: |
           for attempt in 1 2 3; do
-            if [ "$attempt" -eq 1 ]; then
-              go mod download && exit 0
-            else
-              GODEBUG=http2client=0 go mod download && exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "go mod download failed (attempt $attempt/3); retrying in 5s..." >&2
-              sleep 5
-            fi
+            if go mod download; then exit 0; fi
+            echo "Go download failed on attempt $attempt of 3" >&2
+            export GODEBUG=http2client=0
+            sleep 5
           done
-          echo "go mod download failed after 3 attempts." >&2
           exit 1
-
-      - name: Vet the core
+      - name: Vet all core packages
         working-directory: hiddify-core
         run: go vet -mod=readonly ./...
+      - name: Run the tagged suite, scheduler workload and coverage requirements
+        run: bash tool/quality/core.sh test "$BASE"
 
-      - name: Test DNS shield scheduling and the core adapter
-        working-directory: hiddify-core
-        run: |
-          go test -mod=readonly ./core/dns-over-https ./cmd/dns-shield
-          tags=$(make -s NAIVE=0 print-CLI_TAGS)
-          go test -mod=readonly -tags "$tags" -ldflags=-checklinkname=0 -run 'Test(DNSShield|Shield)' ./v2/config ./v2/hcore
+  security:
+    name: Security and races
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: &source
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: *go
+      - run: make core-deps
+      - name: Check reachable advisories and risky Go code
+        run: bash tool/quality/core.sh security "$BASE"
+      - name: Race detector and regression inventory
+        run: bash tool/quality/core.sh race "$BASE"
 
-      - name: Run core and integration tests with the CLI feature set
-        working-directory: hiddify-core
-        run: |
-          tags=$(make -s NAIVE=0 print-CLI_TAGS)
-          go test -mod=readonly -count=1 -timeout=5m -tags "$tags" -ldflags=-checklinkname=0 ./...
-
-  flutter:
+  compatibility:
+    name: ARM builds and performance
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-        with:
-          lfs: true
-          submodules: false
-          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: *source
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: *go
+      - run: make core-deps
+      - name: Cross-compile and enforce workload budgets
+        run: bash tool/quality/core.sh build "$BASE"
 
+  flutter:
+    name: Flutter and desktop E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: *checkout
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: *go
       - uses: ./.github/actions/setup-flutter
         with:
           platform: common
           install-deps: false
+      - name: Analyze, build native binaries, exercise desktop and run all Flutter tests
+        run: bash tool/quality/app.sh "$BASE"
 
-      - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+  gate:
+    name: Vipro required verification
+    if: always()
+    needs: [controls, structure-and-go, security, compatibility, flutter]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Reject failed, cancelled, absent or skipped jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          results = {k: v["result"] for k, v in json.loads(os.environ["RESULTS"]).items()}
+          print(results)
+          expected = {"controls", "structure-and-go", "security", "compatibility", "flutter"}
+          if set(results) != expected or set(results.values()) != {"success"}:
+              raise SystemExit("Mandatory verification did not complete successfully")
+          PY
 
-      - name: Run the Flutter test suite
-        run: flutter test --concurrency=2
+  guide:
+    name: Publish the verified guide
+    if: github.event_name == 'push' && github.repository == 'anneshabiswaas22-collab/vipro-vpn' && github.ref == 'refs/heads/main'
+    needs: gate
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: docs/verification.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Synchronize and pin the standing issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          issue="repos/$GITHUB_REPOSITORY/issues/18"
+          gh api "$issue" --jq .body > "$RUNNER_TEMP/current"
+          if [[ $(cat "$RUNNER_TEMP/current") != $(cat docs/verification.md) ]]; then
+            gh api --method PATCH "$issue" -F body=@docs/verification.md --silent
+          fi
+          query='query {repository(owner:"anneshabiswaas22-collab", name:"vipro-vpn"){pinnedIssues(first:3){nodes{issue{number}}}}}'
+          pins=$(gh api graphql -f query="$query" --jq '.data.repository.pinnedIssues.nodes[].issue.number')
+          if ! grep -qx 18 <<< "$pins"; then
+            gh issue pin 18 --repo "$GITHUB_REPOSITORY"
+          fi
+          gh api graphql -f query="$query" --jq '.data.repository.pinnedIssues.nodes[].issue.number' | grep -x 18

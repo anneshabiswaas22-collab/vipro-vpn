@@ -1,10 +1,12 @@
 # Vipro VPN
 
+Mandatory for all changes: [implementation and testing guide](docs/verification.md) · [issue #18](https://github.com/anneshabiswaas22-collab/vipro-vpn/issues/18).
+
 Vipro VPN is a cross-platform VPN and proxy client based on [Hiddify](https://github.com/hiddify/hiddify-app). See [releases](https://github.com/anneshabiswaas22-collab/vipro-vpn/releases) for published builds and [issues](https://github.com/anneshabiswaas22-collab/vipro-vpn/issues) for support.
 
 ## Build from source
 
-Use Flutter **3.50.2** (Dart **3.14.2**), Go **1.27.3**, Git, Git LFS, Python 3, and GNU Make. Platform builds also need the relevant native compiler and Flutter platform tooling. Add `$(go env GOPATH)/bin` to your executable search path when building mobile or Apple targets.
+Use Flutter **3.50.2** (Dart **3.14.2**), Go **1.27.5**, Git, Git LFS, Python 3, and GNU Make. Platform builds also need the relevant native compiler and Flutter platform tooling. Add `$(go env GOPATH)/bin` to your executable search path when building mobile or Apple targets.
 
 | Platform | Prepare | Build |
 | --- | --- | --- |
@@ -16,7 +18,7 @@ Use Flutter **3.50.2** (Dart **3.14.2**), Go **1.27.3**, Git, Git LFS, Python 3,
 
 Run `make build-core-local` to build only the Linux core on the host architecture. The default local build omits the optional Naive/Cronet backend. Set `CORE_NAIVE=1` to include that backend. Linux also needs `CRONET_DIR` set to a prepared cronet-go source tree. To explicitly use prebuilt core releases, pass `CORE_SOURCE=release CORE_URL=https://your-release-host/path` to the platform's prepare target. macOS compiles the shared C launcher directly from `hiddify-core/cmd/launcher/main.c`.
 
-For Flutter-only validation, run `make common-prepare`, `flutter analyze --no-fatal-infos --no-fatal-warnings`, and `flutter test test/features/app_update test/core/logger test/core/model`. Run `make core-deps` followed by `go vet ./...` from `hiddify-core/` for Go validation.
+Run `make common-prepare`, then `bash tool/quality/app.sh origin/main` on Linux. Run `make core-deps` at the root before `(cd hiddify-core && go vet -mod=readonly ./...)`. Follow the [full verification matrix](docs/verification.md) before requesting review.
 
 ## Privacy
 

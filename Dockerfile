@@ -4,7 +4,7 @@
 #  This file is executed via the 'linux-docker-release' command.
 # ==============================================================
 
-FROM golang:1.27.3-bookworm AS go-sdk
+FROM golang:1.27.5-bookworm AS go-sdk
 
 FROM ubuntu:22.04
 LABEL org.opencontainers.image.title="Vipro VPN" \

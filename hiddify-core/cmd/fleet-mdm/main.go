@@ -66,7 +66,12 @@ func run(ctx context.Context, args []string) error {
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
-		token, err := os.ReadFile(filepath.Join(*dir, "device.token"))
+		root, err := os.OpenRoot(*dir)
+		if err != nil {
+			return err
+		}
+		defer root.Close()
+		token, err := root.ReadFile("device.token")
 		if err != nil {
 			return err
 		}
@@ -102,15 +107,26 @@ func initDir(dir, tenant, device string) error {
 	if err != nil {
 		return err
 	}
-	if err := os.Mkdir(dir, 0700); err != nil {
+	parent, err := os.OpenRoot(filepath.Dir(filepath.Clean(dir)))
+	if err != nil {
 		return err
 	}
+	defer parent.Close()
+	name := filepath.Base(filepath.Clean(dir))
+	if err := parent.Mkdir(name, 0700); err != nil {
+		return err
+	}
+	root, err := parent.OpenRoot(name)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
 	for name, data := range map[string][]byte{
 		"config.json": body, "admin.token": []byte(admin), "device.token": []byte(reader),
 		"public.key": []byte(fmt.Sprintf("%x", pub)),
 		".gitignore": []byte("*\n"),
 	} {
-		if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
+		if err := root.WriteFile(name, data, 0600); err != nil {
 			return err
 		}
 	}
@@ -118,11 +134,24 @@ func initDir(dir, tenant, device string) error {
 }
 
 func install(path string, data []byte) error {
-	f, err := os.CreateTemp(filepath.Dir(path), ".fleet-*")
+	dir, name := filepath.Split(path)
+	if !filepath.IsLocal(name) || name == "." {
+		return errors.New("expected a policy filename")
+	}
+	if dir == "" {
+		dir = "."
+	}
+	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return err
 	}
-	defer os.Remove(f.Name())
+	defer root.Close()
+	temp := ".fleet-" + rand.Text()
+	f, err := root.OpenFile(temp, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	if err != nil {
+		return err
+	}
+	defer root.Remove(temp)
 	if _, err = f.Write(data); err == nil {
 		err = f.Sync()
 	}
@@ -133,14 +162,19 @@ func install(path string, data []byte) error {
 	if closeErr != nil {
 		return closeErr
 	}
-	return os.Rename(f.Name(), path)
+	return root.Rename(temp, name)
 }
 
 func serve(ctx context.Context, dir, address string) error {
 	if !fleet.Loopback(address) {
 		return errors.New("fleet requires a numeric loopback address")
 	}
-	f, err := os.Open(filepath.Join(dir, "config.json"))
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	f, err := root.Open("config.json")
 	if err != nil {
 		return err
 	}

@@ -1,0 +1,65 @@
+{
+  "name": "Vipro main verification",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "refs/heads/main"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": true,
+        "require_last_push_approval": true,
+        "required_approving_review_count": 1,
+        "required_review_thread_resolution": true
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "Policy and contracts",
+            "integration_id": 15368
+          },
+          {
+            "context": "Core integration and coverage",
+            "integration_id": 15368
+          },
+          {
+            "context": "Security and races",
+            "integration_id": 15368
+          },
+          {
+            "context": "ARM builds and performance",
+            "integration_id": 15368
+          },
+          {
+            "context": "Flutter and desktop E2E",
+            "integration_id": 15368
+          },
+          {
+            "context": "Vipro required verification",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ]
+}
