@@ -56,8 +56,10 @@ def scan(tree):
             target.write_bytes(subprocess.check_output(["git", "cat-file", "blob", sha]))
         if REQUIRED - expected:
             raise ValueError(f"Required lockfiles removed: {sorted(REQUIRED - expected)}")
+        # Compare all package advisories, regardless of reachability. Only manifests
+        # exist here. The security job runs mandatory govulncheck on the real source.
         cmd = ["osv-scanner", "scan", "source", "--recursive", "--all-packages", "--format=json",
-               "--output=report.json", "."]
+               "--no-call-analysis=go", "--output-file=report.json", "."]
         proc = subprocess.run(cmd, cwd=root, timeout=220)
         report = root / "report.json"
         if not report.is_file():
@@ -68,6 +70,8 @@ def scan(tree):
 def compare(base, head):
     added = head - base
     print(f"Removed {len(base - head)} advisory matches, introduced {len(added)}")
+    for item in sorted(head & base):
+        print("Existing advisory match:", json.dumps(item))
     if added:
         for item in sorted(added):
             print("New vulnerable dependency:", json.dumps(item))
