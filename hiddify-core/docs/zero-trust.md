@@ -4,7 +4,7 @@
 
 ## Start on a trusted local host
 
-On a POSIX machine with Go 1.27.3 and Python 3, run these commands from the repository root. Use an unprivileged account.
+On a POSIX machine with Go 1.27.5 and Python 3, run these commands from the repository root. Use an unprivileged account.
 
 ```sh
 make core-deps

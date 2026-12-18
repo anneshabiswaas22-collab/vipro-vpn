@@ -13,7 +13,7 @@ existing VPN transports, traffic, routes and tunnel defaults unchanged.
 
 ## Try it locally
 
-Start in the repository root with Go 1.27.3, Python 3, Bash, OpenSSL 3.5
+Start in the repository root with Go 1.27.5, Python 3, Bash, OpenSSL 3.5
 and a curl build that supports the hybrid group. The following demo creates
 a short-lived certificate, random credentials and a synthetic session.
 Use a private directory outside the checkout.

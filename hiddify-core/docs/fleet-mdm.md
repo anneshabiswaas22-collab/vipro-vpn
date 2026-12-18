@@ -14,7 +14,7 @@ Ordinary installations with `VIPRO_FLEET_ID` unset retain their current behavior
 ## Local trial
 
 After `make core-deps` at the repository root, run these commands from
-`hiddify-core` with Go 1.27.3, Bash, curl and jq. This trial only writes
+`hiddify-core` with Go 1.27.5, Bash, curl and jq. This trial only writes
 local files and talks to the controller. It leaves the system firewall alone.
 
 ```bash

@@ -7,7 +7,7 @@ service is running. Restarting it resumes overdue work from disk.
 
 ## Local setup
 
-On Linux, start at the repository root with Go 1.27.3, Bash, curl and Python 3.
+On Linux, start at the repository root with Go 1.27.5, Bash, curl and Python 3.
 The example uses Cloudflare as an explicit upstream. Choose a trusted HTTPS
 resolver whose certificate covers its numeric IP address. The demo lookup
 is blocked locally.

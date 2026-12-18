@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -249,6 +250,8 @@ func BenchmarkPropagation50(b *testing.B) {
 		require.NotNil(b, readFrame(b, clients[i]).Snapshot)
 	}
 	samples := make([]time.Duration, 0, b.N)
+	acks := make([]time.Duration, 0, b.N)
+	delivery := make([]time.Duration, 0, b.N)
 	b.ResetTimer()
 	for i := range b.N {
 		body := fmt.Sprintf(`{"version":"internal.core.v1","group":"north","clock":%d,"state":"%s"}`, i+1, []string{"STARTED", "WAITING"}[i%2])
@@ -260,14 +263,40 @@ func BenchmarkPropagation50(b *testing.B) {
 		start := time.Now()
 		resp, err := server.Client().Do(req)
 		require.NoError(b, err)
+		// Read through EOF so the writer can reuse its connection. The
+		// persisted receipt and every subscriber must agree on the same head.
+		data, err := io.ReadAll(resp.Body)
 		require.NoError(b, resp.Body.Close())
+		require.NoError(b, err)
 		require.Equal(b, 200, resp.StatusCode)
+		var receipt Receipt
+		require.NoError(b, json.Unmarshal(data, &receipt))
+		require.Equal(b, "applied", receipt.Status)
+		require.Equal(b, uint64(i+1), receipt.Revision)
+		require.Len(b, receipt.AuditChecksum, 64)
+		ack := time.Since(start)
 		for _, c := range clients {
-			require.Equal(b, uint64(i+1), readFrame(b, c).Delta.Revision)
+			delta := readFrame(b, c).Delta
+			require.NotNil(b, delta)
+			require.Equal(b, uint64(i+1), delta.Revision)
+			require.Equal(b, receipt.Head, delta.Head)
 		}
-		samples = append(samples, time.Since(start))
+		total := time.Since(start)
+		samples = append(samples, total)
+		acks = append(acks, ack)
+		delivery = append(delivery, total-ack)
 	}
 	b.StopTimer()
-	slices.Sort(samples)
-	b.ReportMetric(float64(samples[(95*len(samples)-1)/100])/float64(time.Millisecond), "ms/p95")
+	// Retain the original cold 20 sequential updates as a separate gate.
+	report := func(values []time.Duration, unit string) {
+		slices.Sort(values)
+		b.ReportMetric(float64(values[(95*len(values)-1)/100])/float64(time.Millisecond), unit)
+	}
+	if len(samples) >= 20 {
+		report(slices.Clone(samples[:20]), "ms/first20-p95")
+	}
+	report(acks, "ms/ack-p95")
+	report(delivery, "ms/remaining-p95")
+	report(samples, "ms/p95")
+	b.ReportMetric(float64(samples[len(samples)-1])/float64(time.Millisecond), "ms/max")
 }

@@ -60,9 +60,11 @@ jobs:
             *) tag=draft; channel=dev ;;
           esac
           echo "Run $RUN_ID: $workflow on $ref - tag $tag, channel $channel"
-          echo "tag-name=$tag" >> "$GITHUB_OUTPUT"
-          echo "channel=$channel" >> "$GITHUB_OUTPUT"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "tag-name=$tag"
+            echo "channel=$channel"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
 
   github-release:
     if: inputs.github-release

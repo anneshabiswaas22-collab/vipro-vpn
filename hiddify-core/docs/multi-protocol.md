@@ -4,7 +4,7 @@ The optional `cmd/mesh` service validates a graph of tenant-local profiles again
 
 ## Run a local example
 
-From the repository root on a POSIX host with Go 1.27.3 and Python 3, build using the core's WireGuard-enabled tags.
+From the repository root on a POSIX host with Go 1.27.5 and Python 3, build using the core's WireGuard-enabled tags.
 
 ```sh
 make core-deps

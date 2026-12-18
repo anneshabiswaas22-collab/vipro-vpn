@@ -1,9 +1,9 @@
 name: Android protobuf contracts
 
 on:
-  pull_request:
+  push:
     branches: [main]
-    paths: &contracts
+    paths:
       - 'hiddify-core/v2/**/*.proto'
       - 'hiddify-core/extension/**/*.proto'
       - 'android/app/src/main/protos/v2/**/*.proto'
@@ -12,9 +12,6 @@ on:
       - 'tool/test_sync_android_protos.py'
       - 'Makefile'
       - '.github/workflows/android-contracts.yml'
-  push:
-    branches: [main]
-    paths: *contracts
   workflow_dispatch:
 
 permissions:
@@ -90,7 +87,7 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
           if ! gh pr create --base main --head "$branch" --title "$title" \
-            --body 'Updates the Android mirrors for #2 (R28-F15). The sync tests and `make check-android-protos` passed. Please review the schema changes before merging.'; then
+            --body 'Updates the Android mirrors for #2 (R28-F15). The sync tests and make check-android-protos passed. Please review the schema changes before merging.'; then
             echo "::error::If PR creation was denied, enable Allow GitHub Actions to create and approve pull requests under Settings > Actions > General > Workflow permissions."
             echo "Review the pushed branch at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch"
             exit 1
