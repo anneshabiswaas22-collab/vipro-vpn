@@ -21,7 +21,7 @@ FEATURES = {
 }
 NATIVE = {
     "v2/hcore": "KeepTopAnsweringPicks KeepTopCountriesPicks ShieldHeartbeatReadiness",
-    "cmd/fleet-mdm": "PrivateFilesCannotEscapeEnrollment InstallConfinesReplacementAndCleansUp",
+    "cmd/fleet-mdm": "PrivateFilesCannotEscapeEnrollment InstallConfinesReplacementAndCleansUp PrivateFilesMissingRootsAndRelativeOutput",
     "v2/config": "DNSShieldAppToResolver ShieldRejectsPartialSettingsAndUnsafeClient",
     "core/multi-protocol": "MixedProtocolControlPlane",
     "core/dns-over-https": "SustainedDispatch",
@@ -56,7 +56,7 @@ def go_results(events, race):
             passed.add(pair)
     print(f"Go tests passed {len(passed)}, intentional skips {sorted(skipped)}")
     require(not wanted - passed, f"missing required Go tests {sorted(wanted - passed)}")
-    require(len(passed) >= (165 if race else 185), "Go test count fell below the reviewed floor")
+    require(len(passed) >= (169 if race else 344), "Go test count fell below the reviewed floor")
 
 
 def machine_events(lines, dart=False):

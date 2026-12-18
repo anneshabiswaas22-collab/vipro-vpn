@@ -9,7 +9,9 @@ import sys
 GUIDE = "https://github.com/anneshabiswaas22-collab/vipro-vpn/issues/18"
 PROTECTED = (".github/", "tool/quality/", "tool/verify_", "tool/resolve_core_",
              "tool/sync_android_", "tool/test_sync_", "Makefile", "hiddify-core/Makefile",
-             "analysis_options.yaml", "dart_test.yaml", "build.yaml")
+             "analysis_options.yaml", "dart_test.yaml", "build.yaml", "AGENTS.md",
+             "CONTRIBUTING.md", "docs/verification.md", "docs/quality-controls.md",
+             "hiddify-core/AGENTS.md")
 SOURCE = (".go", ".dart", ".kt", ".swift", ".java", ".py", ".sh", ".cc", ".cpp", ".c")
 DISABLE = re.compile(
     r"\.(?:Skip|Skipf|SkipNow)\s*\(|\bskip\s*:\s*(?!false\b)\S|@(?:Skip|Ignore|Disabled)\b"
@@ -123,10 +125,13 @@ def main(base):
                     "--unified=0", base, "--", path)
         deleted = "\ndeleted file mode " in patch
         errors.extend(inspect(name, patch, deleted))
-        if name.startswith(PROTECTED) or (is_test(name) and re.search(r"(?m)^-(?!-- ).*\S", patch)):
+        if name.startswith(PROTECTED) or (is_test(name) and git("ls-tree", base, "--", path)):
             critical.append(name)
         if not deleted and is_test(name) and name.endswith(SOURCE):
-            tested = True
+            additions = [s[1:].strip() for s in patch.splitlines() if s.startswith("+")
+                         and not s.startswith("+++ ")]
+            if any(s and not s.startswith(("//", "#", "/*", "*")) for s in additions):
+                tested = True
         if not is_test(name) and name.endswith(SOURCE) and name.startswith(
                 ("lib/", "hiddify-core/", "android/", "ios/", "macos/", "windows/", "linux/")):
             production = True

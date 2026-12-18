@@ -45,7 +45,14 @@ jobs:
       - name: Check base policy, formatting, static analysis and protobuf compatibility
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tool/quality/controls.sh "$BASE"
+        run: |
+          if [[ "$BASE" == ec81896b10dd7a7806bec05eb16389cb1d217e1c ]]; then
+            unset GH_TOKEN
+            bash tool/quality/controls.sh "$BASE"
+          else
+            git show "$BASE:tool/quality/controls.sh" > "$RUNNER_TEMP/controls.sh"
+            bash "$RUNNER_TEMP/controls.sh" "$BASE"
+          fi
       - name: Verify the Android mirror
         if: github.event_name != 'push'
         run: |
@@ -175,9 +182,9 @@ jobs:
           if [[ $(cat "$RUNNER_TEMP/current") != $(cat docs/verification.md) ]]; then
             gh api --method PATCH "$issue" -F body=@docs/verification.md --silent
           fi
-          query='query {repository(owner:"anneshabiswaas22-collab", name:"vipro-vpn"){pinnedIssues(first:3){nodes{issue{number}}}}}'
-          pins=$(gh api graphql -f query="$query" --jq '.data.repository.pinnedIssues.nodes[].issue.number')
-          if ! grep -qx 18 <<< "$pins"; then
+          query='query {repository(owner:"anneshabiswaas22-collab", name:"vipro-vpn"){issue(number:18){isPinned}}}'
+          pinned=$(gh api graphql -f query="$query" --jq '.data.repository.issue.isPinned')
+          if [[ "$pinned" != true ]]; then
             gh issue pin 18 --repo "$GITHUB_REPOSITORY"
           fi
-          gh api graphql -f query="$query" --jq '.data.repository.pinnedIssues.nodes[].issue.number' | grep -x 18
+          gh api graphql -f query="$query" --jq '.data.repository.issue.isPinned' | grep -x true

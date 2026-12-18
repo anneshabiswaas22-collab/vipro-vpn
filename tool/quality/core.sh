@@ -14,6 +14,13 @@ case "$mode" in
   test|race)
     flags=(-mod=readonly -count=1 -timeout=5m -json)
     if [[ $mode == test ]]; then
+      # masterdnsvpn-go is local-only and has no proxy zip. Mark it as a
+      # workspace module for the cache audit. Never change the build graph.
+      (
+        export GOWORK="$out/go.work"
+        go work init . ./hiddify-sing-box/replace/MasterDnsVPN
+        go mod verify
+      )
       tags=$(make -s NAIVE=0 print-CLI_TAGS)
       test -n "$tags"
       export VIPRO_SHIELD_LOAD=1

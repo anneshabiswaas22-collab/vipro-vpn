@@ -60,3 +60,27 @@ func TestInstallConfinesReplacementAndCleansUp(t *testing.T) {
 	require.Equal(t, "policy", entries[0].Name())
 	require.Error(t, initDir(filepath.Join(parent, "missing", "dir"), "local", "device"))
 }
+
+func TestPrivateFilesMissingRootsAndRelativeOutput(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for _, action := range []string{"fetch", "serve"} {
+		require.ErrorIs(t, run(t.Context(), []string{action, "-dir", "missing"}), os.ErrNotExist)
+	}
+	require.ErrorIs(t, install("missing/policy", []byte("rejected")), os.ErrNotExist)
+	require.NoError(t, install("policy", []byte("revision one")))
+	require.NoError(t, install("policy", []byte("revision two")))
+	data, err := os.ReadFile("policy")
+	require.NoError(t, err)
+	require.Equal(t, "revision two", string(data))
+	info, err := os.Stat("policy")
+	require.NoError(t, err)
+	require.Zero(t, info.Mode().Perm()&0077)
+	require.NoError(t, os.Mkdir("occupied", 0700))
+	require.Error(t, install("occupied", []byte("cannot replace directory")))
+	files, err := os.ReadDir(".")
+	require.NoError(t, err)
+	require.Len(t, files, 2)
+	require.True(t, files[0].IsDir())
+	require.Equal(t, "occupied", files[0].Name())
+	require.Equal(t, "policy", files[1].Name())
+}

@@ -7,7 +7,7 @@ spec=.github/rulesets/main.json
 dest="repos/$repo/rulesets"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-gh api --paginate "$dest?includes_parents=false&per_page=100" --slurp > "$tmp/list"
+gh api --paginate "$dest?includes_parents=false&per_page=100" | jq -s . > "$tmp/list"
 id=$(jq -er --slurpfile spec "$spec" '[.[][] | select(.name == $spec[0].name)] |
   if length>1 then error("duplicate names") else .[0].id // "absent" end' "$tmp/list")
 if [[ $id == absent ]]; then
@@ -16,10 +16,11 @@ if [[ $id == absent ]]; then
 fi
 # Never replace independent rules or silently weaken a stronger existing ruleset.
 gh api "$dest/$id" > "$tmp/current"
-python3 - "$spec" "$tmp/current" <<'PY'
+gh api --paginate "repos/$repo/rules/branches/main?per_page=100" | jq -s 'add' > "$tmp/effective"
+python3 - "$spec" "$tmp/current" "$tmp/effective" <<'PY'
 import json, sys
 from pathlib import Path
-spec, actual = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
+spec, actual, effective = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
 
 def check(want, got, label):
     if isinstance(want, dict):
@@ -34,6 +35,7 @@ def check(want, got, label):
         raise SystemExit(f"Ruleset differs at {label}. Inspect it before making any changes.")
 
 check(spec, actual, "main")
+active = [r for r in effective if r.get("ruleset_id") == actual["id"]]
+check(spec["rules"], active, "effective.rules")
 print("Active main rules verified with all required contexts and no bypass actors")
 PY
-gh api "repos/$repo/rules/branches/main" --jq '.[].type'

@@ -37,9 +37,10 @@ Assertions must distinguish the correct implementation from an empty return, fak
 
 ## 4. Run locally before review
 
-Use Linux, Git LFS, Python 3.11+, Go 1.27.5, Flutter 3.50.2 with Dart 3.14.2, OpenSSL 3 and GNU Make. Use the repository root and the pinned dependency manifest. The [build guide](https://github.com/anneshabiswaas22-collab/vipro-vpn/blob/main/README.md) lists platform prerequisites. Stage the intended changes first. Use a clean checkout for the final run.
+Use Linux, Git LFS, Python 3.11+, Go 1.27.5, Flutter 3.50.2 with Dart 3.14.2, OpenSSL 3, GNU Make, ShellCheck, GitHub CLI, jq, curl and GNU coreutils. The Buf installer below is for Linux x86-64. Use the repository root and the pinned dependency manifest. The [build guide](https://github.com/anneshabiswaas22-collab/vipro-vpn/blob/main/README.md) lists platform prerequisites. Stage the intended changes first. Use a clean checkout for the final run.
 
 ```bash
+set -euo pipefail
 git fetch origin main
 git lfs pull
 git diff --cached --check
@@ -49,8 +50,12 @@ python3 -m unittest discover -s tool -p 'test_sync_android_protos.py'
 make check-android-protos
 go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 export PATH="$(go env GOPATH)/bin:$PATH"
-actionlint
-python3 tool/quality/policy.py origin/main
+buf_bin=$(mktemp)
+curl --retry 3 -fsSL https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Linux-x86_64 -o "$buf_bin"
+echo "a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8  $buf_bin" | sha256sum --check
+install -m755 "$buf_bin" "$(go env GOPATH)/bin/buf"
+rm "$buf_bin"
+bash tool/quality/controls.sh "$(git rev-parse origin/main)"
 make core-deps
 (cd hiddify-core && go mod download && go vet -mod=readonly ./...)
 bash tool/quality/core.sh test origin/main

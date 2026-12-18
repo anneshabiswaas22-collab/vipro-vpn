@@ -52,7 +52,9 @@ bash tool/quality/core.sh build "$base"
 
 The test fixtures exercise the actual aggregate verdict, a dropped job, cancelled and skipped results, an incomplete checklist, missing tests, a false green native run, reduced coverage and corrupt benchmark data. A failed command must return nonzero. Avoid concurrent compilers during timing runs. Run the full core and app commands from the guide as well.
 
-The Go coverage floor covers the 20 service, policy and command packages listed in [results.py](../tool/quality/results.py). The patch floor covers instrumented Go blocks projected onto lines and Dart LCOV lines separately. An absent report fails. A statement, declaration or native branch outside instrumentation still needs review. The only permitted test skips are the external live service probe in the tagged suite and the minute-long DNS workload in the race suite, where the normal suite already exercises it. Run `HIDDIFY_SERVICE_CHECK_E2E=1` only for an approved external service test.
+The core test command also runs `go mod verify` after dependency restoration. The pinned `masterdnsvpn-go` module has a local-only import path. Go 1.27.5 attempted to find a nonexistent proxy zip hash when checking it as a remote download. A temporary workspace names it as a local module for that audit only. The build and test commands still use the normal module graph. Review the pinned replacements in [the core dependency lock](../tool/core-dependencies.lock) separately.
+
+The Go coverage floor covers the 20 service, policy and command packages listed in [results.py](../tool/quality/results.py). The patch floor covers instrumented Go blocks projected onto lines and Dart LCOV lines separately. An absent report fails. A statement, declaration or native branch outside instrumentation still needs review. The initial minimum counts are 344 distinct top-level passes in the tagged suite, 169 under the race detector and 737 visible Flutter passes. Review the inventory on additions and raise the minimum when a larger suite becomes the baseline. The only permitted test skips are the external live service probe in the tagged suite and the minute-long DNS workload in the race suite, where the normal suite already exercises it. Run `HIDDIFY_SERVICE_CHECK_E2E=1` only for an approved external service test.
 
 The [workload checks](../tool/quality/bench.py) use the units emitted by the production benchmarks. The telemetry budget covers reuse at ten events per second. The forced reconnect case is a stress measurement. Repeat the end-to-end run on target devices, compare cold and sustained CPU, and investigate outliers. A local substitute cannot sign off production providers, store builds, mobile networking, external platform contracts, the R38 MCP scanner or own-guard.
 
@@ -60,4 +62,50 @@ The [workload checks](../tool/quality/bench.py) use the units emitted by the pro
 
 The versioned [ruleset](../.github/rulesets/main.json) specifies strict status checks from GitHub Actions, approval of the latest push, code owner review, stale approval dismissal, resolved conversations, no force-pushes or deletion and no bypass actors. A file in Git does not activate GitHub settings. After the bootstrap PR passes, an administrator can run `bash tool/quality/protect.sh --apply` with authenticated GitHub CLI and jq, then `bash tool/quality/protect.sh` to verify. The installer refuses to overwrite an existing ruleset. Ensure independent reviewers are available. Add eligible code owners when the repository owner authors protected changes.
 
-The base policy inspects removed test lines and changes to controls. For protected edits obtain a fresh approval and edit the PR description to retrigger the verification with the current review. The gate does not trust checklist wording as an approval. A reviewer must examine semantic weakening, hidden no-ops, thresholds, workflow changes and actual acceptance criteria. Keep admin credentials out of PR jobs. The main-only guide job may edit and pin issue #18 after the required jobs pass.
+The base policy requires a fresh review for edits to existing tests and controls, including insertions that could silently return early. For protected edits obtain a fresh approval and edit the PR description to retrigger the verification with the current review. The gate does not trust checklist wording as an approval. A reviewer must examine semantic weakening, hidden no-ops, thresholds, workflow changes and actual acceptance criteria. Keep admin credentials out of PR jobs. The main-only guide job may edit and pin issue #18 after the required jobs pass.
+
+## Reproducing failures and validating the controls
+
+During the review of [PR #19](https://github.com/anneshabiswaas22-collab/vipro-vpn/pull/19) on 18 December 2026, the [negative GitHub run](https://github.com/anneshabiswaas22-collab/vipro-vpn/actions/runs/50306501345) rejected an intentionally unchecked item in the otherwise complete PR body. The same workflow must pass with the evidence completed. The Python suite runs the gate program from the workflow itself against missing, failed, cancelled and skipped inputs and an all-success control. It also checks that an unrelated repository rule, absent rule, incomplete effective rules or a bypass actor cannot be mistaken for enforcement. These are offline API fixtures. Live verification still requires a repository administrator.
+
+The following eight tests failed their behavioral assertions with defective production code and passed against the corrected implementation. To avoid mixing incompatible APIs across revisions, the last three cases use a single temporary production-code mutation. The test files and assertions stay identical across both runs.
+
+| Regression | Reproduction | Observed defect |
+| --- | --- | --- |
+| RestartRequiresFreshReport | Use `core/automated/service.go` from `b47199c^1` | Stale availability survived a restart. |
+| StalledModelFallbackBudget | Use `core/dedicated/adapter.go` from `673e90b^1` | A stalled model took about 301 ms against the 35 ms limit. |
+| MissingReceiptDeniesBeforeNextWrite | Use `core/per-tenant/ledger.go` from `daf35dc^1` | The sequence advanced from 2 to 3 despite a missing receipt. |
+| MidflightPoolOutage | Use `core/dns-over-https/doh.go` from `0b5e28b^1` | An in-flight lookup took 5 seconds after the pool became unavailable. The limit is 500 ms. |
+| AllAppliedReadersWaitForPublication | Use `core/dns-over-https/store.go` from `c2d9b38^1` | The webhook reader crossed the publication barrier early. |
+| CachedReplayOwnsPlansAndChecksStorage | Omit the stored digest comparison when replaying the cached checkpoint | Replay returned success after storage corruption. |
+| AmbiguousTicketBindingIsDenied | Accept more than one tenant or tag value | The first header masked an ambiguous request. |
+| EscapedDuplicateProviderKeysNeverDispatchAgain | Decode the provider envelope with the permissive legacy JSON decoder | The provider route accepted a duplicate key instead of rejecting the reply locally. |
+
+For example, run this pair in a disposable checkout after `make core-deps`. Only the production source in the first invocation changes. Confirm that the failing output identifies the expected assertion. Investigate any build error separately.
+
+```bash
+cd hiddify-core
+tmp=$(mktemp -d)
+git show b47199c^1:hiddify-core/core/automated/service.go > "$tmp/old.go"
+jq -n --arg new "$PWD/core/automated/service.go" --arg old "$tmp/old.go" \
+  '{Replace:{($new):$old}}' > "$tmp/overlay.json"
+if go test -count=1 -overlay "$tmp/overlay.json" -run '^TestRestartRequiresFreshReport$' ./core/automated; then
+  echo "The old defect was missed" >&2
+  exit 1
+fi
+go test -count=1 -run '^TestRestartRequiresFreshReport$' ./core/automated
+rm -rf "$tmp"
+```
+
+The previous suite also lacked independent security checks. A clean-room test of the fleet command on the base demonstrated that it followed a configuration link into another directory, created a state database and attempted a fetch with a redirected token. The corrected command confines these operations with Go's directory-root API. The regression checks rejection before database creation, safe replacement, cleanup and a valid relative output. Separately, Buf rejected an isolated change of `HelloRequest.name` from string to uint32.
+
+The initial default-build `govulncheck ./...` reported 12 reachable advisories. Repeating that scan after the updates below reported zero on the review date. Re-run it on every revision because the advisory database and code paths change.
+
+| Dependency scope | Previous | Updated | Advisory IDs in the initial scan |
+| --- | --- | --- | --- |
+| Go and x/net | 1.27.3 and 0.63.0 | 1.27.5 and 0.64.0 | GO-2026-7052, 7051, 7049, 7039, 7038, 7037, 6859 |
+| OpenTelemetry SDK | 1.45.0 | 1.47.0 | GO-2026-6974 |
+| go-jose/v4 | 4.1.4 | 4.1.6 | GO-2026-6813, 6812, 6810 |
+| quic-go | 0.59.0 | 0.59.1 | GO-2026-5676 |
+
+These checks do not certify unbuilt platform-specific code, third-party services or features outside the exercised paths. The original local Linux environment denied seven Unix-socket tests and eleven netlink tests. The hosted Linux runner executed the full tagged suite successfully with those tests still enabled.

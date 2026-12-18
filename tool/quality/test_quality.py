@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 import bench
 import policy
@@ -43,6 +44,21 @@ class Policy(unittest.TestCase):
         self.assertTrue(policy.evidence(body.replace("[x]", "[ ]", 1), template))
         self.assertTrue(policy.evidence(body.replace("rejected", " "), template))
 
+    def test_approval_requires_current_independent_write_access(self):
+        pr = {"number": 9, "head": {"sha": "current"}, "user": {"login": "author"}}
+        vote = {"state": "APPROVED", "user": {"login": "reviewer"}, "commit_id": "current"}
+        for votes, level, allowed in [
+            ([vote], "write", True),
+            ([vote], "read", False),
+            ([dict(vote, user=pr["user"])], "write", False),
+            ([dict(vote, commit_id="stale")], "admin", False),
+            ([vote, dict(vote, state="DISMISSED")], "admin", False),
+            ([vote, dict(vote, state="CHANGES_REQUESTED")], "maintain", False),
+        ]:
+            pages = json.dumps([[item] for item in votes])
+            with patch.object(subprocess, "check_output", side_effect=[pages, level]):
+                self.assertEqual(allowed, policy.owner_review(pr, "example/repo"))
+
     def test_job_gate_executes_the_actual_inline_program(self):
         source = Path(".github/workflows/ci-standalone-verify.yml").read_text()
         body = source.split("python3 - <<'PY'\n")[1].split("\n          PY")[0]
@@ -65,6 +81,17 @@ class Results(unittest.TestCase):
                   for i in range(300)]
         with self.assertRaisesRegex(ValueError, "missing required"):
             results.go_results(events, False)
+
+    def test_count_drops_even_with_all_named_regressions(self):
+        for race, floor in [(False, 344), (True, 169)]:
+            groups = [results.FEATURES] if race else [results.FEATURES, results.NATIVE]
+            events = [{"Action": "pass", "Package": results.MODULE + pkg, "Test": "Test" + name}
+                      for group in groups for pkg, names in group.items() for name in names.split()]
+            events.extend({"Action": "pass", "Package": "rest", "Test": f"Test{i}"}
+                          for i in range(floor - len(events)))
+            results.go_results(events, race)
+            with self.assertRaisesRegex(ValueError, "test count"):
+                results.go_results(events[:-1] + [events[0]], race)
 
     def test_go_unexpected_skip(self):
         with self.assertRaisesRegex(ValueError, "unexpected skipped"):
