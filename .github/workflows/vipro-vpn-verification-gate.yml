@@ -1,0 +1,99 @@
+name: Vipro VPN Verification Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vipro-verification-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  policy-gate:
+    name: Policy & Evidence Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@f4a75cfd619ee5ce8d5b864b0d183aff3c69b55a # v2.13.1
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "20"
+
+      - name: Run PR Evidence Validator Unit Tests
+        run: node --test scripts/ci/verify-pr-evidence.test.mjs
+
+      - name: Run Repository Standalone & Quality Policy Tests
+        run: |
+          bash tool/verify_standalone.sh
+          python3 -m unittest discover -s tool/quality -p 'test_*.py'
+          git diff --check
+
+      - name: Validate PR Diff & Body
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          printf '%s' "$PR_BODY" > pr_body.md
+          git diff "$BASE_SHA"...HEAD > pr.diff
+          node scripts/ci/verify-pr-evidence.mjs --pr-body pr_body.md --diff pr.diff
+
+  verification-gate:
+    name: Control Plane & Flutter Verification Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@f4a75cfd619ee5ce8d5b864b0d183aff3c69b55a # v2.13.1
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: controlplane/go.mod
+          cache: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "20"
+
+      - name: Go Format, Vet, Build & Race Tests with JSON Report
+        run: |
+          cd controlplane
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted Go files:"
+            echo "$unformatted"
+            exit 1
+          fi
+          go vet ./...
+          go build ./...
+          go test -race -json ./... > ../controlplane-test-report.json
+
+      - name: Validate Machine-Readable Test Report
+        run: node scripts/ci/verify-pr-evidence.mjs --test-report controlplane-test-report.json

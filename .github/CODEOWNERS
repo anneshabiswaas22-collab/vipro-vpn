@@ -1,6 +1,15 @@
 # Review control changes against the protected base.
 # The repository owner maintains the policy. Keep additional owners explicit.
 /.github/ @anneshabiswaas22-collab
+/.github/workflows/ @anneshabiswaas22-collab
+/scripts/ci/ @anneshabiswaas22-collab
+/ci/ @anneshabiswaas22-collab
+/docs/engineering/ @anneshabiswaas22-collab
+/controlplane/pkg/auth/ @anneshabiswaas22-collab
+/controlplane/pkg/crypto/ @anneshabiswaas22-collab
+/controlplane/pkg/idempotency/ @anneshabiswaas22-collab
+/controlplane/pkg/resilienthttp/ @anneshabiswaas22-collab
+/controlplane/pkg/ratelimit/ @anneshabiswaas22-collab
 /tool/ @anneshabiswaas22-collab
 /Makefile @anneshabiswaas22-collab
 /hiddify-core/Makefile @anneshabiswaas22-collab
