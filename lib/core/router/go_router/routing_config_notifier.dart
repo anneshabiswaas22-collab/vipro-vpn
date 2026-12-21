@@ -32,6 +32,7 @@ import 'package:hiddify/features/settings/overview/sections/routing_options_page
 import 'package:hiddify/features/settings/overview/sections/subscription_page.dart';
 import 'package:hiddify/features/settings/overview/sections/tls_tricks_page.dart';
 import 'package:hiddify/features/settings/overview/settings_page.dart';
+import 'package:hiddify/features/vipro_prod/foundation/vipro_prod_registry.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -344,6 +345,12 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
           ],
         ),
         GoRoute(name: 'intro', path: '/intro', builder: (_, _) => const IntroPage()),
+        GoRoute(name: 'vipro_prod_hub', path: '/vipro-prod', builder: (_, _) => const ViproProdHubPage()),
+        GoRoute(
+          name: 'vipro_prod_feature',
+          path: '/vipro-prod/:slug',
+          builder: (_, state) => ViproProdHubPage(slug: state.pathParameters['slug']),
+        ),
       ],
     );
   }
